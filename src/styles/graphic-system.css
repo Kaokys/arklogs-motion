@@ -10,15 +10,16 @@
 .project-tile { position: relative; }
 .featured-note::after { content: ''; position: absolute; right: 17px; bottom: 17px; width: 23px; height: 23px; pointer-events: none; opacity: .7; background: linear-gradient(#0b1edd, #0b1edd) center / 1px 100% no-repeat, linear-gradient(#0b1edd, #0b1edd) center / 100% 1px no-repeat; border: 1px solid #0b1edd; border-radius: 50%; }
 
-.signal-matrix { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 96px; aspect-ratio: 1; gap: 4px; flex: none; }
-.signal-cell { display: grid; place-items: center; min-width: 0; min-height: 0; border: 1px solid #0b1edd; background: #f7faf9d9; color: #0b1edd; overflow: hidden; }
-.signal-cell svg { width: 84%; height: 84%; }
-.signal-cell:nth-child(5) { background: #d8e1e7; }
-.signal-cell:nth-child(9) { background: #0b1edd; color: #fff; }
 .intro-bottom { position: relative; }
-.intro-bottom > .signal-matrix { position: absolute; right: 12px; top: 50%; width: 64px; transform: translateY(-50%); gap: 2px; }
-.intro-bottom > span:first-child { padding-right: 69px; }
-.writing-intro > .signal-matrix { width: 98px; margin-top: 29px; }
+.intro-bottom > .registration-seal {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  width: 40px;
+  color: #234bc4;
+  transform: translateY(-50%);
+}
+.intro-bottom > span:first-child { padding-right: 48px; }
 
 .atlas-particles { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
 .atlas-particles span { position: absolute; left: var(--x); top: var(--y); width: var(--s); aspect-ratio: 1; border: 1px solid #0b1edd; background: #0b1eddb0; opacity: .48; rotate: var(--r); }
@@ -48,6 +49,5 @@
   .atlas-particles span { opacity: .28; }
   .intro-bottom { display: block; position: absolute; right: 9px; bottom: 8px; width: 36px; height: 36px; padding: 0; border: 0; background: transparent; }
   .intro-bottom > span:first-child { display: none; }
-  .intro-bottom > .signal-matrix { top: 0; right: 0; width: 36px; transform: none; gap: 1px; }
-  .writing-intro > .signal-matrix { display: none; }
+  .intro-bottom > .registration-seal { top: 4px; right: 0; width: 27px; transform: none; }
 }

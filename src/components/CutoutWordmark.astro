@@ -1,5 +1,5 @@
 ---
-import SignalMatrix from './SignalMatrix.astro';
+import RegistrationSeal from './RegistrationSeal.astro';
 ---
 
 <div class="cutout">
@@ -13,8 +13,11 @@ import SignalMatrix from './SignalMatrix.astro';
       <span class="logs">LOGS</span>
     </div>
     <span class="ink-stamp"></span>
-    <span class="barcode"></span>
-    <div class="matrix"><SignalMatrix /></div>
+    <svg class="registration-scale" viewBox="0 0 64 14" aria-hidden="true" focusable="false">
+      <path d="M2 2v10h60V2M8 7v5m6-5v5m6-5v5m6-5v5m6-9v9m6-5v5m6-5v5m6-5v5m6-5v5"
+        fill="none" stroke="currentColor" stroke-width="1.5" />
+    </svg>
+    <RegistrationSeal />
   </div>
   </div>
   <button class="seal" type="button" aria-label="Stamp the Arklogs wordmark">

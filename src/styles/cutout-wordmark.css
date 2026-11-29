@@ -169,26 +169,21 @@
   white-space: nowrap;
 }
 
-.home-screen .cutout .barcode {
+.home-screen .cutout .registration-scale {
   position: absolute;
   left: 10%;
   bottom: 10%;
   width: 15%;
-  height: 7%;
-  background: repeating-linear-gradient(90deg, currentColor 0 1px, transparent 1px 4px, currentColor 4px 6px, transparent 6px 8px);
+  height: auto;
 }
 
-.home-screen .cutout .matrix {
+.home-screen .cutout .registration-seal {
   position: absolute;
   right: 9%;
   bottom: 10%;
   width: 9%;
   max-width: 36px;
-}
-
-.home-screen .cutout .matrix .signal-matrix {
-  width: 100%;
-  gap: 1px;
+  height: auto;
 }
 
 .home-screen .cutout .registration {
