@@ -53,7 +53,8 @@ const heading = headings[isBlog ? 'blog' : section as keyof typeof headings];
     <meta name="theme-color" content="#e6e9eb" />
     <meta name="description" content={description} />
     <link rel="alternate" type="application/rss+xml" title="Arklogs RSS" href="/rss.xml" />
-    <title>{title} | Arklogs</title>
+    <link rel="icon" type="image/svg+xml" href="/arklogs-icon.svg" />
+    <title>Arklogs | {title}</title>
     <ClientRouter fallback="swap" />
   </head>
   <body>
