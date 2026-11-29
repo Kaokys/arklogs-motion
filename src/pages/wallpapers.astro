@@ -67,6 +67,7 @@ const repository = 'https://github.com/Kaokys/wallpaper-vault';
         if (!response.ok) throw new Error('GitHub list unavailable');
         const { tree, truncated } = await response.json() as { tree: TreeItem[]; truncated: boolean };
         if (request.signal.aborted) return;
+        const previews = new Set(tree.filter(entry => entry.type === 'blob' && entry.path.startsWith('thumbnails/')).map(entry => entry.path));
         const wallpapers = tree
           .filter(entry => entry.type === 'blob' && entry.path.startsWith('wallpapers/') && imageFile.test(entry.path))
           .sort((a, b) => a.path.localeCompare(b.path, undefined, { numeric: true }));
@@ -81,13 +82,18 @@ const repository = 'https://github.com/Kaokys/wallpaper-vault';
           const name = path.split('/').at(-1)!;
           const title = name.replace(imageFile, '').replace(/[-_]+/g, ' ');
           const url = rawBase + path.split('/').map(encodeURIComponent).join('/');
+          const previewPath = 'thumbnails/' + path.slice('wallpapers/'.length) + '.webp';
+          const previewUrl = previews.has(previewPath)
+            ? rawBase + previewPath.split('/').map(encodeURIComponent).join('/')
+            : url;
           const item = document.createElement('li');
           const card = document.createElement('button');
           const image = document.createElement('img');
           const label = document.createElement('span');
 
           card.type = 'button';
-          image.src = url;
+          image.src = previewUrl;
+          if (previewUrl !== url) image.addEventListener('error', () => { image.src = url; }, { once: true });
           image.alt = '';
           image.loading = 'lazy';
           image.decoding = 'async';
@@ -100,7 +106,16 @@ const repository = 'https://github.com/Kaokys/wallpaper-vault';
             heading.textContent = title;
             dimensions.textContent = '';
             full.onload = () => {
-              dimensions.textContent = full.naturalWidth + ' × ' + full.naturalHeight;
+              dimensions.textContent = full.getAttribute('src') === url
+                ? full.naturalWidth + ' × ' + full.naturalHeight
+                : 'Showing the smaller preview. The original is available to download.';
+            };
+            full.onerror = () => {
+              if (previewUrl !== url && full.getAttribute('src') === url) {
+                full.src = previewUrl;
+              } else {
+                dimensions.textContent = 'This image couldn’t be displayed. You can still download the original.';
+              }
             };
             full.alt = title;
             full.src = url;
