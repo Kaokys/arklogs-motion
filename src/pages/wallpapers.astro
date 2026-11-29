@@ -1,0 +1,210 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const repository = 'https://github.com/Kaokys/wallpaper-vault';
+---
+
+<BaseLayout title="Wallpaper Vault" description="Browse and download Kao’s wallpaper collection.">
+  <wallpaper-vault class="vault">
+    <header class="vault-header">
+      <div>
+        <a class="vault-back" href="/about/">← About Me</a>
+        <h1>Wallpaper Vault</h1>
+      </div>
+      <a class="vault-source" href={repository}>View on GitHub ↗</a>
+    </header>
+
+    <p class="vault-status" role="status">Loading wallpapers from GitHub…</p>
+    <ul class="vault-grid" aria-label="Wallpapers"></ul>
+    <noscript><p><a href={repository}>Browse and download wallpapers on GitHub.</a></p></noscript>
+
+    <dialog aria-labelledby="wallpaper-title">
+      <header>
+        <div>
+          <h2 id="wallpaper-title"></h2>
+          <p class="vault-dimensions"></p>
+        </div>
+        <form method="dialog"><button type="submit">Close</button></form>
+      </header>
+      <img class="vault-full" alt="" />
+      <footer>
+        <button type="button" class="vault-download">Download original ↓</button>
+        <a class="vault-open" target="_blank" rel="noopener">Open original ↗</a>
+        <p class="vault-download-status" role="status"></p>
+      </footer>
+    </dialog>
+  </wallpaper-vault>
+</BaseLayout>
+
+<script>
+  const treeUrl = 'https://api.github.com/repos/Kaokys/wallpaper-vault/git/trees/main?recursive=1';
+  const rawBase = 'https://raw.githubusercontent.com/Kaokys/wallpaper-vault/main/';
+  const imageFile = /\.(?:jpe?g|png|webp|avif|gif)$/i;
+
+  interface TreeItem {
+    path: string;
+    type: string;
+  }
+
+  class WallpaperVault extends HTMLElement {
+    private request?: AbortController;
+
+    async connectedCallback() {
+      const request = new AbortController();
+      this.request = request;
+      const status = this.querySelector<HTMLElement>('.vault-status')!;
+      const grid = this.querySelector<HTMLUListElement>('.vault-grid')!;
+      const dialog = this.querySelector<HTMLDialogElement>('dialog')!;
+      const heading = dialog.querySelector('h2')!;
+      const full = dialog.querySelector<HTMLImageElement>('.vault-full')!;
+      const dimensions = dialog.querySelector<HTMLElement>('.vault-dimensions')!;
+      const download = dialog.querySelector<HTMLButtonElement>('.vault-download')!;
+      const open = dialog.querySelector<HTMLAnchorElement>('.vault-open')!;
+      const downloadStatus = dialog.querySelector<HTMLElement>('.vault-download-status')!;
+
+      try {
+        const response = await fetch(treeUrl, { signal: AbortSignal.any([request.signal, AbortSignal.timeout(8000)]) });
+        if (!response.ok) throw new Error('GitHub list unavailable');
+        const { tree, truncated } = await response.json() as { tree: TreeItem[]; truncated: boolean };
+        if (request.signal.aborted) return;
+        const wallpapers = tree
+          .filter(entry => entry.type === 'blob' && entry.path.startsWith('wallpapers/') && imageFile.test(entry.path))
+          .sort((a, b) => a.path.localeCompare(b.path, undefined, { numeric: true }));
+
+        status.hidden = wallpapers.length > 0 && !truncated;
+        status.textContent = truncated
+          ? 'GitHub returned part of the collection. View the full collection on GitHub.'
+          : 'The vault is empty. Wallpapers will appear here once they’re added to GitHub.';
+        grid.replaceChildren();
+
+        for (const { path } of wallpapers) {
+          const name = path.split('/').at(-1)!;
+          const title = name.replace(imageFile, '').replace(/[-_]+/g, ' ');
+          const url = rawBase + path.split('/').map(encodeURIComponent).join('/');
+          const item = document.createElement('li');
+          const card = document.createElement('button');
+          const image = document.createElement('img');
+          const label = document.createElement('span');
+
+          card.type = 'button';
+          image.src = url;
+          image.alt = '';
+          image.loading = 'lazy';
+          image.decoding = 'async';
+          label.textContent = title;
+          card.append(image, label);
+          item.append(card);
+          grid.append(item);
+
+          card.onclick = () => {
+            heading.textContent = title;
+            dimensions.textContent = '';
+            full.onload = () => {
+              dimensions.textContent = full.naturalWidth + ' × ' + full.naturalHeight;
+            };
+            full.alt = title;
+            full.src = url;
+            open.href = url;
+            downloadStatus.textContent = '';
+            download.onclick = () => this.saveWallpaper(url, name, download, downloadStatus);
+            dialog.showModal();
+          };
+        }
+      } catch {
+        if (request.signal.aborted) return;
+        status.hidden = false;
+        status.textContent = 'Couldn’t load the gallery from GitHub. Use “View on GitHub” to browse the files there.';
+      }
+    }
+
+    disconnectedCallback() {
+      this.request?.abort();
+    }
+
+    private async saveWallpaper(url: string, name: string, button: HTMLButtonElement, status: HTMLElement) {
+      button.disabled = true;
+      status.textContent = 'Preparing download…';
+      try {
+        const response = await fetch(url);
+        if (!response.ok) throw new Error('Original unavailable');
+        const objectUrl = URL.createObjectURL(await response.blob());
+        const link = document.createElement('a');
+        link.href = objectUrl;
+        link.download = name;
+        link.click();
+        window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+        status.textContent = 'Download started.';
+      } catch {
+        status.textContent = 'Download unavailable. Use “Open original” to save the file.';
+      } finally {
+        button.disabled = false;
+      }
+    }
+  }
+
+  if (!customElements.get('wallpaper-vault')) customElements.define('wallpaper-vault', WallpaperVault);
+</script>
+
+<style is:global>
+  .vault {
+    display: block;
+    height: 100%;
+    overflow: auto;
+    padding: clamp(16px, 4vw, 52px);
+    color: #193750;
+    background:
+      linear-gradient(#6f98b322 1px, transparent 1px) 0 0 / 28px 28px,
+      linear-gradient(90deg, #6f98b322 1px, transparent 1px) 0 0 / 28px 28px,
+      linear-gradient(130deg, #f1f6f6, #d1e6f0);
+  }
+  .vault-header, .vault dialog header {
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .vault h1 { margin: 12px 0; font: italic 700 clamp(32px, 6vw, 60px)/1 Georgia, serif; }
+  .vault-back, .vault-source { color: #234bb1; font-weight: 700; }
+  .vault-source { border: 1px solid #87a4bc; padding: 7px 11px; background: #f7fbfc; }
+  .vault-status { padding: 15px; max-width: 60ch; border-left: 3px solid #2b56bf; background: #f7fafb; }
+  .vault-status[hidden] { display: none; }
+  .vault-grid {
+    list-style: none;
+    margin: 18px 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 19px;
+  }
+  .vault-grid li { min-width: 0; max-width: 550px; }
+  .vault-grid button {
+    width: 100%;
+    padding: 7px;
+    border: 1px solid #829caf;
+    background: #f6fafb;
+    box-shadow: 3px 4px 0 #8da8ba;
+    color: #193750;
+    text-align: left;
+    cursor: pointer;
+  }
+  .vault-grid button:hover { border-color: #214bb0; }
+  .vault-grid img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #d5e4ed; }
+  .vault-grid span { display: block; padding: 8px 3px; font-weight: 700; overflow-wrap: anywhere; }
+  .vault dialog {
+    width: min(94vw, 980px);
+    max-height: 92dvh;
+    padding: clamp(12px, 2vw, 24px);
+    border: 1px solid #7698b1;
+    color: #193750;
+    background: #f6fafb;
+  }
+  .vault dialog::backdrop { background: #102337bd; }
+  .vault dialog h2 { margin: 0; overflow-wrap: anywhere; }
+  .vault-dimensions { margin: 4px 0 12px; color: #4c6477; }
+  .vault-full { display: block; width: 100%; max-height: 65dvh; object-fit: contain; background: #d5e4ed; }
+  .vault dialog footer { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-top: 12px; }
+  .vault dialog button { padding: 5px 10px; border: 1px solid #7294b9; background: #edf5fa; color: #204594; cursor: pointer; }
+  .vault dialog footer a { color: #204594; }
+  .vault-download-status { margin: 0; }
+</style>
