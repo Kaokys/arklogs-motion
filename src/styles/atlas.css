@@ -14,8 +14,7 @@
 .home-screen .node-art img {opacity:1;object-fit:cover}
 
 .home-screen .map-zone {
-  background-color: #cedee7;
-  background-blend-mode: luminosity, normal;
+  background-color: #c2e2f7;
   border: var(--archive-frame-border);
 }
 .home-screen .map-zone .map-grid {
