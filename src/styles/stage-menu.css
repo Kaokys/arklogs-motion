@@ -91,8 +91,7 @@
   .intro-main .overline { margin-bottom: 6px; }
   .intro-main h1 { font-size: clamp(1.9rem, 2.35vw, 3rem); }
   .intro-description { font-size: 13px; line-height: 1.35; margin-top: 6px; }
-  .intro-bottom { padding: 9px 14px; gap: 5px; }
-  .intro-bottom .intro-link-label { padding-top: 6px; }
+  .intro-bottom { min-height: 74px; justify-content: center; padding: 9px 14px; }
   .home-screen .selection-panel {
     position: absolute; z-index: 7; top: 37%; left: 37%; width: 28%; height: 49%; margin: 0;
     transform: perspective(950px) rotateX(4deg) rotateY(-4deg) rotateZ(-1deg);
