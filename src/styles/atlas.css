@@ -1,5 +1,5 @@
-:root { --atlas-ink:#172331; --atlas-blue:#214ec1; --atlas-paper:#f6f7f3; --atlas-serif:Georgia,"Times New Roman",serif; }
-.blog-heading h1,.blog-post h2,.index-screen .writing-intro h1 {font-family:var(--atlas-serif);font-weight:400;letter-spacing:-.05em;color:var(--atlas-ink)}
+:root { --atlas-ink:#172331; --atlas-blue:#214ec1; --atlas-paper:#f6f7f3; }
+.blog-heading h1,.blog-post h2,.index-screen .writing-intro h1 {font-family:var(--heading-font);font-weight:500;letter-spacing:-.015em;color:var(--atlas-ink)}
 .index-screen .writing-board,.blog-sheet {border-top:2px solid var(--atlas-blue)}
 .index-screen .writing-records {background:#edf2ed url('/atlas-landscape.svg') center/cover no-repeat}
 .index-screen .notes-empty {background:#f9faf6ec;color:var(--atlas-ink);border:1px solid #9eb3c5}

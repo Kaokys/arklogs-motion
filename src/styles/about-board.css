@@ -1,4 +1,4 @@
-#kao-screen-board {color:#1b3047;background:#e7edef;font:14px/1.4 Arial,sans-serif;border:1px solid #899cab;overflow:hidden}
+#kao-screen-board {color:#1b3047;background:#e7edef;font:14px/1.4 var(--body-font);border:1px solid #899cab;overflow:hidden}
 #kao-screen-board *{box-sizing:border-box}
 #kao-screen-board [hidden]{display:none!important}
 #kao-screen-board header{display:flex;align-items:center;gap:22px;padding:10px 4%;border-bottom:1px solid #90acbf;background:#f6fafb}
@@ -8,13 +8,13 @@
 #kao-screen-board .pin{position:absolute;z-index:1;top:-4px;left:31%;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 30% 24%,#ffd5c4 0 12%,#c64c48 28%,#722836 77%);box-shadow:1px 2px 2px #27313d66}
 #kao-screen-board .threads{position:absolute;inset:0;pointer-events:none;z-index:-1}
 #kao-screen-board .threads i{height:2px;position:absolute;background:#a93e49;transform-origin:0 50%;box-shadow:0 1px 1px #55212b27}
-#kao-screen-board small{font:700 11px/1.2 'Courier New',monospace;letter-spacing:.07em;color:#3d5a76}
+#kao-screen-board small{font:700 11px/1.2 var(--number-font);letter-spacing:.07em;color:#3d5a76}
 #kao-screen-board h2{font:700 clamp(16px,2.2vw,26px)/1.06 Georgia,serif;margin:6px 0}
 #kao-screen-board p{margin:3px 0 0;font-size:13px;overflow-wrap:anywhere}
 #kao-screen-board .idcard{grid-area:id;--angle:-6deg;justify-self:center;width:min(86%,320px);padding:4px;border:3px solid #c1cfd9;background:linear-gradient(132deg,#fff 65%,#d7e9f4 65%);box-shadow:1px 2px #7893aa,5px 8px 13px #223a5244}
 #kao-screen-board .idcard .pin{top:-26px;left:49%}
 #kao-screen-board .strap{position:absolute;width:16px;left:48%;height:30px;top:-28px;background:linear-gradient(90deg,#223d73,#5475a3,#263c6c);border-bottom:4px solid #97aebf}
-#kao-screen-board .band{display:flex;justify-content:space-between;background:#284a85;color:white;font:bold 11px monospace;letter-spacing:.09em;padding:8px}
+#kao-screen-board .band{display:flex;justify-content:space-between;background:#284a85;color:white;font:700 11px var(--number-font);letter-spacing:.09em;padding:8px}
 #kao-screen-board .idface,#kao-screen-board .idback{min-height:87px;padding:9px;display:flex;align-items:center;gap:10px}
 #kao-screen-board .idback{display:block}
 #kao-screen-board .badge-portrait{display:block;width:42px;height:auto;object-fit:contain;flex-shrink:0}
@@ -151,7 +151,7 @@
     radial-gradient(ellipse at 43% 42%,#fbf4df 0%,#e0ebef 65%,#beccd3 100%);
 }
 #kao-screen-board .evidence {background:var(--board-grid)}
-#kao-screen-board .idface h2 {font-family:"Arial Black",Arial,sans-serif;font-style:normal;text-transform:uppercase;text-shadow:none;letter-spacing:-.09em;color:#f9fcff}
+#kao-screen-board .idface h2 {font-family:var(--heading-font);font-style:normal;text-transform:uppercase;text-shadow:none;letter-spacing:-.09em;color:#f9fcff}
 #kao-screen-board .idface {background:linear-gradient(115deg,#172d51,#214bc0);color:white}
 #kao-screen-board .idface small {color:#e0eaff}
 #kao-screen-board .idface .badge-portrait {border:1px solid #a0baea}
@@ -279,7 +279,7 @@
   padding:2px 0;
   border-top:1px solid #727e8e40;
 }
-#kao-screen-board .profile-note dt {font:10px/1.1 'Courier New',monospace;text-transform:uppercase;color:#46596d}
+#kao-screen-board .profile-note dt {font:500 10px/1.1 var(--number-font);text-transform:uppercase;color:#46596d}
 #kao-screen-board .profile-note dd {margin:0;font:700 11px/1.15 Georgia,serif}
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
   #kao-screen-board .sheet {

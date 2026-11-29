@@ -1,5 +1,9 @@
-/* The named local families activate when licensed font files are installed. */
-:root { --body-font: 'Nuber Next', 'Noto Sans SC', Arial, sans-serif; --heading-font: 'Oswald', 'Noto Sans SC', sans-serif; --number-font: 'Novecento Sans Wide', 'Bender', 'Oswald', sans-serif; --serif-font: 'FZYaSong-H-GBK', Georgia, serif; --pixel-font: 'AddWBitmap09', 'Oswald', sans-serif; }
+:root {
+  --body-font: 'Barlow', 'Noto Sans Thai', Arial, sans-serif;
+  --heading-font: 'Oswald', 'Noto Sans Thai', sans-serif;
+  --number-font: 'Chakra Petch', 'Noto Sans Thai', sans-serif;
+  --serif-font: Georgia, serif;
+}
 body, button { font-family: var(--body-font); }
 h1, h2, .node-title, .archive-row strong, .wordmark { font-family: var(--heading-font); font-weight: 500; }
 .wordmark { font-size: 21px; letter-spacing: .015em; }
@@ -7,8 +11,7 @@ h1, h2, .node-title, .archive-row strong, .wordmark { font-family: var(--heading
 .topbar-caption, .statusbar, .screen-heading, .node-index, .panel-id, .map-readout, .home-timeline { font-family: var(--number-font); }
 .topbar-caption, .screen-heading, .statusbar, .map-header, .map-foot, .node-index, .node-sub, .intro-top, .selection-head, .side-panel-top, .content-panel-top, .side-panel-bottom, .home-timeline { font-size: 13px; letter-spacing: .025em; }
 .intro-top { font-family: var(--serif-font); }
-.statusbar { font-family: var(--pixel-font); }
-.map-readout, .panel-id { font-family: 'Bender', 'Oswald', sans-serif; }
+.map-readout, .panel-id { font-variant-numeric: tabular-nums; }
 .overline, .intro-bottom, .open-record, .panel-link { font-family: var(--number-font); font-size: 13px; letter-spacing: .045em; }
 .intro-main h1 { font-size: clamp(3.1rem, 4.1vw, 5.8rem); letter-spacing: -.035em; line-height: 1.03; }
 .intro-description { font-size: 16px; line-height: 1.5; }
