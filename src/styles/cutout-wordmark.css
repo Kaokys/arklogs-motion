@@ -177,12 +177,11 @@
   height: auto;
 }
 
-.home-screen .cutout .registration-seal {
+.home-screen .cutout .signal-matrix {
   position: absolute;
   right: 9%;
   bottom: 10%;
-  width: 9%;
-  max-width: 36px;
+  width: clamp(25px, 11%, 46px);
   height: auto;
 }
 

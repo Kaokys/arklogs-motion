@@ -1,0 +1,32 @@
+---
+const symbols = [
+  { path: 'M10 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z', filled: true },
+  { path: 'M3 10h2l2-4 3 8 3-8 2 4h2' },
+  { path: 'M5 5v10m3-10v10m4-10v10m3-10v10' },
+  { path: 'M10 3v14M3 10h14M5 5l10 10m0-10L5 15' },
+  { path: 'M5 5h5v5H5Zm5 5h5v5h-5Z', filled: true },
+  { path: 'M3 11h4l2-5 2 8 2-4h4' },
+  { path: 'M4 5h5M4 5v5m12 5h-5m5 0v-5M4 5l5 5m7 5-5-5' },
+  { path: 'M10 7a3 3 0 1 0 0 6 3 3 0 1 0 0-6Zm0-4v4m0 6v4M3 10h4m6 0h4' },
+  { path: 'M4 9v2m3-4v6m3-9v12m3-10v8m3-6v4' },
+];
+---
+
+<svg class="signal-matrix" viewBox="0 0 66 66" aria-hidden="true" focusable="false">
+  {symbols.map(({ path, filled }, index) => {
+    const x = (index % 3) * 23;
+    const y = Math.floor(index / 3) * 23;
+    const inverted = index === symbols.length - 1;
+
+    return (
+      <g transform={`translate(${x} ${y})`} data-signal-cell>
+        <rect x=".6" y=".6" width="18.8" height="18.8"
+          fill={inverted ? 'currentColor' : 'none'} stroke="currentColor" stroke-width="1.2" />
+        <path d={path}
+          fill={filled ? 'currentColor' : 'none'}
+          stroke={filled ? 'none' : inverted ? '#fff' : 'currentColor'}
+          stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+    );
+  })}
+</svg>

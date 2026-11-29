@@ -11,15 +11,15 @@
 .featured-note::after { content: ''; position: absolute; right: 17px; bottom: 17px; width: 23px; height: 23px; pointer-events: none; opacity: .7; background: linear-gradient(#0b1edd, #0b1edd) center / 1px 100% no-repeat, linear-gradient(#0b1edd, #0b1edd) center / 100% 1px no-repeat; border: 1px solid #0b1edd; border-radius: 50%; }
 
 .intro-bottom { position: relative; }
-.intro-bottom > .registration-seal {
+.intro-bottom > .signal-matrix {
   position: absolute;
   right: 12px;
   top: 50%;
-  width: 40px;
+  width: 58px;
   color: #234bc4;
   transform: translateY(-50%);
 }
-.intro-bottom > span:first-child { padding-right: 48px; }
+.intro-bottom > span:first-child { padding-right: 66px; }
 
 .atlas-particles { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
 .atlas-particles span { position: absolute; left: var(--x); top: var(--y); width: var(--s); aspect-ratio: 1; border: 1px solid #0b1edd; background: #0b1eddb0; opacity: .48; rotate: var(--r); }
@@ -49,5 +49,5 @@
   .atlas-particles span { opacity: .28; }
   .intro-bottom { display: block; position: absolute; right: 9px; bottom: 8px; width: 36px; height: 36px; padding: 0; border: 0; background: transparent; }
   .intro-bottom > span:first-child { display: none; }
-  .intro-bottom > .registration-seal { top: 4px; right: 0; width: 27px; transform: none; }
+  .intro-bottom > .signal-matrix { top: 0; right: 0; width: 36px; transform: none; }
 }
