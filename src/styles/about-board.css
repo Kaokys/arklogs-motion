@@ -306,13 +306,28 @@
 }
 
 #kao-screen-board .wallpaper-entrance {
-  flex: none;
-  margin-inline-start: auto;
-  padding: 4px 8px;
-  border: 1px solid #8ba7be;
-  border-left: 3px solid #234bb1;
-  background: #eaf3f9;
+  grid-area: vault;
+  --angle: 5deg;
+  padding: 12px 10px 9px;
+  border-top: 3px solid #234bb1;
+  background: linear-gradient(155deg,#f6fbfd,#dcecf5);
   color: #193d89;
-  font: 700 12px/1.3 var(--number-font);
 }
-#kao-screen-board .wallpaper-entrance:hover { border-color: #234bb1; background: #dfedfa; }
+#kao-screen-board .wallpaper-entrance:hover { border-color: #234bb1; }
+#kao-screen-board .wallpaper-entrance h2 { font-size: 17px; margin: 6px 14px 0 0; }
+#kao-screen-board .wallpaper-entrance svg { display: block; width: 24px; height: 19px; }
+#kao-screen-board .vault-card-arrow { position: absolute; right: 9px; bottom: 8px; font-size: 16px; }
+
+@container about-board (width >= 620px) {
+  #kao-screen-board .evidence .wallpaper-entrance { --x: 1012px; --y: 272px; --w: 126px; }
+}
+@container about-board (width < 620px) {
+  #kao-screen-board .evidence[data-group="profile"] {
+    grid-template-areas: "id id" "bio bio" ". vault";
+    grid-template-rows: auto auto auto;
+  }
+  #kao-screen-board .evidence .wallpaper-entrance { padding: 7px 8px; }
+  #kao-screen-board .wallpaper-entrance h2 { margin: 0 13px 0 0; font-size: 14px; }
+  #kao-screen-board .wallpaper-entrance svg { display: none; }
+  #kao-screen-board .vault-card-arrow { right: 5px; bottom: 5px; }
+}

@@ -12,10 +12,7 @@ const tracks = [
 ---
 
 <div id="kao-screen-board">
-<header>
-  <h1>About Me</h1>
-  <a class="wallpaper-entrance" href="/wallpapers/">Wallpaper Vault <span aria-hidden="true">↗</span></a>
-</header>
+<header><h1>About Me</h1></header>
 <div class="board-stage"><div class="evidence" data-group="profile">
 <div class="threads" aria-hidden="true"></div>
 <article class="sheet idcard" data-group="profile"><i class="strap" aria-hidden="true"></i><div class="band">ARKLOGS <span>PROFILE ID</span></div><div class="badge-faces"><div class="idface">
@@ -85,6 +82,14 @@ const tracks = [
   </div>
 </article>
 <figure class="sheet photo snap1" data-group="images"><button type="button" class="enlarge" aria-label="Enlarge Arklogs landscape illustration"><img src="/atlas-landscape.svg" alt="Arklogs landscape illustration"></button><figcaption>Love this slice of the homepage.</figcaption></figure>
+<a class="sheet wallpaper-entrance" data-group="profile" href="/wallpapers/">
+  <svg viewBox="0 0 26 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true" focusable="false">
+    <path d="M1 1h24v18H1zM1 15l7-6 5 4 4-3 8 6" />
+    <circle cx="18" cy="6" r="2" />
+  </svg>
+  <h2>Wallpaper Vault</h2>
+  <span class="vault-card-arrow" aria-hidden="true">↗</span>
+</a>
 <figure class="sheet photo snap2" data-group="images"><button type="button" class="enlarge" aria-label="Enlarge Layered project illustration"><img src="/atlas-prj.svg" alt="Layered project illustration"></button><figcaption>Sketch for the project card.</figcaption></figure>
 </div>
 </div><nav class="board-tabs" aria-label="Board sections"><button type="button" data-view="profile" aria-pressed="true">Profile</button><button class="cursor-interaction" type="button" data-view="favorites" aria-pressed="false">Favorites</button><button class="cursor-interaction" type="button" data-view="profiles" aria-pressed="false">Social</button><button class="cursor-interaction" type="button" data-view="images" aria-pressed="false">Files</button></nav>
@@ -114,7 +119,7 @@ function initAboutBoard() {
     const pin=document.createElement('span');
     pin.className='pin'; pin.setAttribute('aria-hidden','true'); sheet.append(pin);
   });
-  const pairs=[['idcard','bio'],['idcard','g1'],['g1','g2'],['idcard','t1'],['t1','t2'],['bio','dev'],['dev','github'],['github','htb'],['idcard','snap1'],['t2','snap2'],['snap1','social']];
+  const pairs=[['idcard','bio'],['idcard','g1'],['g1','g2'],['g2','wallpaper-entrance'],['idcard','t1'],['t1','t2'],['bio','dev'],['dev','github'],['github','htb'],['idcard','snap1'],['t2','snap2'],['snap1','social']];
   const strings=pairs.map(([from,to])=>{
     const line=document.createElement('i'); lines.append(line);
     return {line,start:grid.querySelector('.'+from+' .pin')!,end:grid.querySelector('.'+to+' .pin')!};
