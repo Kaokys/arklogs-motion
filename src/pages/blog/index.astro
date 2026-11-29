@@ -68,12 +68,13 @@ const dateFormat = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZ
 
 <style>
   :global(.section-frame:has(> [data-blog-archive])) {
+    overflow: hidden;
     background: url('/atlas-landscape.svg') center top / max(100%, 62rem) auto repeat-y #cedee7;
-    background-attachment: scroll;
     background-blend-mode: luminosity;
   }
   .blog-archive {
-    min-height: 100%;
+    height: 100%;
+    overflow: auto;
     padding: clamp(1rem, 3vw, 3rem);
     color: #182e44;
   }
