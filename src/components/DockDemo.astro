@@ -1,0 +1,93 @@
+---
+interface Props {
+  playing: string;
+  idle: string;
+}
+const { playing, idle } = Astro.props;
+---
+
+<dock-preview class="dock-demo" data-playing={playing} data-idle={idle}>
+  <h2>Live demo</h2>
+  <div class="dock-screen">
+    <img src={idle} alt="Dock display waiting for Spotify" width="240" height="240" />
+    <span class="dock-state" data-state hidden></span>
+    <span class="dock-progress" data-progress hidden aria-hidden="true"><span></span></span>
+  </div>
+  <div class="dock-controls">
+    <button type="button" data-play>Play sample</button>
+    <button type="button" data-reset>Reset</button>
+  </div>
+  <label class="dock-seek">Sample track position
+    <input type="range" min="0" max="240" value="0" disabled />
+  </label>
+  <p>Uses frames captured from the Windows helper. Playback and seeking are simulated with sample data.</p>
+</dock-preview>
+
+<script>
+  class DockPreview extends HTMLElement {
+    private timer: number | undefined;
+
+    connectedCallback() {
+      const screen = this.querySelector('img')!;
+      const play = this.querySelector<HTMLButtonElement>('[data-play]')!;
+      const reset = this.querySelector<HTMLButtonElement>('[data-reset]')!;
+      const state = this.querySelector<HTMLElement>('[data-state]')!;
+      const progress = this.querySelector<HTMLElement>('[data-progress]')!;
+      const fill = progress.firstElementChild as HTMLElement;
+      const seek = this.querySelector('input')!;
+      const duration = Number(seek.max);
+
+      const drawPosition = () => {
+        fill.style.width = (100 * Number(seek.value) / duration) + '%';
+      };
+
+      const pause = () => {
+        window.clearInterval(this.timer);
+        this.timer = undefined;
+        play.textContent = 'Play sample';
+        state.textContent = 'Paused';
+      };
+
+      play.onclick = () => {
+        if (this.timer !== undefined) {
+          pause();
+          return;
+        }
+        screen.src = this.dataset.playing!;
+        screen.alt = 'Dock display with the sample track and PC readings';
+        seek.disabled = false;
+        if (Number(seek.value) === duration) seek.value = '0';
+        state.hidden = false;
+        progress.hidden = false;
+        state.textContent = 'Now playing';
+        play.textContent = 'Pause sample';
+        drawPosition();
+
+        this.timer = window.setInterval(() => {
+          seek.value = String(Number(seek.value) + 1);
+          drawPosition();
+          if (Number(seek.value) === duration) pause();
+        }, 1000);
+      };
+
+      seek.oninput = drawPosition;
+      reset.onclick = () => {
+        pause();
+        screen.src = this.dataset.idle!;
+        screen.alt = 'Dock display waiting for Spotify';
+        state.hidden = true;
+        progress.hidden = true;
+        seek.value = '0';
+        seek.disabled = true;
+        drawPosition();
+      };
+    }
+
+    disconnectedCallback() {
+      window.clearInterval(this.timer);
+      this.timer = undefined;
+    }
+  }
+
+  if (!customElements.get('dock-preview')) customElements.define('dock-preview', DockPreview);
+</script>

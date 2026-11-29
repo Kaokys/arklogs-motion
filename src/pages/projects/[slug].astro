@@ -1,5 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import DockDemo from '../../components/DockDemo.astro';
+import DockBuild from '../../components/DockBuild.astro';
 import { projects } from '../../data/projects';
 import '../../styles/projects.css';
 
@@ -13,17 +15,7 @@ const { project } = Astro.props;
     <header class="workbench-header"><a href="/projects/">← All projects</a></header>
     <div class="workbench-detail">
       {project.preview ? (
-        <div class="dock-previews" aria-label="USB dock display previews">
-          <figure>
-            <img src={project.cover} alt={project.coverAlt} width="240" height="240" />
-            <figcaption>Playing a sample track</figcaption>
-          </figure>
-          <figure>
-            <img src={project.preview.idle} alt={project.preview.idleAlt} width="240" height="240" />
-            <figcaption>Idle at night</figcaption>
-          </figure>
-          <p>Captured from the Windows helper’s local preview using sample data.</p>
-        </div>
+        <DockDemo playing={project.cover} idle={project.preview.idle} />
       ) : (
         <div class="record-figure"><img src={project.cover} alt={project.coverAlt} /></div>
       )}
@@ -46,5 +38,6 @@ const { project } = Astro.props;
         {project.links && <ul class="workbench-tools" aria-label="Project links">{project.links.map(link => <li><a href={link.href}>{link.label} ↗</a></li>)}</ul>}
       </div>
     </div>
+    {project.preview && <DockBuild />}
   </article>
 </BaseLayout>

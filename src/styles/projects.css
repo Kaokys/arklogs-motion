@@ -58,14 +58,14 @@
 }
 .workbench-record:is(:hover,:focus-visible) { border-color: var(--workbench-blue); box-shadow: 5px 6px #6485b5; }
 .project-workbench .record-figure {
-  display: grid;
-  place-items: center;
+  position: relative;
+  min-width: 0;
   aspect-ratio: 2.25;
   background: #cfdfeb;
   border: 1px solid var(--workbench-line);
   overflow: hidden;
 }
-.project-workbench .record-figure img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.project-workbench .record-figure img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: contain; }
 .project-workbench .record-copy { padding: clamp(12px, 2vw, 24px); }
 .project-workbench .record-copy small { color: var(--workbench-blue); text-transform: uppercase; }
 .project-workbench .record-copy h1, .project-workbench .record-copy h2 {
@@ -99,20 +99,35 @@
   .workbench-record { grid-template-columns: 30% minmax(0, 1fr); padding: 8px; }
 }
 
-.dock-previews { display: grid; gap: 14px; justify-content: center; padding: 12px; }
-.dock-previews figure { margin: 0; text-align: center; }
-.dock-previews img {
-  display: block;
-  width: min(100%, 240px);
-  height: auto;
-  margin-inline: auto;
-  image-rendering: pixelated;
-  border: 3px solid #293c50;
+dock-preview, dock-code { display: block; }
+.dock-demo { min-width: 0; padding: 12px; }
+.dock-demo h2 { margin: 0 0 10px; font-size: 20px; }
+.dock-screen { position: relative; width: min(100%, 280px); margin: 0 auto; background: #131d31; box-shadow: 0 0 0 3px #293c50; }
+.dock-screen img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
+.dock-state { position: absolute; top: 26.5%; left: 53%; width: 40%; background: #131d31; color: #91a3cc; font: 10px Tahoma, sans-serif; }
+.dock-progress { position: absolute; top: 82.5%; left: 5%; width: 90%; height: 1.67%; background: #28364e; }
+.dock-progress > span { display: block; height: 100%; background: #a0baef; }
+.dock-controls, .dock-downloads { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 13px; }
+.dock-controls button, dock-code button, .dock-downloads a {
+  border: 1px solid #819db3;
+  background: #edf6fa;
+  color: #193c79;
+  font-weight: 700;
+  padding: 6px 9px;
+  cursor: pointer;
 }
-.dock-previews figcaption { margin-top: 5px; font-size: 13px; font-weight: 700; }
-.dock-previews p { margin: 0; color: #46617a; font-size: 12px; text-align: center; }
-
-@media (max-width: 640px) {
-  .dock-previews { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .dock-previews p { grid-column: 1 / -1; }
+.dock-seek, .dock-demo p { display: grid; gap: 6px; color: #46617a; font-size: 12px; }
+.dock-build {
+  margin-top: 18px;
+  padding: clamp(15px, 3vw, 30px);
+  border: 1px solid var(--workbench-line);
+  background: #f7faf9;
 }
+.dock-build h3 { margin: 22px 0 8px; font-size: 18px; }
+.dock-build table { border-collapse: collapse; }
+.dock-build th, .dock-build td { border: 1px solid var(--workbench-line); padding: 5px 12px; text-align: left; }
+.dock-build ol { padding-inline-start: 24px; max-width: 75ch; }
+.dock-build li { margin-bottom: 8px; }
+.dock-build .dock-downloads { max-width: none; }
+dock-code pre { max-height: 26rem; overflow: auto; padding: 14px; color: #e6eefb; background: #17293c; white-space: pre; }
+dock-code [role="status"] { margin-inline-start: 8px; font-size: 13px; }

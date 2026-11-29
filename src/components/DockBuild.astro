@@ -1,0 +1,72 @@
+---
+import { readFileSync } from 'node:fs';
+
+const firmware = readFileSync('public/downloads/spotify_usb.ino', 'utf8');
+
+const wiring = [
+  ['GND', 'GND'],
+  ['VCC and BLK', '3V3'],
+  ['SCK', 'GPIO 18'],
+  ['SDA (SPI MOSI)', 'GPIO 23'],
+  ['RES', 'GPIO 4'],
+  ['DC', 'GPIO 2'],
+];
+---
+
+<section class="dock-build record-copy" aria-labelledby="dock-setup">
+  <h2 id="dock-setup">Build your own</h2>
+  <p>You’ll need an ESP32, a 240 × 240 ST7789 SPI display, a USB data cable, and a Windows PC with Python 3 and Arduino IDE.</p>
+  <p class="dock-downloads">
+    <a href="/downloads/spotify-usb-dock.zip" download>Download firmware and Windows helper (.zip) ↓</a>
+    <a href="/downloads/spotify_usb.ino" download>Download sketch (.ino) ↓</a>
+  </p>
+
+  <h3>Wire the display</h3>
+  <p>Unplug the ESP32 while wiring the display. The project uses the 3.3 V pins shown below.</p>
+  <table>
+    <thead><tr><th scope="col">ST7789 pin</th><th scope="col">ESP32 pin</th></tr></thead>
+    <tbody>{wiring.map(([display, esp32]) => <tr><th scope="row">{display}</th><td>{esp32}</td></tr>)}</tbody>
+  </table>
+
+  <h3>Flash and run</h3>
+  <ol>
+    <li>Extract the ZIP. Open <code>spotify_usb/spotify_usb.ino</code> in Arduino IDE.</li>
+    <li>Install <strong>Adafruit GFX Library</strong> and <strong>Adafruit ST7735 and ST7789 Library</strong> from Library Manager. Choose <strong>ESP32 Dev Module</strong> and the ESP32’s COM port, then upload.</li>
+    <li>Close Arduino’s Serial Monitor and Serial Plotter to release the COM port.</li>
+    <li>Run <code>START_USB_DOCK.cmd</code>. On first launch it creates a Python environment and installs the helper’s dependencies. Select the ESP32’s COM port when prompted.</li>
+    <li>Play Spotify Web Player in Chrome or Edge and keep the helper running. If Windows chooses another browser media session, pause the other media. Open <code>http://localhost:6767</code> on the same PC to see the real live preview.</li>
+  </ol>
+
+  <h3>Arduino sketch</h3>
+  <p>Paste this into a sketch named <code>spotify_usb.ino</code>, or use the file in the ZIP.</p>
+  <dock-code>
+    <button type="button">Copy sketch</button>
+    <span role="status"></span>
+    <pre tabindex="0" aria-label="ESP32 Arduino firmware"><code>{firmware}</code></pre>
+  </dock-code>
+</section>
+
+<script>
+  class DockCode extends HTMLElement {
+    connectedCallback() {
+      const button = this.querySelector('button')!;
+      const status = this.querySelector<HTMLElement>('[role="status"]')!;
+      const source = this.querySelector('code')!;
+      button.onclick = async () => {
+        try {
+          await navigator.clipboard.writeText(source.textContent ?? '');
+          status.textContent = 'Sketch copied.';
+        } catch {
+          const range = document.createRange();
+          range.selectNodeContents(source);
+          const selection = window.getSelection();
+          selection?.removeAllRanges();
+          selection?.addRange(range);
+          status.textContent = 'Sketch selected. Press Ctrl+C or Command+C to copy.';
+        }
+      };
+    }
+  }
+
+  if (!customElements.get('dock-code')) customElements.define('dock-code', DockCode);
+</script>

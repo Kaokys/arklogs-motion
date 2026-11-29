@@ -8,7 +8,6 @@ export const projects = [
     coverAlt: 'The dock display showing a sample track, playback progress, CPU and RAM usage, and a pixel cat.',
     preview: {
       idle: '/spotify-dock-idle.png',
-      idleAlt: 'The dock display at night, waiting for Spotify to play in a browser.',
     },
     tools: ['ESP32', '240 × 240 ST7789', 'Arduino', 'Python', 'USB serial'],
     sections: [
@@ -23,10 +22,6 @@ export const projects = [
       {
         title: 'How the screen stays in sync',
         text: 'The helper renders a 240 × 240 frame and sends only changed eight-row strips at 460,800 baud. The ESP32 checks each strip with CRC32 before drawing it and sends an acknowledgment. The first full screen takes about three seconds according to the build notes. The helper reconnects on the same COM port after an unplug. A different port needs to be selected again.',
-      },
-      {
-        title: 'Running the dock',
-        text: 'Flash spotify_usb.ino from Arduino IDE with the Adafruit GFX and ST7789 libraries. Close the Serial Monitor, connect the dock with a USB data cable, then run START_USB_DOCK.cmd and select the ESP32’s COM port. Play Spotify in Chrome or Edge. Pause other browser media if Windows picks the wrong session. The helper also serves a local-only browser preview while it runs.',
       },
     ],
   },
