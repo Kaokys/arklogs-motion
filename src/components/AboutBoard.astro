@@ -2,6 +2,9 @@
 import { Image } from 'astro:assets';
 import kaoProfile from '../assets/kao-profile.png';
 
+const githubUrl = 'https://github.com/Kaokys';
+const htbUrl = 'https://profile.hackthebox.com/profile/019eee41-4fc1-736c-a67d-2744d44f8b4d';
+
 const tracks = [
   { id: '2X485T9Z5Ly0xyaghN73ed', title: 'Let It Happen', position: 't1' },
   { id: '4k3cMasUNMHi8OBYORYtvJ', title: 'Lost in Yesterday', position: 't2' },
@@ -54,9 +57,31 @@ const tracks = [
     ></iframe>
   </article>
 ))}
-<article class="sheet github" data-group="profiles"><small>DEVELOPER PROFILE</small><h2><img class="brand-icon" src="https://cdn.jsdelivr.net/npm/simple-icons@11/icons/github.svg" alt=""> GitHub</h2><p><a href="https://github.com/Kaokys">@Kaokys ↗</a></p></article>
-<article class="sheet htb" data-group="profiles"><small>LAB PROFILE</small><h2><img class="brand-icon" src="https://cdn.jsdelivr.net/npm/simple-icons@11/icons/hackthebox.svg" alt=""> Hack The Box</h2><p>Cybersecurity labs</p></article>
-<article class="sheet social" data-group="profiles"><small>SOCIAL</small><div class="socials"><a href="https://github.com/Kaokys"><img class="brand-icon" src="https://cdn.jsdelivr.net/npm/simple-icons@11/icons/github.svg" alt=""><span>GitHub</span></a><div><img class="brand-icon" src="https://cdn.jsdelivr.net/npm/simple-icons@11/icons/medium.svg" alt=""><span>Medium</span></div><div><img class="brand-icon" src="https://cdn.jsdelivr.net/npm/simple-icons@11/icons/instagram.svg" alt=""><span>Instagram</span></div><div><img class="brand-icon" src="https://cdn.jsdelivr.net/npm/simple-icons@11/icons/linkedin.svg" alt=""><span>LinkedIn</span></div></div></article>
+<a class="sheet github profile-link" data-group="profiles" href={githubUrl}>
+  <small><img class="brand-icon" src="https://cdn.jsdelivr.net/npm/simple-icons@11/icons/github.svg" alt=""> GitHub</small>
+  <div class="profile-account">
+    <img class="profile-avatar" src="https://avatars.githubusercontent.com/u/211370386?v=4&s=96" width="36" height="36" alt="" decoding="async">
+    <div><h2>Kao9</h2><p>@Kaokys</p></div>
+    <span class="profile-arrow" aria-hidden="true">↗</span>
+  </div>
+</a>
+<a class="sheet htb profile-link" data-group="profiles" href={htbUrl}>
+  <small><img class="brand-icon" src="https://cdn.jsdelivr.net/npm/simple-icons@11/icons/hackthebox.svg" alt=""> Hack The Box</small>
+  <div class="profile-account">
+    <img class="profile-avatar" src="https://htb-sso-prod-public-storage.s3.eu-central-1.amazonaws.com/users/0c804a63-7270-4243-8841-39525dc1e1bd-avatar.png" width="36" height="36" alt="" decoding="async">
+    <div><h2>ImKao</h2><p>Cybersecurity labs</p></div>
+    <span class="profile-arrow" aria-hidden="true">↗</span>
+  </div>
+</a>
+<article class="sheet social" data-group="profiles">
+  <small>SOCIAL</small>
+  <div class="socials">
+    <a href={githubUrl}><img class="brand-icon" src="https://cdn.jsdelivr.net/npm/simple-icons@11/icons/github.svg" alt=""><span>GitHub</span></a>
+    <a href="https://medium.com/@chsirawich098"><img class="brand-icon" src="https://cdn.jsdelivr.net/npm/simple-icons@11/icons/medium.svg" alt=""><span>Medium</span></a>
+    <a href="https://www.instagram.com/kao_srw19/"><img class="brand-icon" src="https://cdn.jsdelivr.net/npm/simple-icons@11/icons/instagram.svg" alt=""><span>Instagram</span></a>
+    <div><img class="brand-icon" src="https://cdn.jsdelivr.net/npm/simple-icons@11/icons/linkedin.svg" alt=""><span>LinkedIn</span></div>
+  </div>
+</article>
 <figure class="sheet photo snap1" data-group="images"><button type="button" class="enlarge" aria-label="Enlarge Arklogs landscape illustration"><img src="/atlas-landscape.svg" alt="Arklogs landscape illustration"></button><figcaption>Love this slice of the homepage.</figcaption></figure>
 <figure class="sheet photo snap2" data-group="images"><button type="button" class="enlarge" aria-label="Enlarge Layered project illustration"><img src="/atlas-prj.svg" alt="Layered project illustration"></button><figcaption>Sketch for the project card.</figcaption></figure>
 </div>
