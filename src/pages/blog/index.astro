@@ -22,9 +22,8 @@ const dateFormat = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZ
           <Image src={profile} alt="" width={72} height={72} />
           <span><b>Kao</b><span>Cybersecurity student</span></span>
         </a>
-        {posts.length > 0 && <button class="filters-toggle" type="button" aria-expanded="false" aria-controls="blog-filters" hidden>Filters</button>}
         {posts.length > 0 && (
-          <form id="blog-filters" class="archive-filters" aria-label="Filter posts" hidden>
+          <form class="archive-filters" aria-label="Filter posts" hidden>
             <label class="post-search">Search <input type="search" name="q" placeholder="Search posts" /></label>
             <fieldset>
               <legend>Categories</legend>
@@ -46,7 +45,6 @@ const dateFormat = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZ
       </aside>
       <div class="blog-results">
         <p class="blog-result-count" data-result-count aria-live="polite" hidden></p>
-        <div class="blog-scroll" role="region" aria-label="Blog posts" tabindex="0">
         {posts.length === 0 ? <p class="blog-empty">No posts yet.</p> : <ul class="blog-posts">
           {posts.map(({ id, data }) => (
             <li data-post data-category={data.archiveCategory ?? data.category} data-tags={JSON.stringify(data.tags)}>
@@ -63,7 +61,6 @@ const dateFormat = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZ
             </li>
           ))}
         </ul>}
-        </div>
       </div>
     </div>
   </section>
@@ -77,38 +74,21 @@ const dateFormat = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZ
   }
   .blog-archive {
     height: 100%;
-    display: grid;
-    grid-template-rows: auto minmax(0, 1fr);
-    overflow: hidden;
+    overflow: auto;
     padding: clamp(1rem, 3vw, 3rem);
     color: #182e44;
   }
-  .blog-mast, .magazine { width: 100%; max-width: 76rem; margin-inline: auto; }
+  .blog-mast, .magazine { max-width: 76rem; margin-inline: auto; }
   .blog-mast { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1rem; }
   .blog-mast h1 { margin: 0; font: italic 700 clamp(1.65rem, 3vw, 2.35rem) Georgia, serif; }
   .magazine {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(13rem, 22%);
-    grid-template-rows: minmax(0, 1fr);
     align-items: start;
     gap: clamp(1.3rem, 3vw, 2.8rem);
   }
   .blog-rail { grid-area: 1 / 2; display: grid; gap: .9rem; min-width: 0; }
-  .blog-results {
-    grid-area: 1 / 1;
-    min-width: 0;
-    min-height: 0;
-    height: 100%;
-    display: grid;
-    grid-template-rows: auto minmax(0, 1fr);
-  }
-  .blog-scroll {
-    grid-row: 2;
-    min-height: 0;
-    overflow: auto;
-    overscroll-behavior-y: contain;
-    scrollbar-color: #7c8b98 #ebf2f5;
-  }
+  .blog-results { grid-area: 1 / 1; min-width: 0; }
   .magazine-author, .archive-filters, .blog-post {
     border: var(--archive-card-border);
     background: var(--archive-card-surface);
@@ -118,7 +98,6 @@ const dateFormat = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZ
   .magazine-author img { width: 3rem; height: 3rem; border: 1px solid #829caf; object-fit: cover; }
   .magazine-author span span { display: block; font-size: .8rem; }
   .archive-filters:not([hidden]) { display: grid; gap: .75rem; padding: .75rem; }
-  .filters-toggle { display: none; }
   .archive-filters fieldset { min-width: 0; padding: .35rem 0 0; margin: 0; border: 0; }
   .archive-filters legend, .post-search { font-weight: 700; font-size: .85rem; }
   .post-search input { width: 100%; border-width: 0 0 2px; background: #f5f9fa; }
@@ -142,31 +121,9 @@ const dateFormat = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZ
   .blog-card-tags { display: flex; flex-wrap: wrap; gap: .35rem; padding: 0; margin: .5rem 0; list-style: none; }
   .blog-card-tags li { padding: .15rem .4rem; background: #e6f0f6; border: 1px solid #a1b7c6; font-size: .8rem; }
   .blog-read { display: flex; justify-content: space-between; padding-top: .45rem; border-top: 1px solid #a1b7c6; color: #1d409d; font-weight: 700; font-size: .875rem; }
-  @media (max-width: 720px), (max-height: 650px) {
-    .magazine { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 1rem; }
+  @media (max-width: 720px) {
+    .magazine { grid-template-columns: minmax(0, 1fr); }
     .blog-rail, .blog-results { grid-area: auto; }
-    .blog-rail { position: relative; z-index: 1; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
-    .magazine-author { padding: .35rem .55rem; }
-    .magazine-author img { width: 2rem; height: 2rem; }
-    .filters-toggle:not([hidden]) {
-      display: inline-block;
-      min-height: 2.75rem;
-      padding: .5rem .8rem;
-      border: var(--archive-card-border);
-      background: var(--archive-card-surface);
-      box-shadow: 3px 4px #8da8ba;
-      color: #1d409d;
-      font: inherit;
-      cursor: pointer;
-    }
-    .filters-toggle[aria-expanded="false"] + .archive-filters { display: none; }
-    .archive-filters {
-      position: absolute;
-      inset: calc(100% + .5rem) 0 auto auto;
-      width: min(100%, 20rem);
-      max-height: min(50dvh, 20rem);
-      overflow: auto;
-    }
   }
   @media (max-width: 460px) {
     .blog-post:has(.magazine-cover) { grid-template-columns: minmax(0, 1fr); }
@@ -180,8 +137,6 @@ const dateFormat = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZ
     const form = archive?.querySelector('form');
     const count = archive?.querySelector<HTMLElement>('[data-result-count]');
     if (!archive || !form || !count || !form.hidden) return;
-    const toggle = archive.querySelector<HTMLButtonElement>('.filters-toggle');
-    const scroll = archive.querySelector('.blog-scroll');
 
     const posts = [...archive.querySelectorAll<HTMLElement>('[data-post]')];
     const fields = [...form.querySelectorAll('input')];
@@ -215,23 +170,10 @@ const dateFormat = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZ
       }
       const queryString = params.toString();
       history.replaceState(history.state, '', location.pathname + (queryString ? '?' + queryString : '') + location.hash);
-      if (scroll) scroll.scrollTop = 0;
     };
 
     form.hidden = false;
     count.hidden = false;
-    if (toggle) {
-      toggle.hidden = false;
-      toggle.addEventListener('click', () => {
-        const isOpen = toggle.getAttribute('aria-expanded') === 'true';
-        toggle.setAttribute('aria-expanded', String(!isOpen));
-      });
-      archive.addEventListener('keydown', event => {
-        if (!(event instanceof KeyboardEvent) || event.key !== 'Escape' || toggle.getAttribute('aria-expanded') !== 'true') return;
-        toggle.setAttribute('aria-expanded', 'false');
-        toggle.focus();
-      });
-    }
     form.addEventListener('input', update);
     form.addEventListener('reset', () => queueMicrotask(update));
     form.addEventListener('submit', event => event.preventDefault());
