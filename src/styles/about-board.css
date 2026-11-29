@@ -281,11 +281,6 @@
 }
 #kao-screen-board .profile-note dt {font:10px/1.1 'Courier New',monospace;text-transform:uppercase;color:#46596d}
 #kao-screen-board .profile-note dd {margin:0;font:700 11px/1.15 Georgia,serif}
-#kao-screen-board .after-hours {border:0;padding:3px 0;background:transparent;color:#254788;font:700 12px Arial;cursor:pointer;text-decoration:underline;text-underline-offset:2px}
-#kao-screen-board .after-hours-dialog {width:min(92vw,460px);padding:18px;background:#faf8ee}
-#kao-screen-board .after-hours-dialog .close {display:block;margin:0 0 12px auto}
-#kao-screen-board .after-hours-dialog h2 {font:italic 700 29px/1.1 Georgia,serif}
-#kao-screen-board .after-hours-dialog p {margin-top:10px;font:15px/1.5 Georgia,serif}
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
   #kao-screen-board .sheet {
     transition:translate 190ms ease-out, rotate 190ms ease-out, scale 190ms ease-out, box-shadow 190ms ease-out;
