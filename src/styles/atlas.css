@@ -3,6 +3,12 @@
 .index-screen .writing-board,.blog-sheet {border-top:2px solid var(--atlas-blue)}
 .index-screen .writing-records {background:#edf2ed url('/atlas-landscape.svg') center/cover no-repeat}
 .index-screen .notes-empty {background:#f9faf6ec;color:var(--atlas-ink);border:1px solid #9eb3c5}
+:root {
+  --archive-card-border: 2px solid #829caf;
+  --archive-card-surface: linear-gradient(150deg, #fff 12%, #f3f8fa 63%, #cee4f0);
+  --archive-card-shadow: inset 1px 1px 0 #fff, inset -2px -2px 0 #d4e4ea,
+    3px 4px 0 #c4d7e1, 6px 8px 0 #8da8ba, 10px 15px 16px #55758f42;
+}
 .blog-post {border-left:2px solid var(--atlas-blue)}
 .home-screen .map-zone {background-image:url('/atlas-landscape.svg'),url('/graphic-atlas.svg')}
 .home-screen .node-art img {opacity:1;object-fit:cover}
@@ -18,11 +24,10 @@
   pointer-events: none;
 }
 .home-screen .route-track .route-node {
-  border: 2px solid #829caf;
-  background: linear-gradient(150deg, #fff 12%, #f3f8fa 63%, #cee4f0);
+  border: var(--archive-card-border);
+  background: var(--archive-card-surface);
   color: #182e44;
-  box-shadow: inset 1px 1px 0 #fff, inset -2px -2px 0 #d4e4ea,
-    3px 4px 0 #c4d7e1, 6px 8px 0 #8da8ba, 10px 15px 16px #55758f42;
+  box-shadow: var(--archive-card-shadow);
 }
 .home-screen .route-node .node-index {color:#365571}
 .home-screen .route-node .node-index i {background:#7896aa}

@@ -1,59 +1,67 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
+import profile from '../../assets/kao-profile.png';
 
 const posts = (await getCollection('posts', ({ data }) => !data.draft))
   .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 const categories = [...new Set(posts.map(({ data }) => data.archiveCategory ?? data.category))].sort();
 const tags = [...new Set(posts.flatMap(({ data }) => data.tags))].sort();
+const dateFormat = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZone: 'UTC' });
 ---
 <BaseLayout title="Blog" description="Write-ups, field notes, and experiments from Kao.">
   <section class="blog-archive" aria-labelledby="blog-title" data-blog-archive>
     <header class="blog-mast">
-      <div>
-        <h1 id="blog-title">Blog</h1>
-        <p>Write-ups, field notes, and experiments.</p>
-        <a class="archive-feed-link" href="/rss.xml">RSS feed <span aria-hidden="true">↗</span></a>
-      </div>
-      {posts.length > 0 && (
-      <form class="archive-filters" aria-label="Filter posts" hidden>
-        <label class="post-search">
-          <span aria-hidden="true">⌕</span>
-          <input type="search" name="q" aria-label="Search posts" placeholder="Search posts" />
-        </label>
-        <details class="filter-drawer">
-          <summary>Filters <span data-active-filters hidden></span></summary>
-          <div class="filter-options">
-            <label>Category <select name="category"><option value="">All categories</option>{categories.map((category) => <option>{category}</option>)}</select></label>
-            <label>Tag <select name="tag"><option value="">All tags</option>{tags.map((tag) => <option>{tag}</option>)}</select></label>
-            <button type="reset">Clear filters</button>
-          </div>
-        </details>
-      </form>
-      )}
+      <h1 id="blog-title">Blog</h1>
+      <a class="archive-feed-link" href="/rss.xml">RSS feed <span aria-hidden="true">↗</span></a>
     </header>
-    <div class="blog-results">
-      <p class="blog-result-count" data-result-count aria-live="polite" hidden></p>
-      {posts.length === 0 ? <p class="blog-empty">No posts yet.</p> : <ul class="blog-posts">
-        {posts.map(({ id, data }) => (
-          <li data-post data-category={data.archiveCategory ?? data.category} data-tags={JSON.stringify(data.tags)}>
-            <a class="blog-post" href={`/blog/${id}/`}>
-              {data.cover && (
-                <div class="dispatch-cover">
-                  <img src={data.cover} alt={data.coverAlt ?? ''} width="320" height="180" decoding="async" />
-                </div>
-              )}
-              <div class="dispatch-note">
-                <p class="blog-meta">{data.archiveCategory ?? data.category} · <time datetime={data.date.toISOString()}>{data.date.toLocaleDateString('en-GB', { dateStyle: 'medium', timeZone: 'UTC' })}</time></p>
-                <h2>{data.title}</h2>
-                <p class="blog-excerpt" lang={data.language}>{data.description}</p>
-                {data.tags.length > 0 && <ul class="blog-card-tags" aria-label="Tags">{data.tags.map((tag) => <li>{tag}</li>)}</ul>}
-                <span class="blog-read">Read article <span aria-hidden="true">↗</span></span>
+    <div class="magazine">
+      <aside class="blog-rail" aria-label="Author and post filters">
+        <a href="/about/" class="magazine-author">
+          <Image src={profile} alt="" width={72} height={72} />
+          <span><b>Kao</b><span>Cybersecurity student</span></span>
+        </a>
+        {posts.length > 0 && (
+          <form class="archive-filters" aria-label="Filter posts" hidden>
+            <label class="post-search">Search <input type="search" name="q" placeholder="Search posts" /></label>
+            <fieldset>
+              <legend>Categories</legend>
+              <div class="filter-choices">
+                <label><input type="radio" name="category" value="" checked /><span>All posts</span></label>
+                {categories.map(category => <label><input type="radio" name="category" value={category} /><span>{category}</span></label>)}
               </div>
-            </a>
-          </li>
-        ))}
-      </ul>}
+            </fieldset>
+            <fieldset>
+              <legend>Tags</legend>
+              <div class="filter-choices">
+                <label><input type="radio" name="tag" value="" checked /><span>All tags</span></label>
+                {tags.map(tag => <label><input type="radio" name="tag" value={tag} /><span>{tag}</span></label>)}
+              </div>
+            </fieldset>
+            <button type="reset">Clear filters</button>
+          </form>
+        )}
+      </aside>
+      <div class="blog-results">
+        <p class="blog-result-count" data-result-count aria-live="polite" hidden></p>
+        {posts.length === 0 ? <p class="blog-empty">No posts yet.</p> : <ul class="blog-posts">
+          {posts.map(({ id, data }) => (
+            <li data-post data-category={data.archiveCategory ?? data.category} data-tags={JSON.stringify(data.tags)}>
+              <a class="blog-post" href={`/blog/${id}/`}>
+                <div class="magazine-copy">
+                  <p class="blog-meta">{data.archiveCategory ?? data.category} · <time datetime={data.date.toISOString()}>{dateFormat.format(data.date)}</time></p>
+                  <h2>{data.title}</h2>
+                  <p class="blog-excerpt" lang={data.language}>{data.description}</p>
+                  {data.tags.length > 0 && <ul class="blog-card-tags" aria-label="Tags">{data.tags.map(tag => <li>{tag}</li>)}</ul>}
+                  <span class="blog-read">Read article <span aria-hidden="true">↗</span></span>
+                </div>
+                {data.cover && <div class="magazine-cover"><img src={data.cover} alt={data.coverAlt ?? ''} width="320" height="180" decoding="async" loading="lazy" /></div>}
+              </a>
+            </li>
+          ))}
+        </ul>}
+      </div>
     </div>
   </section>
 </BaseLayout>
@@ -62,143 +70,60 @@ const tags = [...new Set(posts.flatMap(({ data }) => data.tags))].sort();
   .blog-archive {
     min-height: 100%;
     padding: clamp(1rem, 3vw, 3rem);
-    background: #edf2ed url('/atlas-landscape.svg') center top / max(100%, 62rem) auto repeat-y;
-    color: #19374e;
+    background: url('/atlas-landscape.svg') center top / max(100%, 62rem) auto repeat-y #cedee7;
+    background-blend-mode: luminosity;
+    color: #182e44;
   }
-  .blog-empty, .blog-result-count {
-    background: #f5f8f8;
-    border: 1px solid #a3b8c5;
-  }
-  .blog-mast { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: .9rem; }
+  .blog-mast, .magazine { max-width: 76rem; margin-inline: auto; }
+  .blog-mast { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 1rem; }
   .blog-mast h1 { margin: 0; font: italic 700 clamp(1.65rem, 3vw, 2.35rem) Georgia, serif; }
-  .blog-mast p { margin: .25rem 0 .4rem; line-height: 1.5; }
-  .blog-mast .archive-feed-link { display: inline-block; margin: 0; }
-  .archive-filters:not([hidden]) {
-    display: flex;
-    align-items: center;
-    gap: .6rem;
-    width: min(100%, 22rem);
-  }
-  .archive-filters .post-search {
-    display: flex;
-    align-items: center;
-    gap: .45rem;
-    min-width: 0;
-    padding-left: .7rem;
-    border-bottom: 2px solid #4869a3;
-    background: #eef5f8;
-  }
-  .post-search span { font-size: 1.45rem; color: #294f94; }
-  .post-search input {
-    width: 100%;
-    border: 0;
-    background: transparent;
-  }
-  .filter-drawer { position: relative; z-index: 2; flex: none; }
-  .filter-drawer summary {
-    list-style: none;
-    display: flex;
-    align-items: center;
-    gap: .45rem;
-    min-height: 2.75rem;
-    padding: .45rem .7rem;
-    border: 1px solid #8da9c1;
-    background: #f9f7ef;
-    box-shadow: 3px 3px #64829c52;
-    color: #234785;
-    cursor: pointer;
-    font: 700 .82rem/1.2 monospace;
-  }
-  .filter-drawer summary::-webkit-details-marker { display: none; }
-  .filter-drawer summary::after { content: '+'; font-size: 1.1rem; }
-  .filter-drawer[open] summary::after { content: '−'; }
-  .filter-drawer summary span { color: #fff; background: #355892; padding: .15rem .3rem; }
-  .filter-options {
-    position: absolute;
-    top: calc(100% + .55rem);
-    right: 0;
-    width: min(17rem, calc(100vw - 3rem));
+  .magazine {
     display: grid;
-    gap: .7rem;
-    padding: .85rem;
-    border: 1px solid #8da9c1;
-    border-top: 3px solid #4869a3;
-    background: #f9f7ef;
-    box-shadow: 4px 5px #64829c52;
+    grid-template-columns: minmax(0, 1fr) minmax(13rem, 22%);
+    align-items: start;
+    gap: clamp(1.3rem, 3vw, 2.8rem);
   }
-  .filter-options label { font-family: monospace; }
-  .filter-options select { background: transparent; border-width: 0 0 1px; padding-inline: .2rem; }
-  .filter-options button {
-    justify-self: start;
-    padding-inline: .35rem;
-    border: 0;
-    background: transparent;
-    color: #234785;
-    text-decoration: underline;
+  .blog-rail { grid-area: 1 / 2; display: grid; gap: .9rem; min-width: 0; }
+  .blog-results { grid-area: 1 / 1; min-width: 0; }
+  .magazine-author, .archive-filters, .blog-post {
+    border: var(--archive-card-border);
+    background: var(--archive-card-surface);
+    box-shadow: var(--archive-card-shadow);
   }
-  .blog-results { min-width: 0; max-width: 68rem; margin: 1rem auto 0; }
-  .blog-result-count, .blog-empty { width: fit-content; padding: .35rem .6rem; margin: 0 0 .65rem; font-size: .85rem; }
-  .blog-posts { gap: clamp(1.5rem, 3vw, 2.5rem); padding: .65rem clamp(.3rem, 2vw, 1.2rem) 1rem; }
-  .blog-post {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: clamp(1.5rem, 5vw, 4.5rem);
-    padding: 0;
-    border: 0;
-    background: transparent;
-  }
-  .blog-post:has(.dispatch-cover) { grid-template-columns: min(28%, 17rem) minmax(0, 1fr); }
-  .dispatch-cover {
-    position: relative;
-    padding: .45rem .45rem .8rem;
-    background: #fffbef;
-    box-shadow: 4px 5px #59708065;
-    transform: rotate(-4deg);
-  }
-  .dispatch-cover::before {
-    content: '';
-    position: absolute;
-    top: -.45rem;
-    left: 42%;
-    width: 3.3rem;
-    height: 1rem;
-    background: #d5c294b3;
-    transform: rotate(8deg);
-  }
-  .dispatch-cover img {
-    width: 100%;
-    height: auto;
-    aspect-ratio: 16 / 9;
-    object-fit: contain;
-    object-position: center;
-    background: #fff;
-    border: 1px solid #a3b8c5;
-  }
-  .dispatch-note {
-    min-width: 0;
-    padding: clamp(.8rem, 1.5vw, 1.05rem);
-    background: #f3f8fa;
-    border: 1px solid #a3b8c5;
-    box-shadow: 4px 5px #57758e55;
-    transform: rotate(1.25deg);
-  }
-  .blog-post:is(:hover, :focus-visible) .dispatch-note {
-    border-color: #234bb1;
-  }
-  .blog-post h2 {
-    font-size: clamp(1.3rem, 2.3vw, 1.8rem);
-    font-weight: 700;
-    letter-spacing: normal;
-    overflow-wrap: anywhere;
-  }
-  .blog-excerpt { line-height: 1.65; }
+  .magazine-author { display: flex; align-items: center; gap: .7rem; padding: .65rem; }
+  .magazine-author img { width: 3rem; height: 3rem; border: 1px solid #829caf; object-fit: cover; }
+  .magazine-author span span { display: block; font-size: .8rem; }
+  .archive-filters:not([hidden]) { display: grid; gap: .75rem; padding: .75rem; }
+  .archive-filters fieldset { min-width: 0; padding: .35rem 0 0; margin: 0; border: 0; }
+  .archive-filters legend, .post-search { font-weight: 700; font-size: .85rem; }
+  .post-search input { width: 100%; border-width: 0 0 2px; background: #f5f9fa; }
+  .filter-choices { display: flex; flex-wrap: wrap; gap: .3rem; }
+  .archive-filters .filter-choices label { display: block; position: relative; flex: none; cursor: pointer; }
+  .filter-choices input { position: absolute; width: 1px; height: 1px; min-height: 0; padding: 0; opacity: 0; }
+  .filter-choices span { display: block; padding: .3rem .45rem; border: 1px solid #9cb5c8; background: #edf4f8; overflow-wrap: anywhere; }
+  .filter-choices input:checked + span { background: #1d409d; border-color: #1d409d; color: white; }
+  .filter-choices input:focus-visible + span { outline: 2px solid #1d409d; outline-offset: 2px; }
+  .archive-filters button { justify-self: start; background: transparent; border: 0; color: #1d409d; text-decoration: underline; }
+  .blog-result-count, .blog-empty { width: fit-content; padding: .22rem .5rem; margin: 0 0 .7rem; background: #f0f6f8; font-size: .85rem; }
+  .blog-posts { grid-template-columns: minmax(0, 1fr); gap: 1.4rem; padding: 0 .5rem 1.2rem 0; }
+  .blog-post { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(.9rem, 3vw, 2rem); padding: clamp(.8rem, 1.8vw, 1.25rem); }
+  .blog-post:has(.magazine-cover) { grid-template-columns: minmax(0, 1fr) min(31%, 15rem); }
+  .blog-post:is(:hover, :focus-visible) { border-color: #6085bf; }
+  .magazine-copy { min-width: 0; }
+  .magazine-cover { padding: .3rem; border: 2px solid #a1b7c6; background: #daefff; }
+  .magazine-cover img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; background: #fff; filter: saturate(.8); }
+  .blog-post h2 { font-size: clamp(1.2rem, 2.3vw, 1.85rem); font-weight: 700; letter-spacing: normal; overflow-wrap: anywhere; }
+  .blog-excerpt { line-height: 1.6; }
   .blog-card-tags { display: flex; flex-wrap: wrap; gap: .35rem; padding: 0; margin: .5rem 0; list-style: none; }
-  .blog-card-tags li { padding: .15rem .4rem; background: #e8f0f4; border: 1px solid #b8cbd6; font-size: .8rem; }
-  .blog-read { display: flex; justify-content: space-between; padding-top: .55rem; border-top: 1px solid #bbcbd5; color: #234bb1; font-weight: 700; font-size: .875rem; }
-  @media (max-width: 580px) {
-    .blog-post:has(.dispatch-cover) { grid-template-columns: minmax(0, 1fr); gap: 1.65rem; }
-    .dispatch-cover { width: min(82%, 20rem); justify-self: center; }
-    .dispatch-note { transform: none; }
+  .blog-card-tags li { padding: .15rem .4rem; background: #e6f0f6; border: 1px solid #a1b7c6; font-size: .8rem; }
+  .blog-read { display: flex; justify-content: space-between; padding-top: .45rem; border-top: 1px solid #a1b7c6; color: #1d409d; font-weight: 700; font-size: .875rem; }
+  @media (max-width: 720px) {
+    .magazine { grid-template-columns: minmax(0, 1fr); }
+    .blog-rail, .blog-results { grid-area: auto; }
+  }
+  @media (max-width: 460px) {
+    .blog-post:has(.magazine-cover) { grid-template-columns: minmax(0, 1fr); }
+    .magazine-cover { grid-row: 1; }
   }
 </style>
 
@@ -208,44 +133,46 @@ const tags = [...new Set(posts.flatMap(({ data }) => data.tags))].sort();
     const form = archive?.querySelector('form');
     const count = archive?.querySelector<HTMLElement>('[data-result-count]');
     if (!archive || !form || !count || !form.hidden) return;
+
     const posts = [...archive.querySelectorAll<HTMLElement>('[data-post]')];
-    if (posts.length === 0) return;
-    const search = form.querySelector<HTMLInputElement>('[name=q]')!;
-    const category = form.querySelector<HTMLSelectElement>('[name=category]')!;
-    const tag = form.querySelector<HTMLSelectElement>('[name=tag]')!;
-    const activeFilters = form.querySelector<HTMLElement>('[data-active-filters]');
-    const fields = [search, category, tag];
+    const fields = [...form.querySelectorAll('input')];
+    const params = new URLSearchParams(location.search);
+    for (const field of fields) {
+      const value = params.get(field.name) ?? '';
+      if (field.type === 'radio') {
+        if (field.value === value) field.checked = true;
+      }
+      else field.value = value;
+    }
+
     const update = () => {
-      const params = new URLSearchParams(location.search);
-      const query = search.value.trim().toLowerCase();
+      const values = new FormData(form);
+      const query = String(values.get('q') ?? '').trim().toLowerCase();
+      const category = values.get('category');
+      const tag = String(values.get('tag') ?? '');
       let visible = 0;
       for (const post of posts) {
         const tags: string[] = JSON.parse(post.dataset.tags ?? '[]');
         post.hidden = !post.textContent?.toLowerCase().includes(query)
-          || Boolean(category.value && post.dataset.category !== category.value)
-          || Boolean(tag.value && !tags.includes(tag.value));
+          || Boolean(category && post.dataset.category !== category)
+          || Boolean(tag && !tags.includes(tag));
         if (!post.hidden) visible++;
       }
       count.textContent = visible ? `${visible} ${visible === 1 ? 'post' : 'posts'}` : 'No posts match these filters.';
-      if (activeFilters) {
-        const selected = Number(Boolean(category.value)) + Number(Boolean(tag.value));
-        activeFilters.hidden = selected === 0;
-        activeFilters.textContent = String(selected);
-      }
-      for (const field of fields) {
-        if (field.value) params.set(field.name, field.value);
-        else params.delete(field.name);
+      const params = new URLSearchParams(location.search);
+      for (const [name, value] of values) {
+        if (value) params.set(name, String(value));
+        else params.delete(name);
       }
       const queryString = params.toString();
       history.replaceState(history.state, '', location.pathname + (queryString ? '?' + queryString : '') + location.hash);
     };
-    const params = new URLSearchParams(location.search);
-    for (const field of fields) field.value = params.get(field.name) ?? '';
+
     form.hidden = false;
     count.hidden = false;
     form.addEventListener('input', update);
     form.addEventListener('reset', () => queueMicrotask(update));
-    form.addEventListener('submit', (event) => event.preventDefault());
+    form.addEventListener('submit', event => event.preventDefault());
     update();
   }
 
