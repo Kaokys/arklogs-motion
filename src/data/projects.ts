@@ -5,6 +5,8 @@ export const projects = [
     category: 'Embedded systems',
     summary: 'A USB-powered 240 × 240 display for Spotify playback and PC stats from my Windows desktop.',
     cover: '/spotify-dock-playing.png',
+    coverWidth: 240,
+    coverHeight: 240,
     coverAlt: 'The dock display showing a sample track, playback progress, CPU and RAM usage, and a pixel cat.',
     preview: {
       idle: '/spotify-dock-idle.png',
@@ -31,6 +33,8 @@ export const projects = [
     category: 'Frontend',
     summary: 'My personal archive for projects, cybersecurity write-ups, and experiments in web design.',
     cover: '/arklogs-homepage.webp',
+    coverWidth: 1280,
+    coverHeight: 800,
     coverAlt: 'Screenshot of the live Arklogs homepage with four tilted route cards over a blue map.',
     tools: ['Astro', 'TypeScript', 'CSS', 'SVG'],
     links: [

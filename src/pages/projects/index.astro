@@ -12,7 +12,7 @@ import '../../styles/projects.css';
       {projects.map(project => (
         <li>
           <a class="workbench-record" href={`/projects/${project.slug}/`}>
-            <div class="record-figure"><img src={project.cover} alt="" /></div>
+            <div class="record-figure"><img src={project.cover} width={project.coverWidth} height={project.coverHeight} alt="" /></div>
             <div class="record-copy">
               <small>{project.category}</small>
               <h2>{project.title}</h2>

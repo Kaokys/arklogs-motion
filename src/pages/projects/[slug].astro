@@ -17,7 +17,7 @@ const { project } = Astro.props;
       {project.preview ? (
         <DockDemo playing={project.cover} idle={project.preview.idle} />
       ) : (
-        <div class="record-figure"><img src={project.cover} alt={project.coverAlt} /></div>
+        <div class="record-figure"><img src={project.cover} width={project.coverWidth} height={project.coverHeight} alt={project.coverAlt} /></div>
       )}
       <div class="record-copy">
         <small>{project.category}</small>
