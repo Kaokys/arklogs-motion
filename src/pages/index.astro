@@ -16,7 +16,7 @@ import { sections } from '../data/content';
       <div class="intro-top"><span class="tiny-square"></span> CURATOR'S NOTE <span class="panel-id">A—001</span></div>
       <div class="intro-main">
         <p class="overline">A PERSONAL RECORD</p>
-        <h1>Ark<br /><em>logs.</em></h1>
+        <h1 class="curator-logo"><img src="/arklogs-al-icon.png" width="1340" height="1340" alt="Arklogs" /></h1>
         <p class="intro-description">I’m Kao, a cybersecurity student who enjoys art, design, and traveling.</p>
       </div>
       <div class="intro-bottom"><span>PORTFOLIO</span><SignalMatrix /></div>
@@ -41,6 +41,20 @@ import { sections } from '../data/content';
 </BaseLayout>
 
 <style>
+  .intro-main .curator-logo { margin: 0; }
+  .curator-logo img { display: block; width: clamp(40px, 9svh, 94px); height: auto; }
+  @media (max-width: 760px), (max-height: 700px) {
+    .intro-main {
+      display: grid;
+      grid-template-columns: clamp(30px, 9vw, 55px) minmax(0, 1fr);
+      align-content: center;
+      align-items: center;
+      column-gap: 8px;
+    }
+    .intro-main .overline { grid-column: 1 / -1; }
+    .curator-logo img { width: 100%; }
+    .intro-main .intro-description { margin: 0; }
+  }
   .intro-description { max-width: 23ch; color: #334f65; }
   @media (max-width: 760px) {
     .intro-description { font-size: 12px; line-height: 1.35; }

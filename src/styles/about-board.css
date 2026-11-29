@@ -77,7 +77,7 @@
     grid-template-areas:"id id" "bio bio";
     gap:13px;
   }
-  #kao-screen-board .evidence[data-group="favorites"] {grid-template-areas:"g1 g2" "t1 t1" "t2 t2";grid-template-rows:auto 156px 156px}
+  #kao-screen-board .evidence[data-group="favorites"] {grid-template-areas:"g1 g2" "t1 t1" "t2 t2" ". vault";grid-template-rows:auto 156px 156px auto}
   #kao-screen-board .evidence[data-group="profiles"] {grid-template-areas:"gh htb" "social social"}
   #kao-screen-board .evidence[data-group="images"] {grid-template-areas:"dev dev" "snap1 snap2"}
   #kao-screen-board .evidence .sheet {display:none}
@@ -328,10 +328,6 @@
   #kao-screen-board .evidence .wallpaper-entrance { --x: 1023px; --y: 286px; --w: 126px; }
 }
 @container about-board (width < 620px) {
-  #kao-screen-board .evidence[data-group="profile"] {
-    grid-template-areas: "id id" "bio bio" ". vault";
-    grid-template-rows: auto auto auto;
-  }
   #kao-screen-board .evidence .wallpaper-entrance { padding: 7px 8px; }
   #kao-screen-board .wallpaper-entrance h2 { margin: 0 12px 0 0; font-size: 14px; }
   #kao-screen-board .vault-card-cover { float: left; width: 32px; height: 29px; margin-right: 6px; }
