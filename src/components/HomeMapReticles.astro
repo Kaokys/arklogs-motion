@@ -1,0 +1,42 @@
+---
+const targets = [
+  { x: 648, y: 126, radius: 48, period: '12s', delay: '-2s' },
+  { x: 264, y: 570, radius: 82, period: '19s', delay: '-8s' },
+  { x: 1120, y: 226, radius: 63, period: '16s', delay: '-5s' },
+];
+---
+<svg class="home-reticles" viewBox="0 0 1400 720" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true" focusable="false">
+  {targets.map(({ x, y, radius, period, delay }) => (
+    <g transform={`translate(${x} ${y})`} style={`--period: ${period}; --delay: ${delay}`}>
+      <g class="reticle-ring">
+        <circle cx="0" cy="0" r={radius} stroke="#215bc4" stroke-width="2" stroke-dasharray={`${radius * .7} ${radius * 2.44}`} opacity=".62" />
+        <circle cx="0" cy="0" r={radius + 6} stroke="#3269bb" stroke-width="1" stroke-dasharray={`3 ${(radius + 6) * 3.14 - 3}`} opacity=".7" />
+      </g>
+      <g class="reticle-cross" stroke="#2059b8" stroke-width="1.4" opacity=".48">
+        <path d={`M${-radius - 9} 0h12m${2 * radius + 6} 0h12M0 ${-radius - 9}v12m0 ${2 * radius + 6}v12`} />
+      </g>
+    </g>
+  ))}
+</svg>
+
+<style>
+  .home-reticles {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .reticle-ring { transform-box: fill-box; transform-origin: center; }
+  @media (prefers-reduced-motion: no-preference) {
+    .reticle-ring { animation: rotate-reticle var(--period) var(--delay) linear infinite; }
+    .reticle-cross { animation: scan-reticle var(--period) var(--delay) ease-in-out infinite; }
+  }
+  @keyframes rotate-reticle {
+    to { transform: rotate(1turn); }
+  }
+  @keyframes scan-reticle {
+    0%, 100% { transform: translateX(-5px); opacity: .34; }
+    50% { transform: translateX(5px); opacity: .8; }
+  }
+</style>
