@@ -148,7 +148,6 @@
   --board-grid:
     linear-gradient(90deg,#203a6012 1px,transparent 1px) 0 0/32px 32px,
     linear-gradient(#203a6012 1px,transparent 1px) 0 0/32px 32px,
-    url("/about-board-blueprint.svg") center / 100% 100% no-repeat,
     radial-gradient(ellipse at 43% 42%,#fbf4df 0%,#e0ebef 65%,#beccd3 100%);
 }
 #kao-screen-board .evidence {background:var(--board-grid)}
@@ -158,6 +157,10 @@
 #kao-screen-board .idface .badge-portrait {border:1px solid #a0baea}
 #kao-screen-board .threads i {background:#9a3039}
 @container about-board (width >= 620px) {
+  #kao-screen-board .evidence::before {
+    content:"";position:absolute;inset:74px 225px 74px 245px;border:1px dashed #375e7c7a;border-radius:50%;
+    transform:rotate(-22deg);pointer-events:none;
+  }
   #kao-screen-board .evidence .idcard {--x:295px;--y:156px;--w:426px;--angle:-11deg;z-index:3}
   #kao-screen-board .idface,#kao-screen-board .idback {min-height:149px}
   #kao-screen-board .idface h2 {font-size:116px;line-height:.81}
