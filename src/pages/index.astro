@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CutoutWordmark from '../components/CutoutWordmark.astro';
+import HomeMapRibbons from '../components/HomeMapRibbons.astro';
 import SignalMatrix from '../components/SignalMatrix.astro';
 import ScreenHeading from '../components/ScreenHeading.astro';
 import { sections } from '../data/content';
@@ -22,6 +23,7 @@ import { sections } from '../data/content';
     <section class="map-zone" aria-label="Explore archive areas">
       <div class="map-header"><span>ARCHIVE ROUTE <b>◈</b> PORTFOLIO SECTIONS</span><span class="map-readout">04 SECTIONS</span></div>
       <div class="map-grid" aria-hidden="true"></div>
+      <HomeMapRibbons />
       <div class="atlas-particles" aria-hidden="true">{Array.from({ length: 18 }, () => <span></span>)}</div>
       <div class="map-trace" aria-hidden="true"><svg viewBox="0 0 800 400" preserveAspectRatio="none"><path d="M28 258 L205 190 L392 227 L560 130 L750 176" /></svg></div>
       <div class="route-track" aria-label="Portfolio sections">

@@ -1,0 +1,47 @@
+<svg class="map-ribbons" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="home-current-blue">
+      <stop stop-color="#357ad1" stop-opacity="0" />
+      <stop offset=".32" stop-color="#357ad1" stop-opacity=".65" />
+      <stop offset=".65" stop-color="#129eae" stop-opacity=".68" />
+      <stop offset="1" stop-color="#2758b5" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="home-current-mint">
+      <stop stop-color="#44aeb4" stop-opacity="0" />
+      <stop offset=".45" stop-color="#44aeb4" stop-opacity=".48" />
+      <stop offset=".72" stop-color="#4279cf" stop-opacity=".54" />
+      <stop offset="1" stop-color="#4279cf" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <g class="current current-blue">
+    <path d="M190 315C395 224 569 354 716 274C797 231 826 141 898 151C996 166 1086 326 1298 261C1087 354 981 192 896 174C832 158 810 253 723 290C562 366 393 243 190 315Z" fill="url(#home-current-blue)" opacity=".7" />
+    <path d="M190 315C395 224 569 354 716 274C797 231 826 141 898 151C996 166 1086 326 1298 261" stroke="url(#home-current-blue)" stroke-width="2" />
+  </g>
+  <g class="current current-mint">
+    <path d="M169 390C360 451 475 344 621 365C794 393 861 492 1011 428C1083 397 1160 349 1309 375C1162 373 1097 420 1018 447C856 506 785 410 620 380C471 352 365 466 169 390Z" fill="url(#home-current-mint)" opacity=".76" />
+    <path d="M169 390C360 451 475 344 621 365C794 393 861 492 1011 428C1083 397 1160 349 1309 375" stroke="url(#home-current-mint)" stroke-width="2" />
+  </g>
+</svg>
+
+<style>
+  .map-ribbons {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .current { transform-origin: center; transform-box: fill-box; }
+  @media (prefers-reduced-motion: no-preference) {
+    .current-blue { animation: blue-current 16s ease-in-out -4s infinite; }
+    .current-mint { animation: mint-current 21s ease-in-out -9s infinite; }
+  }
+  @keyframes blue-current {
+    0%, 100% { transform: translate(-22px, 8px) rotate(-1deg); }
+    50% { transform: translate(22px, -12px) rotate(1deg); }
+  }
+  @keyframes mint-current {
+    0%, 100% { transform: translate(18px, -7px) rotate(1deg); }
+    50% { transform: translate(-18px, 10px) rotate(-1deg); }
+  }
+</style>
