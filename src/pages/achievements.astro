@@ -8,31 +8,25 @@ interface Certificate {
   image?: string;
 }
 const certificates: Certificate[] = [];
-const examples = [
-  { title: 'Blue Team Foundations', issuer: 'Security Academy', issued: '2026-04-01' },
-  { title: 'Embedded Systems', issuer: 'Hardware Studio', issued: '2026-06-01' },
-  { title: 'CTF Fundamentals', issuer: 'Cyber Lab', issued: '2026-08-01' },
-  { title: 'Technical Writing', issuer: 'Writing Workshop', issued: '2026-10-01' }
-];
-const sample = certificates.length === 0;
-const records: Certificate[] = [...(sample ? examples : certificates)].sort((a,b) => a.issued.localeCompare(b.issued));
+const records = [...certificates].sort((a,b) => a.issued.localeCompare(b.issued));
 const month = new Intl.DateTimeFormat('en', {month:'long', timeZone:'UTC'});
 ---
 <BaseLayout title="Achievements" description="Kao’s certificate timeline, ordered by issue date.">
-  <footer slot="footer" class="archive-foot"><b>Pinned Evidence</b><span>{sample ? 'Sample certificates' : 'Certificates'}</span></footer>
+  <footer slot="footer" class="archive-foot"><b>Pinned Evidence</b><span>Certificates</span></footer>
   <section class="milestones">
     <header><div><small>Certificates by issue date</small><h1>Achievements</h1></div>
-      <div class="scroll-controls">
+      {records.length > 1 && <div class="scroll-controls">
         <button type="button" data-step="-1" aria-label="Scroll certificates left" aria-controls="certificate-strip">←</button>
         <button type="button" data-step="1" aria-label="Scroll certificates right" aria-controls="certificate-strip">→</button>
-      </div>
+      </div>}
     </header>
+    {records.length === 0 ? <p class="certificate-empty">No certificates added yet.</p> : <>
     <div id="certificate-strip" class="strip" tabindex="0" role="region" aria-label="Scrollable certificate timeline">
     <ol class="timeline" aria-label="Certificates by issue date">
       {records.map(record => <li>
         <button type="button" data-certificate aria-label={`View ${record.title} certificate`}>
           <span class="sheet">{record.image ? <img src={record.image} alt={record.title} /> :
-            <span class="document"><small>{record.issuer}</small><b>Certificate</b><i>of completion presented to</i><em>Kao</em><span>{record.title}</span><small>{month.format(new Date(record.issued))}{sample && ' · Sample'}</small></span>}
+            <span class="document"><small>{record.issuer}</small><b>Certificate</b><i>of completion presented to</i><em>Kao</em><span>{record.title}</span><small>{month.format(new Date(record.issued))}</small></span>}
           </span>
           <strong>{record.title}</strong><span class="issuer"><time datetime={record.issued}>{month.format(new Date(record.issued))}</time> · {record.issuer}</span>
         </button>
@@ -40,6 +34,7 @@ const month = new Intl.DateTimeFormat('en', {month:'long', timeZone:'UTC'});
     </ol>
     </div>
     <dialog aria-label="Certificate preview"><form method="dialog"><button type="submit">Close ×</button></form><div data-preview></div></dialog>
+    </>}
   </section>
 </BaseLayout>
 <script>
@@ -81,6 +76,14 @@ const month = new Intl.DateTimeFormat('en', {month:'long', timeZone:'UTC'});
   });
 </script>
 <style>
+  .certificate-empty {
+    align-self: center;
+    margin: auto;
+    padding: 1rem 1.4rem;
+    border: var(--archive-card-border);
+    background: var(--archive-card-surface);
+    box-shadow: var(--archive-card-shadow);
+  }
   .archive-foot{display:flex;align-items:center;justify-content:space-between;background:#f8fbfa;padding:0 5%;color:#17344b;font:13px 'Courier New',monospace}
   .archive-foot{border-top:1px solid #acc2cc}
   .milestones {

@@ -5,7 +5,7 @@ date: "2026-04-30"
 category: "CTF"
 archiveCategory: "Write-Up"
 tags: ["ctf", "Write-Up", "Forensics"]
-cover: "https://cdn-images-1.medium.com/max/1024/1*K47hGMyYWGQqGaI1G3o5dw.png"
+cover: /images/blog/wanlai-ctf-ft-claude.webp
 language: "th"
 draft: false
 ---

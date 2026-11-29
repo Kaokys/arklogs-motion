@@ -5,7 +5,7 @@ date: "2025-08-17"
 category: "CTF"
 archiveCategory: "Write-Up"
 tags: ["ctf", "Write-Up"]
-cover: "https://cdn-images-1.medium.com/max/1024/1*wM2_DgaYEuHgl2gZl9QwZQ.png"
+cover: /images/blog/asean-open-ctf-2025-write-up.webp
 language: "th"
 draft: false
 ---
