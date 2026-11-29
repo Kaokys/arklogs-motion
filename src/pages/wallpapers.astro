@@ -24,7 +24,6 @@ const repository = 'https://github.com/Kaokys/wallpaper-vault';
           <h2 id="wallpaper-title"></h2>
           <p class="vault-dimensions"></p>
         </div>
-        <form method="dialog"><button type="submit">Close</button></form>
       </header>
       <img class="vault-full" alt="" />
       <footer>
@@ -61,6 +60,21 @@ const repository = 'https://github.com/Kaokys/wallpaper-vault';
       const download = dialog.querySelector<HTMLButtonElement>('.vault-download')!;
       const open = dialog.querySelector<HTMLAnchorElement>('.vault-open')!;
       const downloadStatus = dialog.querySelector<HTMLElement>('.vault-download-status')!;
+
+      const isBackdrop = (event: MouseEvent) => {
+        const bounds = dialog.getBoundingClientRect();
+        return event.target === dialog && (
+          event.clientX < bounds.left || event.clientX >= bounds.right ||
+          event.clientY < bounds.top || event.clientY >= bounds.bottom
+        );
+      };
+
+      let pressedBackdrop = false;
+      dialog.onpointerdown = event => { pressedBackdrop = isBackdrop(event); };
+      dialog.onclick = event => {
+        if (pressedBackdrop && isBackdrop(event)) dialog.close();
+        pressedBackdrop = false;
+      };
 
       try {
         const response = await fetch(treeUrl, { signal: AbortSignal.any([request.signal, AbortSignal.timeout(8000)]) });
@@ -172,7 +186,7 @@ const repository = 'https://github.com/Kaokys/wallpaper-vault';
       linear-gradient(90deg, #6f98b322 1px, transparent 1px) 0 0 / 28px 28px,
       linear-gradient(130deg, #f1f6f6, #d1e6f0);
   }
-  .vault-header, .vault dialog header {
+  .vault-header {
     display: flex;
     justify-content: space-between;
     align-items: start;
