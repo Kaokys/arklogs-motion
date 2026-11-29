@@ -27,9 +27,9 @@ const tags = [...new Set(posts.flatMap(({ data }) => data.tags))].sort();
     <div class="blog-results">
       <p class="blog-result-count" data-result-count aria-live="polite" hidden></p>
       {posts.length === 0 ? <p class="blog-empty">No posts yet.</p> : <ul class="blog-posts">
-        {posts.map(({ id, data }, index) => (
+        {posts.map(({ id, data }) => (
           <li data-post data-category={data.archiveCategory ?? data.category} data-tags={JSON.stringify(data.tags)}>
-            <a class:list={['blog-post', { 'blog-post-featured': index === 0 }]} href={`/blog/${id}/`}>
+            <a class="blog-post" href={`/blog/${id}/`}>
               {data.cover && <img src={data.cover} alt="" width="320" height="180" decoding="async" />}
               <div>
                 <p class="blog-meta">{data.archiveCategory ?? data.category} · <time datetime={data.date.toISOString()}>{data.date.toLocaleDateString('en-GB', { dateStyle: 'medium', timeZone: 'UTC' })}</time></p>
@@ -76,14 +76,16 @@ const tags = [...new Set(posts.flatMap(({ data }) => data.tags))].sort();
   .blog-results { min-width: 0; width: 100%; max-width: 52rem; margin-inline: auto; }
   .blog-result-count, .blog-empty { width: fit-content; padding: .35rem .6rem; margin: 0 0 .65rem; font-size: .85rem; }
   .blog-post {
+    display: grid;
+    gap: 0;
+    padding: 0;
     overflow: hidden;
     border-left: 1px solid #aebbc5;
     border-top: 3px solid #234bb1;
     box-shadow: 4px 5px #57758e42;
     background: #f8faf9;
   }
-  .blog-post-featured { display: grid; gap: 0; padding: 0; }
-  .blog-post-featured > img {
+  .blog-post > img {
     width: 100%;
     height: clamp(9rem, 16vw, 13rem);
     aspect-ratio: auto;
@@ -92,9 +94,13 @@ const tags = [...new Set(posts.flatMap(({ data }) => data.tags))].sort();
     background: #fff;
     border-bottom: 1px solid #a3b8c5;
   }
-  .blog-post-featured > div { padding: clamp(1rem, 3vw, 1.8rem); }
-  .blog-post h2 { font-weight: 700; letter-spacing: normal; overflow-wrap: anywhere; }
-  .blog-post-featured h2 { font-size: clamp(1.35rem, 3vw, 2.05rem); }
+  .blog-post > div { padding: clamp(1rem, 3vw, 1.8rem); }
+  .blog-post h2 {
+    font-size: clamp(1.35rem, 3vw, 2.05rem);
+    font-weight: 700;
+    letter-spacing: normal;
+    overflow-wrap: anywhere;
+  }
   .blog-excerpt { line-height: 1.65; }
   .blog-card-tags { display: flex; flex-wrap: wrap; gap: .35rem; padding: 0; margin: .8rem 0; list-style: none; }
   .blog-card-tags li { padding: .15rem .4rem; background: #e8f0f4; border: 1px solid #b8cbd6; font-size: .8rem; }
