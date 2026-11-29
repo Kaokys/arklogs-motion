@@ -17,10 +17,18 @@ const tags = [...new Set(posts.flatMap(({ data }) => data.tags))].sort();
       </div>
       {posts.length > 0 && (
       <form class="archive-filters" aria-label="Filter posts" hidden>
-        <label>Search <input type="search" name="q" placeholder="Search posts" /></label>
-        <label>Category <select name="category"><option value="">All categories</option>{categories.map((category) => <option>{category}</option>)}</select></label>
-        <label>Tag <select name="tag"><option value="">All tags</option>{tags.map((tag) => <option>{tag}</option>)}</select></label>
-        <button type="reset">Clear</button>
+        <label class="post-search">
+          <span aria-hidden="true">⌕</span>
+          <input type="search" name="q" aria-label="Search posts" placeholder="Search posts" />
+        </label>
+        <details class="filter-drawer">
+          <summary>Filters <span data-active-filters hidden></span></summary>
+          <div class="filter-options">
+            <label>Category <select name="category"><option value="">All categories</option>{categories.map((category) => <option>{category}</option>)}</select></label>
+            <label>Tag <select name="tag"><option value="">All tags</option>{tags.map((tag) => <option>{tag}</option>)}</select></label>
+            <button type="reset">Clear filters</button>
+          </div>
+        </details>
       </form>
       )}
     </header>
@@ -66,20 +74,75 @@ const tags = [...new Set(posts.flatMap(({ data }) => data.tags))].sort();
   .blog-mast p { margin: .25rem 0 .4rem; line-height: 1.5; }
   .blog-mast .archive-feed-link { display: inline-block; margin: 0; }
   .archive-filters:not([hidden]) {
-    display: grid;
-    grid-template-columns: minmax(0, 1.3fr) repeat(2, minmax(0, 1fr)) auto;
-    padding: .6rem;
-    background: #f5f8f8;
-    border: 1px solid #a3b8c5;
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    width: min(100%, 22rem);
   }
-  .archive-filters button { justify-self: start; padding-inline: .85rem; }
+  .archive-filters .post-search {
+    display: flex;
+    align-items: center;
+    gap: .45rem;
+    min-width: 0;
+    padding-left: .7rem;
+    border-bottom: 2px solid #4869a3;
+    background: #eef5f8;
+  }
+  .post-search span { font-size: 1.45rem; color: #294f94; }
+  .post-search input {
+    width: 100%;
+    border: 0;
+    background: transparent;
+  }
+  .filter-drawer { position: relative; z-index: 2; flex: none; }
+  .filter-drawer summary {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: .45rem;
+    min-height: 2.75rem;
+    padding: .45rem .7rem;
+    border: 1px solid #8da9c1;
+    background: #f9f7ef;
+    box-shadow: 3px 3px #64829c52;
+    color: #234785;
+    cursor: pointer;
+    font: 700 .82rem/1.2 monospace;
+  }
+  .filter-drawer summary::-webkit-details-marker { display: none; }
+  .filter-drawer summary::after { content: '+'; font-size: 1.1rem; }
+  .filter-drawer[open] summary::after { content: '−'; }
+  .filter-drawer summary span { color: #fff; background: #355892; padding: .15rem .3rem; }
+  .filter-options {
+    position: absolute;
+    top: calc(100% + .55rem);
+    right: 0;
+    width: min(17rem, calc(100vw - 3rem));
+    display: grid;
+    gap: .7rem;
+    padding: .85rem;
+    border: 1px solid #8da9c1;
+    border-top: 3px solid #4869a3;
+    background: #f9f7ef;
+    box-shadow: 4px 5px #64829c52;
+  }
+  .filter-options label { font-family: monospace; }
+  .filter-options select { background: transparent; border-width: 0 0 1px; padding-inline: .2rem; }
+  .filter-options button {
+    justify-self: start;
+    padding-inline: .35rem;
+    border: 0;
+    background: transparent;
+    color: #234785;
+    text-decoration: underline;
+  }
   .blog-results { min-width: 0; max-width: 68rem; margin: 1rem auto 0; }
   .blog-result-count, .blog-empty { width: fit-content; padding: .35rem .6rem; margin: 0 0 .65rem; font-size: .85rem; }
   .blog-posts { gap: clamp(1.5rem, 3vw, 2.5rem); padding: .65rem clamp(.3rem, 2vw, 1.2rem) 1rem; }
   .blog-post {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: clamp(.9rem, 2.5vw, 1.5rem);
+    gap: clamp(1.5rem, 5vw, 4.5rem);
     padding: 0;
     border: 0;
     background: transparent;
@@ -132,12 +195,8 @@ const tags = [...new Set(posts.flatMap(({ data }) => data.tags))].sort();
   .blog-card-tags { display: flex; flex-wrap: wrap; gap: .35rem; padding: 0; margin: .5rem 0; list-style: none; }
   .blog-card-tags li { padding: .15rem .4rem; background: #e8f0f4; border: 1px solid #b8cbd6; font-size: .8rem; }
   .blog-read { display: flex; justify-content: space-between; padding-top: .55rem; border-top: 1px solid #bbcbd5; color: #234bb1; font-weight: 700; font-size: .875rem; }
-  @media (max-width: 700px) {
-    .archive-filters:not([hidden]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .archive-filters label:first-child { grid-column: 1 / -1; }
-  }
   @media (max-width: 580px) {
-    .blog-post:has(.dispatch-cover) { grid-template-columns: minmax(0, 1fr); }
+    .blog-post:has(.dispatch-cover) { grid-template-columns: minmax(0, 1fr); gap: 1.65rem; }
     .dispatch-cover { width: min(82%, 20rem); justify-self: center; }
     .dispatch-note { transform: none; }
   }
@@ -154,6 +213,7 @@ const tags = [...new Set(posts.flatMap(({ data }) => data.tags))].sort();
     const search = form.querySelector<HTMLInputElement>('[name=q]')!;
     const category = form.querySelector<HTMLSelectElement>('[name=category]')!;
     const tag = form.querySelector<HTMLSelectElement>('[name=tag]')!;
+    const activeFilters = form.querySelector<HTMLElement>('[data-active-filters]');
     const fields = [search, category, tag];
     const update = () => {
       const params = new URLSearchParams(location.search);
@@ -167,6 +227,11 @@ const tags = [...new Set(posts.flatMap(({ data }) => data.tags))].sort();
         if (!post.hidden) visible++;
       }
       count.textContent = visible ? `${visible} ${visible === 1 ? 'post' : 'posts'}` : 'No posts match these filters.';
+      if (activeFilters) {
+        const selected = Number(Boolean(category.value)) + Number(Boolean(tag.value));
+        activeFilters.hidden = selected === 0;
+        activeFilters.textContent = String(selected);
+      }
       for (const field of fields) {
         if (field.value) params.set(field.name, field.value);
         else params.delete(field.name);
