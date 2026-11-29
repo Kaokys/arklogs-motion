@@ -73,9 +73,9 @@ const tags = [...new Set(posts.flatMap(({ data }) => data.tags))].sort();
     border: 1px solid #a3b8c5;
   }
   .archive-filters button { justify-self: start; padding-inline: .85rem; }
-  .blog-results { min-width: 0; max-width: 52rem; margin: 1.35rem auto 0; }
+  .blog-results { min-width: 0; max-width: 68rem; margin: 1rem auto 0; }
   .blog-result-count, .blog-empty { width: fit-content; padding: .35rem .6rem; margin: 0 0 .65rem; font-size: .85rem; }
-  .blog-posts { gap: clamp(2rem, 5vw, 3.5rem); padding: .9rem clamp(.3rem, 2vw, 1.2rem) 1rem; }
+  .blog-posts { gap: clamp(1.5rem, 3vw, 2.5rem); padding: .65rem clamp(.3rem, 2vw, 1.2rem) 1rem; }
   .blog-post {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
@@ -84,10 +84,10 @@ const tags = [...new Set(posts.flatMap(({ data }) => data.tags))].sort();
     border: 0;
     background: transparent;
   }
-  .blog-post:has(.dispatch-cover) { grid-template-columns: minmax(0, 39%) minmax(0, 1fr); }
+  .blog-post:has(.dispatch-cover) { grid-template-columns: min(28%, 17rem) minmax(0, 1fr); }
   .dispatch-cover {
     position: relative;
-    padding: .55rem .55rem 1.15rem;
+    padding: .45rem .45rem .8rem;
     background: #fffbef;
     box-shadow: 4px 5px #59708065;
     transform: rotate(-4deg);
@@ -113,7 +113,7 @@ const tags = [...new Set(posts.flatMap(({ data }) => data.tags))].sort();
   }
   .dispatch-note {
     min-width: 0;
-    padding: clamp(.85rem, 2.3vw, 1.4rem);
+    padding: clamp(.8rem, 1.5vw, 1.05rem);
     background: #f3f8fa;
     border: 1px solid #a3b8c5;
     box-shadow: 4px 5px #57758e55;
@@ -123,13 +123,13 @@ const tags = [...new Set(posts.flatMap(({ data }) => data.tags))].sort();
     border-color: #234bb1;
   }
   .blog-post h2 {
-    font-size: clamp(1.35rem, 3vw, 2.05rem);
+    font-size: clamp(1.3rem, 2.3vw, 1.8rem);
     font-weight: 700;
     letter-spacing: normal;
     overflow-wrap: anywhere;
   }
   .blog-excerpt { line-height: 1.65; }
-  .blog-card-tags { display: flex; flex-wrap: wrap; gap: .35rem; padding: 0; margin: .8rem 0; list-style: none; }
+  .blog-card-tags { display: flex; flex-wrap: wrap; gap: .35rem; padding: 0; margin: .5rem 0; list-style: none; }
   .blog-card-tags li { padding: .15rem .4rem; background: #e8f0f4; border: 1px solid #b8cbd6; font-size: .8rem; }
   .blog-read { display: flex; justify-content: space-between; padding-top: .55rem; border-top: 1px solid #bbcbd5; color: #234bb1; font-weight: 700; font-size: .875rem; }
   @media (max-width: 700px) {
