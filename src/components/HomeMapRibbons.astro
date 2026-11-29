@@ -21,6 +21,9 @@
     <path d="M169 390C360 451 475 344 621 365C794 393 861 492 1011 428C1083 397 1160 349 1309 375C1162 373 1097 420 1018 447C856 506 785 410 620 380C471 352 365 466 169 390Z" fill="url(#home-current-mint)" opacity=".76" />
     <path d="M169 390C360 451 475 344 621 365C794 393 861 492 1011 428C1083 397 1160 349 1309 375" stroke="url(#home-current-mint)" stroke-width="2" />
   </g>
+  <path class="current-glint glint-upper" d="M584 321q25-3 46-11" stroke="#ddf9ff" stroke-width="3" stroke-linecap="round" opacity=".8" />
+  <path class="current-glint glint-lower" d="M712 408q19 8 38 12" stroke="#f0ffff" stroke-width="3" stroke-linecap="round" opacity=".78" />
+  <circle class="map-pulse" cx="897" cy="149" r="31" stroke="#3971cc" stroke-width="1.4" opacity=".32" />
 </svg>
 
 <style>
@@ -31,17 +34,37 @@
     height: 100%;
     pointer-events: none;
   }
-  .current { transform-origin: center; transform-box: fill-box; }
+  .current, .map-pulse { transform-origin: center; transform-box: fill-box; }
   @media (prefers-reduced-motion: no-preference) {
-    .current-blue { animation: blue-current 16s ease-in-out -4s infinite; }
-    .current-mint { animation: mint-current 21s ease-in-out -9s infinite; }
+    .current-blue { animation: blue-current 8s ease-in-out -2s infinite; }
+    .current-mint { animation: mint-current 11s ease-in-out -5s infinite; }
+    .glint-upper { animation: upper-glint 5.5s linear -1s infinite; }
+    .glint-lower { animation: lower-glint 7s linear -4s infinite; }
+    .map-pulse { animation: map-pulse 4.2s ease-out -2s infinite; }
   }
   @keyframes blue-current {
-    0%, 100% { transform: translate(-22px, 8px) rotate(-1deg); }
-    50% { transform: translate(22px, -12px) rotate(1deg); }
+    0%, 100% { transform: translate(-28px, 13px) rotate(-1.3deg); }
+    50% { transform: translate(28px, -17px) rotate(1.3deg); }
   }
   @keyframes mint-current {
-    0%, 100% { transform: translate(18px, -7px) rotate(1deg); }
-    50% { transform: translate(-18px, 10px) rotate(-1deg); }
+    0%, 100% { transform: translate(26px, -12px) rotate(1deg); }
+    50% { transform: translate(-26px, 14px) rotate(-1deg); }
+  }
+  @keyframes upper-glint {
+    0% { transform: translate(-80px, -9px); opacity: 0; }
+    14%, 68% { opacity: .95; }
+    40% { transform: translate(62px, -20px) rotate(-8deg); }
+    72% { transform: translate(137px, -76px) rotate(-23deg); }
+    100% { transform: translate(203px, -142px) rotate(-30deg); opacity: 0; }
+  }
+  @keyframes lower-glint {
+    0% { transform: translate(215px, 25px) rotate(-18deg); opacity: 0; }
+    16%, 72% { opacity: .88; }
+    45% { transform: translate(78px, 26px) rotate(2deg); }
+    100% { transform: translate(-152px, -38px) rotate(-13deg); opacity: 0; }
+  }
+  @keyframes map-pulse {
+    0% { transform: scale(.55); opacity: .65; }
+    72%, 100% { transform: scale(1.8); opacity: 0; }
   }
 </style>
