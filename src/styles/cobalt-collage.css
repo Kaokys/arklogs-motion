@@ -152,6 +152,32 @@ html[data-theme="collage"] .home-screen .route-node .node-art::after {
   box-shadow: inset 0 1px #fff9, inset 0 -1px #3621be65;
   pointer-events: none;
 }
+@media (min-width: 761px) and (min-height: 700px) {
+  html[data-theme="collage"] .home-screen .route-node:nth-child(1) { rotate: -2deg; }
+  html[data-theme="collage"] .home-screen .route-node:nth-child(2) { rotate: -4deg; }
+  html[data-theme="collage"] .home-screen .route-node:nth-child(3) { rotate: 2deg; }
+  html[data-theme="collage"] .home-screen .route-node:nth-child(4) { rotate: 3deg; }
+  html[data-theme="collage"] .home-screen .route-node:is(:nth-child(1), :nth-child(4))::before {
+    content: "";
+    position: absolute;
+    z-index: 2;
+    width: clamp(38px, 6.4vw, 91px);
+    height: 16px;
+    background: repeating-linear-gradient(106deg, #2110eb2e 0 4px, #fbfaf7b3 4px 8px), #c6c1ffde;
+    clip-path: polygon(0 15%, 100% 0, 96% 35%, 100% 60%, 94% 100%, 3% 85%, 6% 58%);
+    pointer-events: none;
+  }
+  html[data-theme="collage"] .home-screen .route-node:nth-child(1)::before {
+    bottom: -6px;
+    right: 9%;
+    rotate: 9deg;
+  }
+  html[data-theme="collage"] .home-screen .route-node:nth-child(4)::before {
+    left: 7%;
+    top: -7px;
+    rotate: -12deg;
+  }
+}
 html[data-theme="collage"] .home-screen .route-node .node-art img { filter: grayscale(1) contrast(1.2); mix-blend-mode: luminosity; }
 html[data-theme="collage"] .home-screen .route-node .art-center { background: #251de7; color: #fff; }
 html[data-theme="collage"] .home-screen .map-foot { border-color: #2d25dc; background: #f4f3fc; color: #261f51; }
