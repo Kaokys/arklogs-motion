@@ -128,6 +128,7 @@ const colorSwatches = [
           const item = document.createElement('li');
           const card = document.createElement('button');
           const image = document.createElement('img');
+          const caption = document.createElement('span');
           const label = document.createElement('span');
 
           card.type = 'button';
@@ -136,8 +137,10 @@ const colorSwatches = [
           image.alt = '';
           image.loading = 'lazy';
           image.decoding = 'async';
+          caption.className = 'vault-caption';
           label.textContent = title;
-          card.append(image, label);
+          caption.append(label);
+          card.append(image, caption);
           item.append(card);
           grid.append(item);
           cards.push({ item, colors: tags?.[path] ?? [] });
@@ -295,7 +298,29 @@ const colorSwatches = [
   }
   .vault-grid button:hover { border-color: #214bb0; }
   .vault-grid img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #d5e4ed; }
-  .vault-grid span { display: block; padding: 8px 3px; font-weight: 700; overflow-wrap: anywhere; }
+  .vault-caption {
+    position: relative;
+    display: block;
+    font-weight: 700;
+    line-height: 1.3;
+    min-height: calc(1lh + 16px);
+  }
+  .vault-caption > span {
+    display: block;
+    padding: 8px 3px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .vault-grid button:hover .vault-caption > span {
+      position: absolute;
+      inset: auto 0 0;
+      background: #f6fafb;
+      white-space: normal;
+      overflow-wrap: anywhere;
+    }
+  }
   .vault dialog {
     width: min(94vw, 980px);
     max-height: 92dvh;
