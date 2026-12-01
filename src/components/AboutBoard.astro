@@ -153,6 +153,7 @@ function initAboutBoard() {
     const showBack = back.hidden;
     const turn = showBack ? 90 : -90;
     const animate = !reducedMotion.matches;
+    const collage = document.documentElement.dataset.theme === 'collage';
     const restingTransform = getComputedStyle(badge).transform;
     const tilted = (angle: number) => `perspective(700px) rotateY(${angle}deg) ${restingTransform}`;
     flipping = true;
@@ -160,7 +161,7 @@ function initAboutBoard() {
       if (animate) {
         flipAnimation = badge.animate(
           [{ transform: tilted(0) }, { transform: tilted(turn) }],
-          { duration: 150, easing: 'ease-in', fill: 'forwards' },
+          { duration: collage ? 75 : 150, easing: collage ? 'steps(2, end)' : 'ease-in', fill: 'forwards' },
         );
         if (!threadFrame) threadFrame = requestAnimationFrame(followPins);
         await flipAnimation.finished;
@@ -173,7 +174,7 @@ function initAboutBoard() {
         const outgoing = flipAnimation;
         flipAnimation = badge.animate(
           [{ transform: tilted(-turn) }, { transform: tilted(0) }],
-          { duration: 200, easing: 'ease-out', fill: 'forwards' },
+          { duration: collage ? 95 : 200, easing: collage ? 'steps(3, jump-start)' : 'ease-out', fill: 'forwards' },
         );
         outgoing?.cancel();
         await flipAnimation.finished;

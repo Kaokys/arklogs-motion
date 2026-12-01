@@ -100,23 +100,39 @@ html[data-theme="collage"] .collage-overlay {
   pointer-events: none;
 }
 .collage-hand-photo, .collage-hand-glitch { filter: grayscale(1) contrast(1.32) brightness(.9); }
-.collage-hand-glitch { opacity: 0; }
+.collage-hand-glitch, .collage-signal-tear { opacity: 0; }
 .collage-sweep { opacity: .45; }
 @media (prefers-reduced-motion: no-preference) {
-  html[data-theme="collage"] .collage-hand-drift { animation: collage-drift 9s ease-in-out infinite; }
-  html[data-theme="collage"] .collage-hand-glitch { animation: collage-tear 7s step-end infinite; }
-  html[data-theme="collage"] .collage-sweep { animation: collage-scan 3.5s ease-in-out infinite alternate; }
+  html[data-theme="collage"] .collage-hand-drift { animation: collage-drift 3.6s step-end infinite; }
+  html[data-theme="collage"] :is(.collage-hand-glitch, .collage-signal-tear) {
+    animation: collage-tear 3.6s step-end infinite;
+  }
+  html[data-theme="collage"] .collage-sweep { animation: collage-scan 1.55s steps(7, end) infinite; }
+  html[data-theme="collage"] .home-reticles :is(.reticle-ring, .reticle-cross) {
+    animation-timing-function: steps(12, end);
+  }
+  html[data-theme="collage"] :is(.map-zone, #kao-screen-board, .milestones, .project-workbench, .vault, .section-frame:has(> [data-blog-archive])) {
+    animation: collage-paper-frames 4.8s step-end infinite;
+  }
 }
 @keyframes collage-drift {
-  50% { transform: translate(-5px, -9px); }
+  22% { transform: translate(5px, -5px); }
+  47% { transform: translate(-7px, 2px); }
+  75% { transform: translate(3px, 5px); }
 }
 @keyframes collage-tear {
-  0%, 71%, 79%, 100% { opacity: 0; }
-  72% { opacity: 1; transform: translate(18px, 0); }
-  75% { opacity: .85; transform: translate(-12px, 0); }
+  0%, 22%, 72%, 100% { opacity: 0; }
+  16%, 64% { opacity: .9; transform: translate(28px, 0); }
+  19%, 68% { opacity: .65; transform: translate(-23px, 0); }
 }
 @keyframes collage-scan {
   to { transform: translateX(82px); }
+}
+@keyframes collage-paper-frames {
+  0%, 100% { background-position-x: 50%; }
+  24% { background-position-x: calc(50% + 5px); }
+  49% { background-position-x: calc(50% - 4px); }
+  76% { background-position-x: calc(50% + 2px); }
 }
 @media (max-width: 760px) {
   html[data-theme="collage"] .collage-overlay { opacity: .8; }
@@ -248,3 +264,43 @@ html[data-theme="collage"] :is(.vault-status,.vault-color-result,.vault-back,.bl
   html[data-theme="collage"] .vault-grid button:hover .vault-caption > span { background: #f7f5ff; }
 }
 html[data-theme="collage"] .vault-color-row { background: #eeeafa; border-block: 1px solid #a49cda; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html[data-theme="collage"] :is(
+    .top-nav a, .route-marker, .route-marker + span, .theme-control,
+    .route-track .route-node, .node-art img, #kao-screen-board .sheet,
+    [data-certificate] .sheet, .workbench-record, .blog-post, .vault-grid button
+  ),
+  html[data-theme="collage"] .top-nav .route-marker::after {
+    transition-duration: 96ms;
+    transition-timing-function: steps(2, end);
+  }
+  html[data-theme="collage"] .home-screen .route-node:is(:hover, :focus-visible)::after {
+    content: "";
+    position: absolute;
+    inset: 14% 0 14%;
+    z-index: 3;
+    height: auto;
+    background: linear-gradient(180deg, transparent 24%, #2411eb 24% 29%, transparent 29% 52%,
+      #fbfaf7 52% 55%, #2110ebad 55% 61%, transparent 61% 75%, #2110eb 75% 77%, transparent 77%);
+    pointer-events: none;
+    animation: collage-card-tear 280ms step-end both;
+  }
+  html[data-theme="collage"] :is(
+    .top-nav a, .theme-control, .workbench-record, .blog-post, .vault-grid button, [data-certificate]
+  ):is(:hover, :focus-visible),
+  html[data-theme="collage"] #kao-screen-board .sheet:is(:hover, :focus-within) {
+    animation: collage-register 240ms step-end;
+  }
+}
+@keyframes collage-card-tear {
+  0% { opacity: .88; transform: translateX(-13px) scaleX(1.04); }
+  30% { opacity: .6; transform: translateX(14px); }
+  57% { opacity: .72; transform: translateX(-5px) scaleX(.92); }
+  82%, 100% { opacity: 0; }
+}
+@keyframes collage-register {
+  0% { text-shadow: -2px 0 #2110eb, 2px 0 #aaa0ff; }
+  33% { text-shadow: 3px 0 #796aff; }
+  67%, 100% { text-shadow: none; }
+}
