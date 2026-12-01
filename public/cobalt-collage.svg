@@ -14,13 +14,6 @@
     </pattern>
     <path id="spark" d="M0-100C9-28 16-11 90 0 17 11 8 24 0 100-8 24-17 11-90 0-16-11-9-28 0-100Z"/>
     <path id="bird" d="M0 29C15 22 29 20 43 22 28 14 19 5 15-8 25-1 36 1 49 13 59 9 67 3 72-5 75 8 72 17 59 25L77 27 60 33 45 32C30 40 12 38 0 29Z"/>
-    <path id="hand" d="M173 489 219 430Q246 395 267 347L273 314Q264 287 246 274L196 247Q168 233 172 217 176 204 199 215L256 236Q276 245 287 235L283 179 265 118Q259 95 273 91 285 88 292 109L320 175 333 218Q337 225 343 220L352 161 350 77Q349 52 365 51 379 52 381 76L389 154 384 216Q385 225 392 219L416 158 429 99Q435 74 451 78 464 83 457 106L447 172 428 232Q429 238 436 234L479 191Q496 169 508 179 518 189 502 208L462 263Q448 283 446 312 443 360 420 390L362 470 330 528 218 554Z"/>
-    <clipPath id="hand-clip"><use href="#hand"/></clipPath>
-    <linearGradient id="silver" x1="0" x2="1" y1=".35" y2=".7" gradientUnits="objectBoundingBox">
-      <stop stop-color="#161619"/><stop offset=".42" stop-color="#8c8d92"/>
-      <stop offset=".65" stop-color="#ededee"/><stop offset=".8" stop-color="#a6a6ab"/>
-      <stop offset="1" stop-color="#48484d"/>
-    </linearGradient>
   </defs>
   <rect width="1440" height="780" fill="#fbfaf7"/>
 
@@ -43,22 +36,11 @@
     <path d="M608 99h18m-9-9v18m370 280h30m-15-15v30M693 735h24m-12-12v24"/>
   </g>
 
-  <!-- Cut-paper slashes and the screen-printed hand -->
+  <!-- Cut-paper slashes -->
   <path d="m524 288 243 91-76-67 284 79 301-251-212 247 252-77-219 109 274-28-436 116-379 87 191-98-307 9 228-66Z" fill="#151517"/>
   <path d="m372 581 421-197-166 127 256-103-139 97 303-53-367 123 132-15-427 97 186-83Z" fill="#2210ec"/>
   <path d="m359 538 437-98-200 89 147-22-311 104 125-65Z" fill="#fdfcf8"/>
   <path d="m908 442 202-233-45 108 140-81-179 182 111-53-134 115Z" fill="#dad9e0"/>
-  <g transform="translate(682 -38) rotate(14 330 280) scale(.82)">
-    <use href="#hand" fill="#2413e5" stroke="#2413e5" stroke-width="8" transform="translate(8 8)"/>
-    <use href="#hand" fill="url(#silver)" stroke="#fbfaf7" stroke-width="10" stroke-linejoin="round"/>
-    <g clip-path="url(#hand-clip)">
-      <path d="m166 218 55 35 54 43 31 57-24 63-67 125-70-2 65-118 40-80-14-39-66-59ZM267 89l61 134 15 8-13 40-15-51-31-78Zm87-40 26-7 14 142-15 61-15 10 11-99Zm89 23 18 14-23 90-31 65-16 9 29-65Zm52 105 26 6-62 92-15 54-24 59-81 125-89 39 87-112 57-95 12-75Z" fill="#36363a"/>
-      <path d="M277 242q44 34 42 83m-18 74q64-41 83-120m-30 19q23-36 51-42m-118 80q24 24 12 56" fill="none" stroke="#4f4f55" stroke-width="3" opacity=".72"/>
-      <path d="M169 200h343v354H169z" fill="url(#ink-dots)" opacity=".38"/>
-      <path d="M209 455h161v22H209zm20 32h177v7H229zM417 219h75v8h-75z" fill="#f8f6fa" opacity=".67"/>
-    </g>
-    <use href="#hand" fill="none" stroke="#1d1a4b" stroke-width="1"/>
-  </g>
 
   <!-- Small cutouts and print registration marks -->
   <use href="#spark" transform="translate(796 174) rotate(15) scale(.67)" fill="#2411ed"/>
@@ -70,7 +52,7 @@
   <use href="#bird" transform="translate(425 676) rotate(-19) scale(.59)" fill="#2011e8"/>
   <use href="#bird" transform="translate(1154 120) rotate(9) scale(.57)" fill="#18171b"/>
   <path d="M476 153h78v21h-78zm430 78h103v12H906zm36 308h79v11h-79zM1082 619h64v16h-64z" fill="#2211eb"/>
-  <path d="M608 703h86v16h-86zM1251 75h72v19h-72z" fill="url(#bars)" color="#19191a"/>
+  <path d="M608 703h86v16h-86zM1338 99h64v13h-64z" fill="url(#bars)" color="#19191a"/>
   <path d="M56 725h104v17H56z" fill="url(#bars)" color="#fff"/>
   <path d="M30 62V34h34m1312 0h34v28m0 658v28h-34M30 720v28h34" fill="none" stroke="#1a1930" stroke-width="1"/>
 </svg>
