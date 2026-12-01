@@ -26,20 +26,20 @@
 }
 
 html[data-theme="collage"] {
-  --collage-blue: #2720e9;
-  --collage-ink: #18182b;
-  --collage-paper: #faf9f2;
+  --collage-blue: #2110eb;
+  --collage-ink: #161617;
+  --collage-paper: #fbfaf7;
   --collage-art: url('/cobalt-collage.svg');
   --collage-halftone: radial-gradient(#3026bd54 .7px, transparent 1px) 0 0 / 6px 6px;
-  --archive-surround: #cfd0ed;
+  --archive-surround: #e7e6eb;
   --archive-frame-border: 1px solid #18182b;
   --archive-card-border: 1px solid #1e1b46;
-  --archive-card-surface: linear-gradient(165deg, #fffef8 0 78%, #ececfa 100%);
+  --archive-card-surface: linear-gradient(165deg, #fbfaf7 0 88%, #edeaf9 100%);
   --archive-card-shadow: 4px 4px 0 #2b23c8, 7px 7px 0 #1a192742;
   background: var(--collage-paper);
 }
 html[data-theme="collage"] .app-shell {
-  background: repeating-linear-gradient(0deg,#3026bd12 0 1px,transparent 1px 6px),#d8d9eb;
+  background: #e7e6eb;
 }
 html[data-theme="collage"] .topbar {
   --nav-blue: #ccc8ff; --nav-paper: #29245e;
@@ -71,12 +71,17 @@ html[data-theme="collage"] .timeline-rule i { border-color: #4f479c; background:
 html[data-theme="collage"] .timeline-rule .active i { background: #3324ef; }
 
 html[data-theme="collage"] .home-screen .map-zone {
-  background: var(--collage-art) center / cover #dfdff2;
+  background: var(--collage-art) center / cover var(--collage-paper);
   box-shadow: inset 0 0 0 3px #f7f5ff, 4px 5px 0 #4640b252;
 }
-html[data-theme="collage"] .home-screen .map-zone::before { opacity: .48; }
-html[data-theme="collage"] .home-screen .map-zone::after { display: none; }
-html[data-theme="collage"] .home-screen .map-ribbons { mix-blend-mode: luminosity; opacity: .54; }
+html[data-theme="collage"] .home-screen .map-zone::before,
+html[data-theme="collage"] .home-screen .map-zone::after,
+html[data-theme="collage"] .home-screen .map-ribbons,
+html[data-theme="collage"] .home-screen .cutout .drafting-ring { display: none; }
+html[data-theme="collage"] .home-reticles :is(circle, .reticle-cross) {
+  stroke: var(--collage-blue);
+  stroke-width: .75;
+}
 html[data-theme="collage"] .home-screen .map-header span {
   color: #171637; background: var(--collage-paper); padding: 2px 5px;
 }
@@ -99,11 +104,11 @@ html[data-theme="collage"] .home-screen .route-node .node-art img { filter: gray
 html[data-theme="collage"] .home-screen .route-node .art-center { background: #251de7; color: #fff; }
 html[data-theme="collage"] .home-screen .map-foot { border-color: #2d25dc; background: #f4f3fc; color: #261f51; }
 html[data-theme="collage"] .home-screen .cutout { --cobalt: #2b21ed; }
-html[data-theme="collage"] .home-screen .cutout .paper { background: var(--collage-halftone), #f9f6ed; }
+html[data-theme="collage"] .home-screen .cutout .paper { background: var(--collage-halftone), var(--collage-paper); }
 html[data-theme="collage"] .home-screen .cutout .paper-lift::before { background: #252049; }
 
 html[data-theme="collage"] .app-main-about #kao-screen-board {
-  background: linear-gradient(#eeeefe53,#eeeefe53),var(--collage-art) center / cover #e4e3ef;
+  background: linear-gradient(#fbfaf74d,#fbfaf74d),var(--collage-art) center / cover var(--collage-paper);
 }
 html[data-theme="collage"] #kao-screen-board header {
   background: #201c43; color: #f9f7ff; border-color: #2d25dc;
@@ -130,12 +135,12 @@ html[data-theme="collage"] #kao-screen-board .board-tabs button[aria-pressed="tr
 html[data-theme="collage"] .milestones,
 html[data-theme="collage"] .project-workbench,
 html[data-theme="collage"] .vault {
-  background: linear-gradient(#eeeefe9e,#eeeefe9e),var(--collage-art) center top / cover #dcdcf3;
+  background: linear-gradient(#fbfaf799,#fbfaf799),var(--collage-art) center top / cover var(--collage-paper);
 }
 html[data-theme="collage"] .section-frame:has(> [data-blog-archive]) {
-  background: linear-gradient(#eeeefe8a,#eeeefe8a),var(--collage-art) center top / cover #dcdcf3;
+  background: linear-gradient(#fbfaf799,#fbfaf799),var(--collage-art) center top / cover var(--collage-paper);
 }
-html[data-theme="collage"] .project-backdrop { opacity: .28; filter: grayscale(1); }
+html[data-theme="collage"] .project-backdrop { opacity: .12; filter: grayscale(1); }
 html[data-theme="collage"] :is(.milestones h1,.project-index h1,.blog-mast h1,.vault h1) {
   color: #1d1846; background: var(--collage-paper); width: fit-content;
   border-left: 4px solid var(--collage-blue); padding-inline: 7px;
