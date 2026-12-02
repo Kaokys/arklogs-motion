@@ -6,6 +6,23 @@
   font: 700 11px/1 var(--number-font); cursor: pointer;
 }
 .theme-control:hover { border-color: #234bc4; }
+#kao-screen-board .blueprint-control {
+  flex: none;
+  min-height: 28px;
+  margin-inline-start: auto;
+  padding: 3px 8px;
+  border: 1px solid #8fa8c1;
+  background: #f6fbff;
+  color: #20428e;
+  font: 700 11px/1 var(--number-font);
+  cursor: pointer;
+}
+#kao-screen-board .blueprint-control:is(:hover, :focus-visible) { border-color: #234bc4; }
+#kao-screen-board .blueprint-control[aria-pressed="true"] {
+  border-color: #20428e;
+  background: #20428e;
+  color: #fff;
+}
 .collage-overlay,
 .home-screen .node-art .collage-card-art,
 .project-card-previews,
@@ -23,7 +40,7 @@
 }
 .theme-chip {
   width: 12px; height: 12px; border: 1px solid currentColor;
-  background: linear-gradient(135deg,#2720ed 0 50%,#f9f8f1 50%); border-radius: 50%;
+  background: linear-gradient(135deg,#242634 0 50%,#f9f8f1 50%); border-radius: 50%;
 }
 @media (min-width: 761px) {
   .theme-control { grid-column: 3; grid-row: 1; justify-self: end; }
@@ -131,7 +148,7 @@ html[data-theme="collage"] .theme-control {
   color: #302f38; border-color: #a3a3b0;
   box-shadow: inset 0 1px #fff;
 }
-html[data-theme="collage"] .theme-chip { background: linear-gradient(135deg,#f9f8f1 0 50%,#736bff 50%); }
+html[data-theme="collage"] .theme-chip { background: linear-gradient(135deg,#262735 0 50%,#f9f8f1 50%); }
 html[data-theme="collage"] :is(.statusbar,.archive-foot) {
   background: var(--collage-ink); color: #f6f4ff; border-top: 1px solid #554ce9;
 }

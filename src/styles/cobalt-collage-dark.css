@@ -1,0 +1,120 @@
+html[data-color-mode="dark"] {
+  color-scheme: dark;
+  --archive-surround: #171821;
+  --archive-frame-border: 1px solid #60607a;
+  --archive-card-border: 1px solid #72718e;
+  --archive-card-surface: linear-gradient(150deg, #30303c, #22232f 72%);
+  --archive-card-shadow: inset 0 1px #ffffff24, 4px 4px #3020c7, 8px 8px #060609;
+  --collage-paper: #23242f;
+  --collage-ink: #eeedf5;
+  --collage-glass: var(--archive-card-surface);
+  --collage-glass-edge: inset 0 1px #ffffff29, inset -1px -1px #655cea42;
+  --collage-art: url("/cobalt-collage-dark.svg");
+}
+[data-color-mode="dark"] .app-shell { background: var(--archive-surround); color: #eae9f2; }
+[data-color-mode="dark"] :is(a,button,input):focus-visible { outline-color: #b9afff; }
+[data-color-mode="dark"][data-theme="collage"] .topbar {
+  background: linear-gradient(#33343f, #282a35);
+  border-color: #55576a;
+  box-shadow: inset 0 1px #ffffff20;
+}
+[data-color-mode="dark"][data-theme="collage"] .topbar .top-nav a,
+[data-color-mode="dark"][data-theme="collage"] .topbar-caption { color: #e9e9f0; }
+[data-color-mode="dark"][data-theme="collage"] .topbar .top-nav a:not([aria-current]):is(:hover,:focus-visible)>span:last-child { color: #b9afff; }
+[data-color-mode="dark"][data-theme="collage"] .theme-control {
+  background: linear-gradient(#454658,#323341);
+  color: #f0edf8;
+  border-color: #777689;
+  box-shadow: inset 0 1px #ffffff24;
+}
+[data-color-mode="dark"][data-theme="collage"] .theme-chip {
+  background: linear-gradient(135deg,#9a8dff 0 50%,#262735 50%);
+}
+[data-color-mode="dark"] #kao-screen-board .blueprint-control {
+  color: #eae5ff;
+  background: #343346;
+  border-color: #7f73b8;
+}
+[data-color-mode="dark"][data-theme="collage"] .wordmark-logs { background: #edecf2; color: #13151c; }
+[data-color-mode="dark"][data-theme="collage"] :is(.statusbar,.archive-foot) { background: #10111a; color: #eae8f9; border-color: #5546e0; }
+[data-color-mode="dark"][data-theme="collage"] .app-main-home { background: url("/collage-printers-proof-dark.svg") center / 100% 100% no-repeat #171821; }
+[data-color-mode="dark"][data-theme="collage"] :is(.screen-heading,.home-timeline) { color: #c2c1d1; }
+[data-color-mode="dark"][data-theme="collage"] .timeline-rule { background: #60617a; }
+[data-color-mode="dark"][data-theme="collage"] .timeline-rule i { background: #39394d; border-color: #77768f; }
+[data-color-mode="dark"][data-theme="collage"] .timeline-rule .active i { background: #9185ff; }
+[data-color-mode="dark"][data-theme="collage"] .home-screen .map-zone {
+  background-color: #1b1c25;
+  box-shadow: inset 0 0 0 2px #54536f, 4px 5px #07080d;
+}
+[data-color-mode="dark"] .home-screen .map-grid { opacity: .25; }
+[data-color-mode="dark"][data-theme="collage"] .home-screen .map-header span { color: #dfddee; }
+[data-color-mode="dark"][data-theme="collage"] .home-screen .intro-panel {
+  border-color: #6d688f;
+  box-shadow: 5px 5px #3422d1, 9px 9px #07080d;
+}
+[data-color-mode="dark"][data-theme="collage"] .intro-top { background: #302675; color: #f6f3ff; }
+[data-color-mode="dark"][data-theme="collage"] .intro-main::after { color: #8276ff25; }
+[data-color-mode="dark"] .intro-main .overline { color: #a89aff; }
+[data-color-mode="dark"] .intro-main .intro-description { color: #d8d5e5; }
+[data-color-mode="dark"][data-theme="collage"] .intro-bottom { background: #191a25; color: #e6e3f6; }
+[data-color-mode="dark"] .curator-logo img { filter: brightness(1.24) drop-shadow(0 0 6px #674cff5c); }
+[data-color-mode="dark"][data-theme="collage"] .home-screen .route-node {
+  border-color: #78738d;
+  box-shadow: var(--archive-card-shadow);
+}
+[data-color-mode="dark"] .home-screen .route-node :is(.node-index,.node-title) { color: #f2effa; }
+[data-color-mode="dark"] .home-screen .route-node .node-index i { background: #88849e; }
+[data-color-mode="dark"][data-theme="collage"] .home-screen .route-node .node-art { border-color: #7f79a0; }
+[data-color-mode="dark"][data-theme="collage"] .home-screen .map-foot { color: #e6e2fa; background: #252530; }
+[data-color-mode="dark"] .home-screen .map-foot a { color: #aea5ff; }
+[data-color-mode="dark"][data-theme="collage"] .home-screen .cutout .paper {
+  background: radial-gradient(circle, #8980ff52 .75px, transparent 1px) 0 0 / 5px 5px,
+              linear-gradient(150deg, #313244, #191b26);
+  border-color: #737091;
+}
+[data-color-mode="dark"][data-theme="collage"] .home-screen .cutout .paper-lift::before { background: #080911; }
+[data-color-mode="dark"][data-theme="collage"] .app-main-about #kao-screen-board,
+[data-color-mode="dark"][data-theme="collage"] :is(.milestones,.project-workbench,.vault,.section-frame:has(>[data-blog-archive])) {
+  background: linear-gradient(#191a2480,#191a2480),var(--collage-art) center / cover #191a24;
+}
+[data-color-mode="dark"][data-theme="collage"] #kao-screen-board { color: #eae7f4; border-color: #64617d; }
+[data-color-mode="dark"][data-theme="collage"] #kao-screen-board header { color: #eeeaf8; }
+[data-color-mode="dark"][data-theme="collage"] #kao-screen-board :is(.sheet,.wallpaper-entrance) { border-color: #77718f; }
+[data-color-mode="dark"][data-theme="collage"] #kao-screen-board .bio {
+  background: repeating-linear-gradient(0deg,#292a37 0 20px,#444357 20px 21px);
+  color: #efedf7;
+}
+[data-color-mode="dark"] #kao-screen-board :is(small,.profile-note dt,.profile-arrow) { color: #b6acef; }
+[data-color-mode="dark"][data-theme="collage"] #kao-screen-board .wallpaper-entrance { color: #f0edff; background: #363050; }
+[data-color-mode="dark"] #kao-screen-board .brand-icon { filter: invert(92%) sepia(19%) saturate(663%) hue-rotate(191deg); }
+[data-color-mode="dark"] .project-workbench {
+  --workbench-ink: #eeeaf8;
+  --workbench-blue: #b5aaff;
+  --workbench-line: #656481;
+}
+[data-color-mode="dark"][data-theme="collage"] :is(.milestones h1,.project-index h1,.blog-mast h1,.vault h1) { color: #efecf9; }
+[data-color-mode="dark"][data-theme="collage"] :is(.workbench-tools li,.blog-card-tags li,.vault-source) {
+  color: #e4dcff; background: #35314a; border-color: #696187;
+}
+[data-color-mode="dark"] :is(.certificate-empty,.vault,.magazine,.blog-post,.blog-post h2,.magazine-author) { color: #e9e6f2; }
+[data-color-mode="dark"] .magazine :is(.blog-meta,.blog-excerpt,.archive-filters legend,.magazine-author small) { color: #c7c2d7; }
+[data-color-mode="dark"] .app-main-blog :is(.blog-read,.archive-filters button,.archive-feed-link) { color: #c0b7ff; border-color: #615c7c; }
+[data-color-mode="dark"] .app-main-blog :is(.post-search input,.filter-choices span) { background: #1b1b26; color: #e2deef; border-color: #66607b; }
+[data-color-mode="dark"] .app-main-blog .filter-choices input:checked + span { background: #3220d8; color: white; }
+[data-color-mode="dark"][data-theme="collage"] .app-main-blog .blog-result-count { background: #2a263a; color: #dfd9f1; }
+[data-color-mode="dark"][data-theme="collage"] :is(.record-figure,.magazine-cover) { background: #303042; border-color: #77718f; }
+[data-color-mode="dark"] .app-main-blog .blog-article :is(.blog-article-body,.blog-meta) { color: #e9e6f2; }
+[data-color-mode="dark"] :is(.blog-article .prose a,.vault dialog footer a,.dock-build a) { color: #c0b7ff; }
+[data-color-mode="dark"] .blog-article .prose pre { background: #151622; }
+[data-color-mode="dark"] #kao-screen-board :is(.image-dialog,.idback,.board-tabs) { background: #252534; color: #e9e6f2; }
+[data-color-mode="dark"] #kao-screen-board .board-tabs button { color: #e9e6f2; }
+[data-color-mode="dark"] #kao-screen-board .board-tabs button[aria-pressed="true"] { background: #3321db; color: #fff; }
+[data-color-mode="dark"][data-theme="collage"] .vault :is(.vault-status,.vault-color-result,.vault-back,.vault-dimensions) { background: #2a263a; color: #e9e6f2; }
+[data-color-mode="dark"][data-theme="collage"] :is(.vault-color-row,.vault-dialog,.vault-full) { background: #232432; border-color: #656481; }
+[data-color-mode="dark"] .vault :is(.vault-grid button,.vault-caption > span,.vault dialog) { color: #e9e6f2; }
+[data-color-mode="dark"] .vault-grid button:hover .vault-caption > span { background: #2e2d3e; }
+[data-color-mode="dark"] :is(.dock-controls button,dock-code button,.dock-downloads a,.vault dialog button) {
+  background: #352f51;
+  color: #eee9ff;
+  border-color: #7768af;
+}

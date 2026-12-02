@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 818" preserveAspectRatio="none">
+  <defs>
+    <pattern id="horizontal-ticks" width="30" height="11" patternUnits="userSpaceOnUse">
+      <path d="M0 0v10m6-10v4m6-4v4m6-4v4m6-4v4" stroke="#7e72df" stroke-width=".7"/>
+    </pattern>
+    <pattern id="vertical-ticks" width="11" height="30" patternUnits="userSpaceOnUse">
+      <path d="M0 0h10m-10 6h4m-4 6h4m-4 6h4m-4 6h4" stroke="#7e72df" stroke-width=".7"/>
+    </pattern>
+  </defs>
+  <path d="M0 810h1440v8H0z" fill="url(#horizontal-ticks)"/>
+  <path d="M0 39h11v721H0zm1429 0h11v721h-11z" fill="url(#vertical-ticks)"/>
+  <path d="M9 54V25h29m1364 0h29v29M9 747v29h29m1364 0h29v-29M656 26h128m-64-13v23m-64 744h128m-64-10v23"
+    fill="none" stroke="#8679ff" stroke-width="1.2"/>
+  <path d="M4 29h14m-7-7v14m1415-7h14m-7-7v14M713 28h14m-7-7v14" fill="none" stroke="#9c96b4"/>
+  <path d="M389 17h9v9h-9zm13 0h9v9h-9z" fill="#1c0fe5"/>
+  <path d="M415 17h9v9h-9z" fill="#9288ea"/>
+  <path d="M428 17h9v9h-9z" fill="#cbc6df"/>
+</svg>
