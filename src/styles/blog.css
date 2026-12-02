@@ -81,7 +81,7 @@ html[data-color-mode="dark"] .app-main-blog {
   gap: 1rem;
   padding: clamp(0.8rem, 2.5vw, 1.25rem);
   border: 1px solid #aebbc5;
-  background: #fff;
+  background: var(--archive-card-surface, #fff);
 }
 .blog-post:hover { border-color: #173cc5; }
 .blog-post > div { flex: 1 1 16rem; min-width: 0; }
