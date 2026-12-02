@@ -404,7 +404,7 @@ html[data-theme="collage"] :is(.blog-result-count,.blog-empty) {
   html[data-theme="collage"] :is(
     .theme-control,
     .route-track .route-node, .node-art img, #kao-screen-board .sheet,
-    [data-certificate] .sheet, .workbench-record, .blog-post, .vault-grid button
+    [data-achievement] .sheet, .workbench-record, .blog-post, .vault-grid button
   ) {
     transition-duration: 96ms;
     transition-timing-function: steps(2, end);

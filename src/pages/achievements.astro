@@ -1,45 +1,66 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-interface Certificate {
+interface Achievement {
+  kind: 'certificate' | 'cve';
   title: string;
-  issuer: string;
-  issued: string;
+  issuer?: string;
+  issued?: string;
   image?: string;
+  placeholder?: boolean;
 }
-const certificates: Certificate[] = [];
-const records = [...certificates].sort((a,b) => a.issued.localeCompare(b.issued));
+const achievements: Achievement[] = [
+  { kind: 'certificate', title: 'Cybersecurity Foundations', placeholder: true },
+  { kind: 'certificate', title: 'Network Defense', placeholder: true },
+  { kind: 'certificate', title: 'Embedded Systems', placeholder: true },
+  { kind: 'cve', title: 'CVE record', placeholder: true },
+];
+const records = [...achievements].sort((a, b) => (a.issued ?? '9999').localeCompare(b.issued ?? '9999'));
 const month = new Intl.DateTimeFormat('en', {month:'long', timeZone:'UTC'});
 ---
-<BaseLayout title="Achievements" description="Kao’s certificate timeline, ordered by issue date.">
-  <footer slot="footer" class="archive-foot"><b>Pinned Evidence</b><span>Certificates</span></footer>
+<BaseLayout title="Achievements" description="Kao’s archive of certificates and security research records.">
+  <footer slot="footer" class="archive-foot"><b>Pinned Evidence</b><span>Certificates and research</span></footer>
   <section class="milestones">
-    <header><div><small>Certificates by issue date</small><h1>Achievements</h1></div>
+    <header><div><small>Certificates and research</small><h1>Achievements</h1></div>
       {records.length > 1 && <div class="scroll-controls">
-        <button type="button" data-step="-1" aria-label="Scroll certificates left" aria-controls="certificate-strip">←</button>
-        <button type="button" data-step="1" aria-label="Scroll certificates right" aria-controls="certificate-strip">→</button>
+        <button type="button" data-step="-1" aria-label="Scroll achievements left" aria-controls="achievement-strip">←</button>
+        <button type="button" data-step="1" aria-label="Scroll achievements right" aria-controls="achievement-strip">→</button>
       </div>}
     </header>
-    {records.length === 0 ? <p class="certificate-empty">No certificates added yet.</p> : <>
-    <div id="certificate-strip" class="strip" tabindex="0" role="region" aria-label="Scrollable certificate timeline">
-    <ol class="timeline" aria-label="Certificates by issue date">
+    {records.length === 0 ? <p class="certificate-empty">No achievements added yet.</p> : <>
+    <div id="achievement-strip" class="strip" tabindex="0" role="region" aria-label="Scrollable achievements timeline">
+    <ol class="timeline" aria-label="Achievements">
       {records.map(record => <li>
-        <button type="button" data-certificate aria-label={`View ${record.title} certificate`}>
-          <span class="sheet">{record.image ? <img src={record.image} alt={record.title} /> :
-            <span class="document"><small>{record.issuer}</small><b>Certificate</b><i>of completion presented to</i><em>Kao</em><span>{record.title}</span><small>{month.format(new Date(record.issued))}</small></span>}
+        <button type="button" data-achievement aria-label={`View ${record.title}${record.placeholder ? ' placeholder' : ''}`}>
+          <span class="sheet">
+            {record.image ? <img src={record.image} alt={record.title} /> : record.kind === 'cve' ? (
+              <span class="document document-cve"><small>{record.placeholder ? 'Research placeholder' : record.issuer}</small><b>{record.title}</b>{record.placeholder && <span>No CVE ID</span>}</span>
+            ) : (
+              <span class="document"><small>{record.placeholder ? 'Sample certificate' : record.issuer}</small><b>Certificate</b>
+                {!record.placeholder && <><i>of completion presented to</i><em>Kao</em></>}
+                <span>{record.title}</span>
+                {record.issued && <small>{month.format(new Date(record.issued))}</small>}
+              </span>
+            )}
           </span>
-          <strong>{record.title}</strong><span class="issuer"><time datetime={record.issued}>{month.format(new Date(record.issued))}</time> · {record.issuer}</span>
+          <strong>{record.title}</strong>
+          <span class="issuer">
+            {record.placeholder ? 'Placeholder' : <>
+              {record.issued && <time datetime={record.issued}>{month.format(new Date(record.issued))}</time>}
+              {record.issued && record.issuer && ' · '}{record.issuer}
+            </>}
+          </span>
         </button>
       </li>)}
     </ol>
     </div>
-    <dialog aria-label="Certificate preview"><form method="dialog"><button type="submit">Close ×</button></form><div data-preview></div></dialog>
+    <dialog aria-label="Achievement preview"><form method="dialog"><button type="submit">Close ×</button></form><div data-preview></div></dialog>
     </>}
   </section>
 </BaseLayout>
 <script>
   document.addEventListener('astro:page-load', () => {
-    const strip = document.getElementById('certificate-strip');
+    const strip = document.getElementById('achievement-strip');
     strip?.addEventListener('wheel', event => {
       if (event.defaultPrevented || event.ctrlKey || event.shiftKey || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
       const max = strip.scrollWidth - strip.clientWidth;
@@ -55,14 +76,14 @@ const month = new Intl.DateTimeFormat('en', {month:'long', timeZone:'UTC'});
     if (!(event.target instanceof Element)) return;
     const arrow = event.target.closest<HTMLButtonElement>('.scroll-controls [data-step]');
     if (arrow) {
-      const strip = document.getElementById('certificate-strip');
+      const strip = document.getElementById('achievement-strip');
       const cards = strip?.querySelectorAll('li');
       if (strip && cards && cards.length > 1) {
         strip.scrollBy({left:Number(arrow.dataset.step) * (cards[1].offsetLeft - cards[0].offsetLeft)});
       }
       return;
     }
-    const button = event.target.closest('[data-certificate]');
+    const button = event.target.closest('[data-achievement]');
     const dialog = button?.closest('.milestones')?.querySelector('dialog');
     const sheet = button?.querySelector('.sheet');
     if (!dialog || !sheet) return;
@@ -130,10 +151,10 @@ const month = new Intl.DateTimeFormat('en', {month:'long', timeZone:'UTC'});
     .milestones{padding-top:19px}
     .issuer{font-size:12px}
   }
-  [data-certificate]{position:relative;display:block;width:100%;padding:0;background:none;border:0;text-align:left;color:#19374e;cursor:pointer}
-  [data-certificate]:focus-visible{outline:2px solid #254bc8;outline-offset:3px}
+  [data-achievement]{position:relative;display:block;width:100%;padding:0;background:none;border:0;text-align:left;color:#19374e;cursor:pointer}
+  [data-achievement]:focus-visible{outline:2px solid #254bc8;outline-offset:3px}
   .sheet{display:block;container-type:inline-size;color:#193e8a;background:#fffcf4}
-  [data-certificate] .sheet {
+  [data-achievement] .sheet {
     position: relative;
     padding: 5px;
     border: 1px solid currentColor;
@@ -141,7 +162,7 @@ const month = new Intl.DateTimeFormat('en', {month:'long', timeZone:'UTC'});
     transform: rotate(var(--paper-tilt));
     transition: transform .16s ease;
   }
-  [data-certificate] .sheet::before {
+  [data-achievement] .sheet::before {
     content: '';
     position: absolute;
     top: -5px;
@@ -153,13 +174,16 @@ const month = new Intl.DateTimeFormat('en', {month:'long', timeZone:'UTC'});
     box-shadow: 2px 2px 2px #57313766;
     z-index: 1;
   }
-  [data-certificate]:is(:hover,:focus-visible) .sheet { transform: translateY(-4px); }
-  @media (prefers-reduced-motion: reduce) { [data-certificate] .sheet { transition: none; } }
+  [data-achievement]:is(:hover,:focus-visible) .sheet { transform: translateY(-4px); }
+  @media (prefers-reduced-motion: reduce) { [data-achievement] .sheet { transition: none; } }
   li:nth-child(4n+2) .sheet{color:#216566;background:linear-gradient(135deg,#cce1d7 7%,#fffdf2 7% 93%,#cce1d7 93%)}
   li:nth-child(4n+3) .sheet{color:#972f39;background:#faf0e6}li:nth-child(4n) .sheet{color:#513884;background:#f2f0fa}
   .document{display:flex;aspect-ratio:1.42;align-items:center;justify-content:center;flex-direction:column;position:relative;border:3px double currentColor;outline:1px solid #c1ac86;outline-offset:-6px;text-align:center;font:4cqw Georgia,serif}
   .document small{font:3.4cqw monospace}.document small:first-child{text-transform:uppercase;letter-spacing:.08em}.document b{font:italic bold 10cqw Georgia}.document em{font:italic 8cqw Georgia}
   .document:after{content:'✥';position:absolute;bottom:8%;right:7%;border:1px solid;border-radius:50%;color:#9b732d;font:7cqw Georgia;padding:0 .16em}
+  .document-cve { gap: 5%; outline-style: dashed; }
+  .document-cve b { font: 700 8cqw var(--number-font, monospace); }
+  .document-cve::after { content: '◇'; border-radius: 0; color: currentColor; }
   .sheet img{display:block;width:100%;aspect-ratio:1.42;object-fit:contain}
   strong,.issuer{display:block}strong{font:700 clamp(16px,1.8vw,23px)/1.18 Arial,sans-serif;margin:22px 2px 6px}.issuer{line-height:1.25;margin-left:2px}
   dialog{width:min(740px,92vw);border:1px solid #9aafbd;padding:16px;background:#f8fbfa}dialog::backdrop{background:#18354aaa}dialog form{text-align:right;margin-bottom:8px}dialog button{cursor:pointer;padding:5px 12px}
