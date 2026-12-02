@@ -45,6 +45,16 @@
   --study-highlight: #c4a778;
   --study-surround: #191812;
 }
+.home-screen[data-gothic-study] {
+  --study-paper: #cac9c2;
+  --study-highlight: #b6b5b1;
+  --study-card: linear-gradient(155deg, #efeee8, var(--study-paper));
+  --study-surround: #121212;
+}
+.home-screen[data-black-study="black-ribbon"] { --study-paper: #ccc4b7; --study-highlight: #d2c7b5; }
+.home-screen[data-black-study="white-eclipse"] { --study-paper: #f2f0ec; --study-highlight: #dfded8; }
+.home-screen[data-black-study="ossuary"] { --study-paper: #afa99d; --study-highlight: #a9a296; }
+.home-screen[data-black-study="contact-sheet"] { --study-paper: #c8bdab; --study-highlight: #bba88c; }
 
 html:has(.home-screen[data-black-study]) :is(.topbar,.statusbar) {
   background: #1a1917;
@@ -87,6 +97,7 @@ html:has(.home-screen[data-black-study]) .home-screen .map-zone::after { display
   height: 100%;
   pointer-events: none;
 }
+.home-screen[data-gothic-study] .black-study-art { display: none; }
 .black-study-art > [data-study-art] { display: none; }
 [data-black-study="press"] [data-study-art="press"],
 [data-black-study="mourning"] [data-study-art="mourning"],

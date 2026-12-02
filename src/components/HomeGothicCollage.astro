@@ -1,0 +1,167 @@
+<div class="gothic-art" aria-hidden="true">
+  <div class="gothic-scrap gothic-scrap-left"></div>
+  <div class="gothic-scrap gothic-scrap-right"></div>
+  <svg class="gothic-lines" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" focusable="false">
+    <defs>
+      <pattern id="gothic-hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+        <path d="M0 0v7" stroke="#d8d8d2" stroke-width="1"/>
+      </pattern>
+      <pattern id="gothic-perforations" width="31" height="18" patternUnits="userSpaceOnUse">
+        <path d="M4 3h15v9H4z" fill="#a7a49b"/>
+      </pattern>
+      <path id="gothic-flare" d="M0-99Q9-13 110 0 9 12 0 99-9 12-110 0-9-13 0-99Z"/>
+    </defs>
+    <g class="gothic-rivets" fill="none" stroke="#d3d4d1">
+      <path d="M65 53h1310v650H65zM85 70h1272v610H85z" opacity=".52" stroke-dasharray="2 10"/>
+      <path d="M432 0 1250 760M488 0 1306 760M1212 0 328 760" opacity=".35"/>
+      <circle cx="786" cy="298" r="224" stroke-width="2"/><circle cx="786" cy="298" r="244" stroke-dasharray="5 11"/>
+      <path d="M786 31v538M519 298h538" opacity=".62"/>
+      <path d="M520 461 661 549h277v53H520z" fill="url(#gothic-hatch)" opacity=".5"/>
+    </g>
+    <g class="gothic-ribbon" fill="none" stroke="#dbd8cb">
+      <path d="M190 80c211-164 427 31 321 158-53 66-139 9-97-55 15-23 54-12 46 14m-310 424c199-196 414-41 327 77m681-654c-65 165 39 251 103 172 57-71-43-101-54-51m-182 440c-63-138 145-257 239-106" stroke-width="2"/>
+      <path d="M507 218c30-112 125-149 228-113m447 406c-55-58-159-52-228 0M514 664c101-29 154 12 233 96" stroke-width="1.3" stroke-dasharray="2 7"/>
+      <use href="#gothic-flare" transform="translate(751 124) scale(.38)" fill="#eeeae1" stroke="none"/>
+    </g>
+    <g class="gothic-eclipse">
+      <path d="M0 477 121 449l26 22 76-32 43 9 81-63 36 15 48-44 45 8 43-51 58 2 63-65 45 5 63-57 51 6 54-48 58 10 90-66 34 7 104-63 47 13 79-41h175v286l-162 51-46-10-78 52-50-8-81 75-50-6-88 66-46-4-80 54-47-3-72 62-59-11-89 53-52-10-89 55H0Z" fill="#ebe9e2"/>
+      <circle cx="867" cy="310" r="244" fill="#111111" stroke="#a9a9a2" stroke-width="3"/>
+      <circle cx="867" cy="310" r="265" fill="none" stroke="#c6c5bf"/>
+      <path d="m805 137 26 104-40 42 27 68-39 97m52-207 78-37 54-91" fill="none" stroke="#73736c" stroke-width="2"/>
+      <use href="#gothic-flare" transform="translate(1106 130) scale(.82)" fill="#fffdf4"/>
+      <use href="#gothic-flare" transform="translate(563 362) scale(.53)" fill="#171717"/>
+    </g>
+    <g class="gothic-ossuary" fill="none" stroke="#c8c5bf">
+      <path d="M594 0c317 101 126 328 342 447 119 66 237 16 351 185M614 0c307 100 132 311 343 422 126 68 220 18 363 215" stroke-width="2" opacity=".57"/>
+      {[0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => (
+        <path d={`M${584 + i * 20} ${15 + i * 40}q-100 81-174 54m174-54q108-57 175 5`} opacity={.25 + i * .035}/>
+      ))}
+      <path d="m700 43 79 38-59 123-79-40zM979 522l66-46 76 108-72 48z" fill="url(#gothic-hatch)" opacity=".6"/>
+      <use href="#gothic-flare" transform="translate(1048 290) scale(.42)" fill="#e8e4dc" stroke="none"/>
+    </g>
+    <g class="gothic-contact">
+      <g transform="rotate(-17 720 400)">
+        <path d="M-70 279h1580v238H-70z" fill="#141414" stroke="#99968f" stroke-width="2"/>
+        <path d="M-70 290h1580v18H-70zm0 197h1580v18H-70z" fill="url(#gothic-perforations)"/>
+        <path d="M-70 315h1580v162H-70z" fill="url(#gothic-hatch)" opacity=".66"/>
+      </g>
+      <path d="M539 121V69h81m396 0h82v61m0 307v70h-83m-399 0h-77v-56" fill="none" stroke="#efeadf" stroke-width="3"/>
+      <use href="#gothic-flare" transform="translate(1040 385) scale(.43)" fill="#d0c7b5"/>
+    </g>
+  </svg>
+  <div class="gothic-portrait"></div>
+  <div class="gothic-detail"></div>
+</div>
+
+<style>
+  .gothic-art {
+    display: none;
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background: #111;
+    isolation: isolate;
+  }
+  :global([data-gothic-study]) .gothic-art {
+    display: block;
+    --mask-photo: url('/black-collage-mask.webp');
+    --ornaments: url('/black-collage-ornaments.webp');
+    background: radial-gradient(ellipse at 54% 45%, #54534f, #101010 69%);
+  }
+  .gothic-scrap, .gothic-portrait, .gothic-detail { position: absolute; background-repeat: no-repeat; }
+  .gothic-scrap {
+    background-image: var(--ornaments);
+    background-size: cover;
+    filter: grayscale(1) contrast(1.16);
+    opacity: .65;
+  }
+  .gothic-scrap-left {
+    inset: 0 65% 4% 1%;
+    background-position: 18% 37%;
+    clip-path: polygon(0 0,91% 0,73% 18%,79% 32%,54% 51%,64% 62%,41% 81%,51% 95%,0 100%);
+  }
+  .gothic-scrap-right {
+    inset: 7% 0 0 65%;
+    background-position: 79% 77%;
+    clip-path: polygon(33% 0,100% 5%,100% 100%,0 100%,21% 79%,10% 63%,42% 50%,31% 29%,50% 15%);
+  }
+  .gothic-lines { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .gothic-lines > g { display: none; }
+  :global([data-black-study="riveted-silver"]) .gothic-lines .gothic-rivets,
+  :global([data-black-study="black-ribbon"]) .gothic-lines .gothic-ribbon,
+  :global([data-black-study="white-eclipse"]) .gothic-lines .gothic-eclipse,
+  :global([data-black-study="ossuary"]) .gothic-lines .gothic-ossuary,
+  :global([data-black-study="contact-sheet"]) .gothic-lines .gothic-contact { display: inline; }
+  .gothic-portrait {
+    inset: 4% 29% 22% 35%;
+    background-image: var(--mask-photo);
+    background-size: cover;
+    background-position: 54% 43%;
+    transform: rotate(-8deg);
+    clip-path: polygon(9% 2%,90% 0,95% 14%,92% 21%,100% 38%,95% 86%,80% 90%,76% 100%,7% 95%,11% 85%,1% 75%,2% 19%);
+    box-shadow: inset 0 0 0 5px #d1d0c6;
+  }
+  .gothic-detail {
+    inset: auto auto 9% 44%;
+    width: 19%;
+    height: 11%;
+    background-image: var(--ornaments);
+    background-size: 146%;
+    background-position: center 6%;
+    transform: rotate(10deg);
+    opacity: .75;
+    filter: grayscale(1);
+    clip-path: polygon(2% 0,100% 9%,97% 94%,0 100%);
+  }
+  :global([data-black-study="riveted-silver"]) .gothic-scrap { opacity: .28; }
+  :global([data-black-study="riveted-silver"]) .gothic-portrait { filter: grayscale(1) contrast(1.28); }
+  :global([data-black-study="black-ribbon"]) .gothic-scrap { opacity: .95; }
+  :global([data-black-study="black-ribbon"]) .gothic-scrap-right { inset: 0 0 0 57%; }
+  :global([data-black-study="black-ribbon"]) .gothic-portrait { inset: 17% 31% 15% 39%; transform: rotate(10deg); }
+  :global([data-black-study="black-ribbon"]) .gothic-detail {
+    inset: 0 auto auto 43%;
+    width: 31%;
+    height: 27%;
+    background-size: 133%;
+    background-position: 49% 2%;
+    transform: rotate(-7deg);
+    opacity: 1;
+  }
+  :global([data-black-study="white-eclipse"]) .gothic-portrait {
+    inset: 4% 24% 18% 40%;
+    filter: grayscale(1) contrast(1.54);
+    transform: rotate(3deg);
+    clip-path: ellipse(44% 49% at 50% 50%);
+  }
+  :global([data-black-study="white-eclipse"]) .gothic-scrap { opacity: .45; }
+  :global([data-black-study="white-eclipse"]) .gothic-detail { display: none; }
+  :global([data-black-study="ossuary"]) .gothic-scrap-left { inset: 0 46% 0 0; background-position: 4% 48%; }
+  :global([data-black-study="ossuary"]) .gothic-scrap-right { opacity: .88; }
+  :global([data-black-study="ossuary"]) .gothic-portrait {
+    inset: 15% 22% 18% 42%;
+    transform: rotate(-12deg);
+    filter: grayscale(1) contrast(1.38) brightness(.79);
+  }
+  :global([data-black-study="ossuary"]) .gothic-detail { inset: 8% auto auto 52%; height: 14%; transform: rotate(-18deg); }
+  :global([data-black-study="contact-sheet"]) .gothic-portrait {
+    inset: 7% 30% 29% 36%;
+    transform: rotate(-13deg);
+    box-shadow: inset 0 0 0 10px #d4cfc3;
+    clip-path: polygon(0 0,100% 0,100% 100%,0 100%);
+  }
+  :global([data-black-study="contact-sheet"]) .gothic-detail {
+    inset: 37% auto auto 60%;
+    height: 44%;
+    background-size: cover;
+    background-position: 63% 75%;
+    box-shadow: inset 0 0 0 7px #d4cfc3;
+    opacity: .97;
+  }
+  :global([data-black-study="contact-sheet"]) .gothic-scrap { opacity: .38; }
+  @media (max-width: 760px) {
+    .gothic-portrait { background-position: 46% 50%; }
+    .gothic-scrap-left { right: 51%; }
+    .gothic-scrap-right { left: 51%; }
+  }
+</style>
