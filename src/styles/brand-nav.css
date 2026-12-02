@@ -135,7 +135,8 @@
     margin: 0;
     width: clamp(420px, 49vw, 570px);
   }
-  .topbar-caption { grid-column: 3; grid-row: 1; justify-self: end; margin: 0; color: #3d5361; font-size: 11px; font-weight: 700; letter-spacing: .07em; }
+  .topbar-caption { grid-column: 3; grid-row: 1; justify-self: end; margin: 0; color: #607481; font-size: 11px; font-weight: 700; letter-spacing: .07em; }
+  .topbar-caption span { color: inherit; }
   .topbar-corner { display: none; }
 
   .home-screen .map-zone::after {

@@ -88,7 +88,7 @@ html[data-theme="collage"] .wordmark-ark { background: var(--collage-blue); }
 html[data-theme="collage"] .wordmark-logs { background: var(--collage-paper); color: var(--collage-ink); }
 html[data-theme="collage"] .wordmark-ark,
 html[data-theme="collage"] .wordmark-logs { box-shadow: 3px 3px #7772e4; }
-html[data-theme="collage"] .topbar-caption { color: #33323a; }
+html[data-theme="collage"] .topbar-caption { color: #62616d; }
 html[data-theme="collage"] .topbar .top-nav::before,
 html[data-theme="collage"] .topbar .route-marker {
   display: none;
@@ -381,7 +381,7 @@ html[data-theme="collage"] :is(.record-figure,.magazine-cover) { background: #df
 html[data-theme="collage"] :is(.archive-filters,.magazine-author,.blog-article) {
   background: var(--collage-paper); border-color: #302955;
 }
-html[data-theme="collage"] :is(.workbench-tools li,.blog-card-tags li) {
+html[data-theme="collage"] .workbench-tools li {
   background: #e4e1ff; border-color: #7c75bd; color: #241e5a;
 }
 html[data-theme="collage"] :is(.blog-result-count,.blog-empty) {
