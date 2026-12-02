@@ -7,7 +7,7 @@
       <path d="M0 0h10m-10 6h4m-4 6h4m-4 6h4m-4 6h4" stroke="#3321b1" stroke-width=".7"/>
     </pattern>
   </defs>
-  <path d="M0 0h1440v10H0zm0 810h1440v8H0z" fill="url(#horizontal-ticks)"/>
+  <path d="M0 810h1440v8H0z" fill="url(#horizontal-ticks)"/>
   <path d="M0 39h11v721H0zm1429 0h11v721h-11z" fill="url(#vertical-ticks)"/>
   <path d="M9 54V25h29m1364 0h29v29M9 747v29h29m1364 0h29v-29M656 26h128m-64-13v23m-64 744h128m-64-10v23"
     fill="none" stroke="#2412d2" stroke-width="1.2"/>
