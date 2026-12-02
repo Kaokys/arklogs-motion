@@ -352,7 +352,7 @@ html[data-theme="collage"] #kao-screen-board .sheet {
 html[data-theme="collage"] #kao-screen-board .bio {
   background: repeating-linear-gradient(0deg,#fffdf5 0 20px,#aaa4db 20px 21px);
 }
-html[data-theme="collage"] #kao-screen-board :is(.profile-note,.profile-link,.social,.photo) {
+html[data-theme="collage"] #kao-screen-board :is(.profile-note,.profile-link,.social,.photo,.now-note) {
   background: var(--collage-glass);
   box-shadow: var(--collage-glass-edge), 3px 4px #2922b67a, 6px 7px #1b183a35;
 }

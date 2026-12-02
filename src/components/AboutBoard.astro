@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import kaoProfile from '../assets/kao-profile.png';
+import { recentActivity } from '../data/content';
 
 const githubUrl = 'https://github.com/Kaokys';
 const htbUrl = 'https://profile.hackthebox.com/profile/019eee41-4fc1-736c-a67d-2744d44f8b4d';
@@ -35,6 +36,11 @@ const tracks = [
   <p class="bio-greeting">Nice to meet you!</p>
   <p>I’m a cybersecurity student at Khon Kaen University in Thailand. I’m really into blue teaming, but red teaming seems to have more competitions.</p>
   <p>I built this website because, well, why not? I have Codex, so I figured I’d put it to good use and keep track of what I’m up to.</p>
+</article>
+<article class="sheet now-note" data-group="profile">
+  <h2>Now</h2>
+  <p>On my bench: <a href={recentActivity.href}>ESP32 Spotify Dock</a></p>
+  <p>On repeat: Let It Happen</p>
 </article>
 <article class="sheet dev profile-note" data-group="images">
   <small>THE SHORT VERSION</small>
@@ -119,7 +125,7 @@ function initAboutBoard() {
     const pin=document.createElement('span');
     pin.className='pin'; pin.setAttribute('aria-hidden','true'); sheet.append(pin);
   });
-  const pairs=[['idcard','bio'],['idcard','g1'],['g1','g2'],['g2','wallpaper-entrance'],['idcard','t1'],['t1','t2'],['bio','dev'],['dev','github'],['github','htb'],['idcard','snap1'],['t2','snap2'],['snap1','social']];
+  const pairs=[['idcard','bio'],['idcard','g1'],['g1','g2'],['g2','wallpaper-entrance'],['idcard','t1'],['t1','t2'],['bio','dev'],['dev','now-note'],['dev','github'],['github','htb'],['idcard','snap1'],['t2','snap2'],['snap1','social']];
   const strings=pairs.map(([from,to])=>{
     const line=document.createElement('i'); lines.append(line);
     return {line,start:grid.querySelector('.'+from+' .pin')!,end:grid.querySelector('.'+to+' .pin')!};

@@ -103,3 +103,20 @@ html[data-color-mode="dark"] .app-main-blog {
 @media (max-width: 480px) {
   .blog-post img { width: 100%; }
 }
+
+
+.design-comparison {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: .7rem;
+  margin-block: 1rem 1.4rem;
+}
+.design-comparison figure {
+  min-width: 0;
+  margin: 0;
+  padding: .4rem;
+  border: 1px solid var(--blog-line);
+  background: var(--blog-inset);
+}
+.design-comparison img { display: block; width: 100%; height: auto; }
+.design-comparison figcaption { padding: .35rem .2rem .1rem; color: var(--blog-muted); font-size: .8rem; }

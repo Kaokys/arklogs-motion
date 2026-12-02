@@ -53,7 +53,7 @@
 #kao-screen-board { container: about-board / inline-size; }
 #kao-screen-board .evidence {
   grid-template-columns:1fr 1.13fr 1fr 1fr;
-  grid-template-areas:"bio id g1 g2" "dev snap1 t1 t2" "gh htb social snap2";
+  grid-template-areas:"bio id g1 g2" "dev snap1 t1 t2" "gh htb social snap2" ". now . .";
   grid-auto-rows:auto;
   gap:18px 20px;
   padding:27px 22px 21px;
@@ -74,7 +74,7 @@
     padding:25px 13px 17px;
     grid-template-columns:repeat(2,minmax(0,1fr));
     grid-template-rows:auto auto;
-    grid-template-areas:"id id" "bio bio";
+    grid-template-areas:"id id" "bio bio" "now now";
     gap:13px;
   }
   #kao-screen-board .evidence[data-group="favorites"] {grid-template-areas:"g1 g2" "t1 t1" "t2 t2" ". vault";grid-template-rows:auto 156px 156px auto}
@@ -257,6 +257,17 @@
   border:1px solid #dce6ee80;border-radius:6px;
 }
 #kao-screen-board .socials>a {display:grid;justify-items:center;gap:3px;font:700 11px Arial}
+#kao-screen-board .now-note {
+  grid-area: now;
+  --angle: -3deg;
+  padding: 7px 9px;
+}
+#kao-screen-board .now-note h2 { margin: 0 0 3px; font-style: italic; }
+#kao-screen-board .now-note p { font-size: 12px; line-height: 1.3; }
+#kao-screen-board .now-note a { text-decoration: underline; text-underline-offset: 2px; }
+@container about-board (width >= 620px) {
+  #kao-screen-board .evidence .now-note { --x: 581px; --y: 16px; --w: 156px; }
+}
 #kao-screen-board .evidence .track {
   padding:2px;
   border:1px solid #3a3a3a;
