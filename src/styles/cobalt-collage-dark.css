@@ -10,6 +10,7 @@ html[data-theme="collage"][data-color-mode="dark"] {
   --collage-ink: #eeedf5;
   --collage-glass: var(--archive-card-surface);
   --collage-glass-edge: inset 0 1px #ffffff29, inset -1px -1px #655cea42;
+  --proof-ruler-ink: #7e72df;
   --collage-art: url("/cobalt-collage-dark.svg");
 }
 [data-color-mode="dark"] .app-shell { background: var(--archive-surround); color: #eae9f2; }
