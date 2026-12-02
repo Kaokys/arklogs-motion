@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArtworkInspector from '../../components/ArtworkInspector.astro';
 import { getCollection, render } from 'astro:content';
 export async function getStaticPaths() {
   const posts = await getCollection('posts', ({ data }) => !data.draft);
@@ -8,6 +9,7 @@ export async function getStaticPaths() {
 const { post } = Astro.props;
 const { Content, headings } = await render(post);
 const { data } = post;
+const hasArtworkInspector = post.id === 'arklogs-design-notes';
 ---
 <BaseLayout title={data.title} description={data.description}>
   <article class="blog-sheet blog-article">
@@ -22,8 +24,16 @@ const { data } = post;
     <div class="blog-article-body prose" lang={data.language}>
       {data.cover && <img class="blog-cover" src={data.cover} alt={data.coverAlt ?? ""} decoding="async" />}
       {data.tags.length > 0 && <p class="blog-tags">{data.tags.map((tag) => <a href={`/blog/?tag=${encodeURIComponent(tag)}`}>{tag}</a>)}</p>}
-      {headings.length > 1 && <nav aria-label="On this page" class="blog-toc"><ul>{headings.filter(({ depth }) => depth === 2).map(({ slug, text }) => <li><a href={`#${slug}`}>{text}</a></li>)}</ul></nav>}
+      {headings.length > 1 && (
+        <nav aria-label="On this page" class="blog-toc">
+          <ul>
+            {headings.filter(({ depth }) => depth === 2).map(({ slug, text }) => <li><a href={`#${slug}`}>{text}</a></li>)}
+            {hasArtworkInspector && <li><a href="#artwork-inspector">Artwork Inspector</a></li>}
+          </ul>
+        </nav>
+      )}
       <Content />
+      {hasArtworkInspector && <ArtworkInspector />}
     </div>
   </article>
 </BaseLayout>

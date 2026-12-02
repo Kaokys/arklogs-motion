@@ -1,0 +1,262 @@
+---
+import { readFileSync } from 'node:fs';
+
+const backdrops = Object.fromEntries(['collage', 'dark'].map(theme => [
+  theme,
+  readFileSync(`public/cobalt-collage${theme === 'dark' ? '-dark' : ''}.svg`, 'utf8'),
+]));
+
+const groups = [
+  {
+    name: 'Board and route cards',
+    layers: [
+      ['Header and navigation', '.topbar'],
+      ['Main Line Plot caption', '.home-screen .screen-heading'],
+      ['Curator’s note', '.intro-panel'],
+      ['Curator monogram', '.curator-logo'],
+      ['Archive route labels', '.map-header'],
+      ['About Me card', '.route-node:nth-child(1)'],
+      ['Achievements card', '.route-node:nth-child(2)'],
+      ['Projects card', '.route-node:nth-child(3)'],
+      ['Blog card', '.route-node:nth-child(4)'],
+      ['Route card illustrations', '.node-art > img'],
+      ['Card codes and chapter numbers', '.art-center, .node-chapter'],
+      ['Portfolio footer strip', '.map-foot'],
+      ['Page rail and footer', '.home-timeline, .statusbar'],
+    ],
+  },
+  {
+    name: 'Wordmark',
+    layers: [
+      ['ARK lettering', '.cutout .ark'],
+      ['LOGS lettering', '.cutout .logs'],
+      ['Paper and offset shadow', '.cutout .paper::before, .cutout .paper-lift::before', 'paper'],
+      ['Stamp and seal', '.cutout .seal, .cutout .ink-stamp'],
+      ['Registration marks and mini ruler', '.cutout .registration, .cutout .registration-scale'],
+      ['Nine-square signal marks', '.signal-matrix'],
+    ],
+  },
+  {
+    name: 'Map geometry',
+    layers: [
+      ['Perspective grid', '.map-grid'],
+      ['Dashed route trace', '.map-trace'],
+      ['Floating squares', '.atlas-particles'],
+      ['Reticle rings', '.reticle-ring'],
+      ['Reticle crosshairs', '.reticle-cross'],
+    ],
+  },
+  {
+    name: 'Blueprint currents',
+    theme: 'blueprint',
+    layers: [
+      ['Blue current', '.current-blue'],
+      ['Mint current', '.current-mint'],
+      ['Reflections', '.current-glint'],
+      ['Pulse ring', '.map-pulse'],
+      ['Survey ring and drafting ring', '.map-zone::before, .drafting-ring'],
+    ],
+  },
+  {
+    name: 'Collage print layers',
+    theme: 'collage',
+    layers: [
+      ['Outer rulers and proof marks', '.app-main-home', 'ruler'],
+      ['Ink edge blocks', 'ink-edges', 'backdrop'],
+      ['Checkerboard patches', 'checkerboard', 'backdrop'],
+      ['Halftone dots', 'halftone', 'backdrop'],
+      ['Sketch frames', 'sketch-frames', 'backdrop'],
+      ['Horizontal ink bars', 'ink-bars', 'backdrop'],
+      ['Orbit rings', 'orbit-rings', 'backdrop'],
+      ['Axis lines', 'axes', 'backdrop'],
+      ['Drafting crosses', 'crosshairs', 'backdrop'],
+      ['Cut-paper shards', 'paper-cutouts', 'backdrop'],
+      ['Starbursts', 'starbursts', 'backdrop'],
+      ['Bird silhouettes', 'birds', 'backdrop'],
+      ['Label strips', 'label-strips', 'backdrop'],
+      ['Barcodes', 'barcodes', 'backdrop'],
+      ['Inner registration corners', 'registration', 'backdrop'],
+    ],
+  },
+  {
+    name: 'Collage cutouts and effects',
+    theme: 'collage',
+    layers: [
+      ['Marble hand', '.collage-hand-drift'],
+      ['Hand glitch slices and signal tears', '.collage-hand-glitch, .collage-signal-tear'],
+      ['Telemetry sticker', '.collage-telemetry'],
+      ['Telemetry sweep', '.collage-sweep'],
+      ['Striped tape', '[data-art-piece="tape"], .route-node:nth-child(1)::before, .route-node:nth-child(4)::before'],
+      ['Dark paper scraps', '[data-art-piece="dark-offcuts"]'],
+      ['Blue paper scraps', '[data-art-piece="blue-offcuts"]'],
+      ['Pencil marks', '[data-art-piece="pencil-marks"]'],
+      ['Project thumbnail insert', '.project-card-previews, .project-thumbnail-next'],
+    ],
+  },
+];
+---
+
+<section id="artwork-inspector" aria-labelledby="artwork-inspector-title">
+  <h2 id="artwork-inspector-title">Artwork Inspector</h2>
+  <p>Switch themes and peel back the layers of the Arklogs homepage. Turn on motion to see the stop-motion and glitch effects.</p>
+  <arklogs-artwork>
+    <div class="inspector-display">
+      <div class="inspector-toolbar">
+        <label>Artwork <select data-artwork-theme>
+          <option value="blueprint">Blueprint</option>
+          <option value="collage" selected>Collage</option>
+          <option value="dark">Dark Collage</option>
+        </select></label>
+        <label><input type="checkbox" data-artwork-motion /> Motion</label>
+      </div>
+      <div class="inspector-preview">
+        <iframe src="/" title="Arklogs homepage artwork preview" loading="lazy" sandbox="allow-same-origin" inert></iframe>
+      </div>
+    </div>
+    <div class="inspector-actions">
+      <button type="button" data-artwork-all="show">Show all</button>
+      <button type="button" data-artwork-all="hide">Hide all</button>
+    </div>
+    <div class="inspector-layers">
+      {groups.map(({ name, theme, layers }) => (
+        <fieldset data-artwork-group={theme ?? 'all'}>
+          <legend>{name}</legend>
+          {layers.map(([label, selector, type]) => (
+            <label><input type="checkbox" data-piece={selector} data-piece-type={type} checked /> {label}</label>
+          ))}
+        </fieldset>
+      ))}
+    </div>
+    <script is:inline type="application/json" data-artwork-backdrops set:html={JSON.stringify(backdrops).replaceAll('<', '\\u003c')} />
+  </arklogs-artwork>
+</section>
+
+<script>
+  class ArklogsArtwork extends HTMLElement {
+    connectedCallback() {
+      const frame = this.querySelector('iframe')!;
+      const preview = this.querySelector<HTMLElement>('.inspector-preview')!;
+      const theme = this.querySelector<HTMLSelectElement>('[data-artwork-theme]')!;
+      const motion = this.querySelector<HTMLInputElement>('[data-artwork-motion]')!;
+      const groups = [...this.querySelectorAll<HTMLFieldSetElement>('[data-artwork-group]')];
+      const layers = [...this.querySelectorAll<HTMLInputElement>('[data-piece]')];
+      const backdrops = JSON.parse(this.querySelector('[data-artwork-backdrops]')!.textContent!) as Record<string, string>;
+
+      const resize = () => {
+        frame.style.scale = String(preview.clientWidth / frame.offsetWidth);
+      };
+      this.resizeObserver = new ResizeObserver(resize);
+      this.resizeObserver.observe(preview);
+      resize();
+
+      const activeLayers = () => layers.filter(layer => !layer.closest('fieldset')?.hidden);
+      const update = () => {
+        const isBlueprint = theme.value === 'blueprint';
+        for (const group of groups) {
+          const mode = group.dataset.artworkGroup;
+          group.hidden = mode !== 'all' && mode !== (isBlueprint ? 'blueprint' : 'collage');
+        }
+
+        const scene = frame.contentDocument;
+        if (!scene?.querySelector('.app-main-home')) return;
+        const root = scene.documentElement;
+        root.dataset.theme = isBlueprint ? 'blueprint' : 'collage';
+        if (theme.value === 'dark') root.dataset.colorMode = 'dark';
+        else delete root.dataset.colorMode;
+
+        let style = scene.querySelector<HTMLStyleElement>('#inspection-rules');
+        if (!style) {
+          style = scene.createElement('style');
+          style.id = 'inspection-rules';
+          scene.head.append(style);
+        }
+        const hidden = activeLayers().filter(layer => !layer.checked);
+        const rules = hidden
+          .filter(layer => layer.dataset.pieceType !== 'backdrop')
+          .map(({ dataset: { piece, pieceType } }) => {
+            if (pieceType === 'ruler') return `${piece}{background-image:none!important}`;
+            if (pieceType === 'paper') {
+              return `${piece}{visibility:hidden!important}.cutout .paper{background:none!important;border-color:transparent!important;box-shadow:none!important}`;
+            }
+            return `${piece}{visibility:hidden!important}`;
+          });
+        const hiddenBackdrop = hidden.filter(layer => layer.dataset.pieceType === 'backdrop');
+        const backdrop = backdrops[theme.value];
+        if (backdrop && (hiddenBackdrop.length || !motion.checked)) {
+          const backdropRules = hiddenBackdrop.map(layer => `[data-art-piece="${layer.dataset.piece}"]{visibility:hidden!important}`);
+          if (!motion.checked) backdropRules.push('*{animation-play-state:paused!important}');
+          const image = backdrop.replace('</svg>', `<style>${backdropRules.join('')}</style></svg>`);
+          rules.push(`.home-screen .map-zone{background-image:url("data:image/svg+xml,${encodeURIComponent(image)}")!important}`);
+        }
+        if (!motion.checked) rules.push('*,*::before,*::after{animation-play-state:paused!important}');
+        style.textContent = rules.join('\n');
+      };
+
+      frame.onload = update;
+      this.onchange = update;
+      this.onclick = event => {
+        if (!(event.target instanceof HTMLButtonElement)) return;
+        const action = event.target.dataset.artworkAll;
+        if (!action) return;
+        for (const layer of activeLayers()) layer.checked = action === 'show';
+        update();
+      };
+      update();
+    }
+
+    private resizeObserver?: ResizeObserver;
+
+    disconnectedCallback() {
+      this.resizeObserver?.disconnect();
+    }
+  }
+
+  if (!customElements.get('arklogs-artwork')) customElements.define('arklogs-artwork', ArklogsArtwork);
+</script>
+
+<style>
+  #artwork-inspector { margin-block: 2rem; }
+  arklogs-artwork { display: block; }
+  .inspector-display {
+    border: 1px solid var(--blog-line);
+    background: var(--blog-inset);
+  }
+  .inspector-toolbar, .inspector-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem .85rem;
+    padding: .5rem;
+  }
+  .inspector-toolbar label { display: flex; align-items: center; gap: .35rem; }
+  .inspector-preview { aspect-ratio: 8 / 5; position: relative; overflow: hidden; background: var(--blog-field); }
+  iframe {
+    position: absolute;
+    inset: 0 auto auto 0;
+    width: 1280px;
+    height: 800px;
+    border: 0;
+    transform-origin: top left;
+    pointer-events: none;
+  }
+  select, button {
+    min-height: 34px;
+    padding: .25rem .5rem;
+    border: 1px solid var(--blog-line);
+    background: var(--blog-chip);
+    color: var(--blog-ink);
+    font: inherit;
+  }
+  input[type="checkbox"] { accent-color: var(--blog-selected); }
+  .inspector-layers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .65rem; }
+  fieldset { min-width: 0; margin: 0; padding: .4rem .55rem; border: 1px solid var(--blog-line); }
+  legend { font-weight: 700; }
+  fieldset label { display: flex; align-items: baseline; gap: .4rem; padding-block: .2rem; font-size: .85rem; }
+  @media (max-width: 640px) {
+    .inspector-display { position: sticky; top: 0; z-index: 2; }
+  }
+  @media (pointer: coarse) {
+    select, button { min-height: 44px; }
+    fieldset label { min-height: 44px; align-items: center; }
+  }
+</style>
