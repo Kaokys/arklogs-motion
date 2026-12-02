@@ -13,7 +13,7 @@ function applyTheme(page: Document) {
 
   const themeColor = currentTheme === 'dark' ? '#282a35' : currentTheme === 'blueprint' ? '#e6e9eb' : '#f4f4f5';
   page.querySelector('meta[name="theme-color"]')?.setAttribute('content', themeColor);
-  updateControl(page, '[data-theme-toggle]', currentTheme === 'dark', 'Dark Collage');
+  updateControl(page, '[data-theme-toggle]', currentTheme === 'dark', 'Dark-Blue Collage');
   updateControl(page, '[data-blueprint-toggle]', currentTheme === 'blueprint', 'Blueprint');
 }
 

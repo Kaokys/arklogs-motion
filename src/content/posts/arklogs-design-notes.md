@@ -20,8 +20,8 @@ Arklogs started with an idea I liked from Arknights: a home page could feel like
     <figcaption>Collage</figcaption>
   </figure>
   <figure>
-    <a href="/design-notes/dark-collage.webp"><img src="/design-notes/dark-collage.webp" width="1200" height="750" alt="Arklogs Dark Collage homepage with dark paper, violet accents, and the same tilted cards." loading="lazy"></a>
-    <figcaption>Dark Collage</figcaption>
+    <a href="/design-notes/dark-collage.webp"><img src="/design-notes/dark-collage.webp" width="1200" height="750" alt="Arklogs Dark-Blue Collage homepage with dark paper, violet accents, and the same tilted cards." loading="lazy"></a>
+    <figcaption>Dark-Blue Collage</figcaption>
   </figure>
 </div>
 
@@ -44,7 +44,7 @@ The blue map is the foundation. I layered fine grids, crossing lines, and reticl
 
 I kept the four routes and made the board feel more like a poster. Cobalt shapes, halftone fields, and a cutout hand fill the gaps between the cards. The ARK LOGS lettering moves through a short three-frame loop. I reused the same ruler artwork around the other pages to tie them back to Home.
 
-## Dark Collage
+## Dark-Blue Collage
 
 I swapped the bright paper for charcoal and used violet on borders and small controls. A few details took extra passes. The Blog tags needed their own background, the Wallpaper Vault needed darker thumbnail backing, and the Spotify embeds had white slivers around their corners. The dark version kept the same board, so I could switch themes without having to relearn where everything was.
 

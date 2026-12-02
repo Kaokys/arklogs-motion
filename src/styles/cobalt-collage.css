@@ -44,7 +44,7 @@
 }
 @media (min-width: 761px) {
   .theme-control { grid-column: 3; grid-row: 1; justify-self: end; }
-  .theme-control + .topbar-caption { margin-inline-end: 86px; }
+  .theme-control + .topbar-caption { margin-inline-end: 106px; }
 }
 @media (min-width: 761px) and (max-width: 1260px) {
   .theme-control + .topbar-caption { display: none; }
