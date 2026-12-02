@@ -15,7 +15,7 @@ const { project } = Astro.props;
     <header class="workbench-header"><a href="/projects/">← All projects</a></header>
     <div class="workbench-detail">
       {project.preview ? (
-        <DockDemo playing={project.cover} idle={project.preview.idle} />
+        <DockDemo playing={project.cover} {...project.preview} />
       ) : (
         <div class="record-figure"><img src={project.cover} width={project.coverWidth} height={project.coverHeight} alt={project.coverAlt} /></div>
       )}

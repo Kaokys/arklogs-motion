@@ -2,16 +2,9 @@
 #include <Adafruit_GFX.h>
 #include <Adafruit_ST7789.h>
 
-// Pin labels printed on the ESP32 board.
-namespace DockPins {
-  constexpr int8_t D18 = 18;
-  constexpr int8_t D23 = 23;
-  constexpr int8_t D4 = 4;
-  constexpr int8_t D2 = 2;
-}
-
+// Same display wiring: SCK D18, SDA D23, RES D4, DC D2.
 // VCC and BLK to 3V3; GND to GND. USB carries power and PC data.
-Adafruit_ST7789 tft(-1, DockPins::D2, DockPins::D4);
+Adafruit_ST7789 tft(-1, 2, 4);
 static uint16_t pixels[240 * 8];
 const uint32_t BAUD = 460800;
 
@@ -42,10 +35,10 @@ void setup() {
   Serial.setRxBufferSize(8192);
   Serial.begin(BAUD);
   Serial.setTimeout(100);
-  SPI.begin(DockPins::D18, -1, DockPins::D23, -1);
+  SPI.begin(18, -1, 23, -1);
   tft.init(240, 240, SPI_MODE3);
   tft.setSPISpeed(10000000);
-  tft.setRotation(2);
+  tft.setRotation(1);
   tft.fillScreen(ST77XX_BLACK);
   tft.setTextColor(0xB67B);
   tft.setTextSize(2);

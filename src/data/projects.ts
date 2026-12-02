@@ -3,13 +3,15 @@ export const projects = [
     slug: 'esp32-spotify-usb-dock',
     title: 'ESP32 Spotify USB Dock',
     category: 'Embedded systems',
-    summary: 'A USB-powered 240 × 240 display for Spotify playback and PC stats from my Windows desktop.',
+    summary: 'A USB-powered 240 × 240 display for Spotify playback and Windows PC stats, with a Blueprint layout inspired by Arklogs.',
     cover: '/spotify-dock-playing.png',
     coverWidth: 240,
     coverHeight: 240,
-    coverAlt: 'The dock display showing a sample track, playback progress, CPU and RAM usage, and a pixel cat.',
+    coverAlt: 'The Blueprint dock display showing the clock, a sample track, playback progress, and CPU and RAM meters.',
     preview: {
       idle: '/spotify-dock-idle.png',
+      paused: '/spotify-dock-paused.png',
+      progress: '/spotify-dock-progress.png',
     },
     tools: ['ESP32', '240 × 240 ST7789', 'Arduino', 'Python', 'USB serial'],
     sections: [
@@ -19,7 +21,7 @@ export const projects = [
       },
       {
         title: 'What the screen shows',
-        text: 'A Python helper reads the active Windows media session. The display shows the track, artist, playback state, progress, and album art when the browser provides it. It also shows the PC’s local time and date, CPU and RAM usage, and a day or night icon. The renderer shapes Thai text before scrolling long titles.',
+        text: 'A Python helper reads the active Windows media session. The display shows the track, artist, playback state, progress, and album art when the browser provides it. The Blueprint layout adds a grid, a local clock and date, and CPU and RAM meters. A vinyl graphic fills in when cover art is unavailable. The renderer shapes Thai and English text and scrolls long track and artist names.',
       },
       {
         title: 'How the screen stays in sync',

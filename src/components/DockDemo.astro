@@ -2,16 +2,17 @@
 interface Props {
   playing: string;
   idle: string;
+  paused: string;
+  progress: string;
 }
-const { playing, idle } = Astro.props;
+const { playing, idle, paused, progress } = Astro.props;
 ---
 
-<dock-preview class="dock-demo" data-playing={playing} data-idle={idle}>
+<dock-preview class="dock-demo" data-playing={playing} data-idle={idle} data-paused={paused}>
   <h2>Live demo</h2>
   <div class="dock-screen">
     <img src={idle} alt="Dock display waiting for Spotify" width="240" height="240" />
-    <span class="dock-state" data-state hidden></span>
-    <span class="dock-progress" data-progress hidden aria-hidden="true"><span></span></span>
+    <span class="dock-progress" data-progress style={{ backgroundImage: `url(${progress})` }} hidden aria-hidden="true"></span>
   </div>
   <div class="dock-controls">
     <button type="button" data-play>Play sample</button>
@@ -20,7 +21,7 @@ const { playing, idle } = Astro.props;
   <label class="dock-seek">Sample track position
     <input type="range" min="0" max="240" value="0" disabled />
   </label>
-  <p>Uses frames captured from the Windows helper. Playback and seeking are simulated with sample data.</p>
+  <p>This browser demo uses sample frames from the current Windows renderer. Play, pause, and seek to see the Blueprint display update.</p>
 </dock-preview>
 
 <script>
@@ -31,21 +32,20 @@ const { playing, idle } = Astro.props;
       const screen = this.querySelector('img')!;
       const play = this.querySelector<HTMLButtonElement>('[data-play]')!;
       const reset = this.querySelector<HTMLButtonElement>('[data-reset]')!;
-      const state = this.querySelector<HTMLElement>('[data-state]')!;
       const progress = this.querySelector<HTMLElement>('[data-progress]')!;
-      const fill = progress.firstElementChild as HTMLElement;
       const seek = this.querySelector('input')!;
       const duration = Number(seek.max);
 
       const drawPosition = () => {
-        fill.style.width = (100 * Number(seek.value) / duration) + '%';
+        progress.style.backgroundPositionY = (100 * Number(seek.value) / duration) + '%';
       };
 
       const pause = () => {
         window.clearInterval(this.timer);
         this.timer = undefined;
         play.textContent = 'Play sample';
-        state.textContent = 'Paused';
+        screen.src = this.dataset.paused!;
+        screen.alt = 'Dock display showing the paused sample track';
       };
 
       play.onclick = () => {
@@ -57,9 +57,7 @@ const { playing, idle } = Astro.props;
         screen.alt = 'Dock display with the sample track and PC readings';
         seek.disabled = false;
         if (Number(seek.value) === duration) seek.value = '0';
-        state.hidden = false;
         progress.hidden = false;
-        state.textContent = 'Now playing';
         play.textContent = 'Pause sample';
         drawPosition();
 
@@ -72,10 +70,11 @@ const { playing, idle } = Astro.props;
 
       seek.oninput = drawPosition;
       reset.onclick = () => {
-        pause();
+        window.clearInterval(this.timer);
+        this.timer = undefined;
+        play.textContent = 'Play sample';
         screen.src = this.dataset.idle!;
         screen.alt = 'Dock display waiting for Spotify';
-        state.hidden = true;
         progress.hidden = true;
         seek.value = '0';
         seek.disabled = true;

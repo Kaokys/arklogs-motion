@@ -109,9 +109,15 @@ dock-preview, dock-code { display: block; }
 .dock-demo h2 { margin: 0 0 10px; font-size: 20px; }
 .dock-screen { position: relative; width: min(100%, 280px); margin: 0 auto; background: #131d31; box-shadow: 0 0 0 3px #293c50; }
 .dock-screen img { display: block; width: 100%; height: auto; image-rendering: pixelated; }
-.dock-state { position: absolute; top: 26.5%; left: 53%; width: 40%; background: #131d31; color: #91a3cc; font: 10px Tahoma, sans-serif; }
-.dock-progress { position: absolute; top: 82.5%; left: 5%; width: 90%; height: 1.67%; background: #28364e; }
-.dock-progress > span { display: block; height: 100%; background: #a0baef; }
+/* The renderer supplies a 16 px strip for every sample position. */
+.dock-progress {
+  position: absolute;
+  inset: 81.25% 0 auto;
+  aspect-ratio: 15 / 1;
+  background-repeat: no-repeat;
+  background-size: 100% 24100%;
+  image-rendering: pixelated;
+}
 .dock-controls, .dock-downloads { display: flex; flex-wrap: wrap; gap: 8px; margin-block: 13px; }
 .dock-controls button, dock-code button, .dock-downloads a {
   border: 1px solid #819db3;

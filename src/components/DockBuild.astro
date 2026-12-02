@@ -30,11 +30,12 @@ const wiring = [
 
   <h3>Flash and run</h3>
   <ol>
-    <li>Extract the ZIP. Open <code>spotify_usb/spotify_usb.ino</code> in Arduino IDE.</li>
+    <li>Stop the old helper and turn off its hotspot if you used the previous Wi-Fi build. Extract the ZIP and open <code>spotify_usb/spotify_usb.ino</code> in Arduino IDE.</li>
     <li>Install <strong>Adafruit GFX Library</strong> and <strong>Adafruit ST7735 and ST7789 Library</strong> from Library Manager. Choose <strong>ESP32 Dev Module</strong> and the ESP32’s COM port, then upload.</li>
     <li>Close Arduino’s Serial Monitor and Serial Plotter to release the COM port.</li>
-    <li>Run <code>START_USB_DOCK.cmd</code>. On first launch it creates a Python environment and installs the helper’s dependencies. Select the ESP32’s COM port when prompted.</li>
-    <li>Play Spotify Web Player in Chrome or Edge and keep the helper running. If Windows chooses another browser media session, pause the other media. Open <code>http://localhost:6767</code> on the same PC to see the real live preview.</li>
+    <li>Run <code>START_USB_DOCK.cmd</code>. On first launch it creates a Python environment and installs the helper’s dependencies. Select the ESP32’s COM port or its number in the list. The helper remembers that choice.</li>
+    <li>Play Spotify Web Player in Chrome or Edge and keep the helper running. If Windows chooses another browser media session, pause the other media. Open <code>http://127.0.0.1:6767</code> on the same PC to see what the helper is rendering.</li>
+    <li>Press <kbd>R</kbd> in the helper window to reload the renderer, or <kbd>Q</kbd> to stop. If Windows assigns a new COM port, restart and select it again.</li>
   </ol>
 
   <h3>Arduino sketch</h3>
