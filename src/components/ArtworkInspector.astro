@@ -215,11 +215,17 @@ const groups = [
 </script>
 
 <style>
-  #artwork-inspector { margin-block: 2rem; }
+  #artwork-inspector {
+    --inspector-line: var(--blog-line, var(--workbench-line, #9eb7c6));
+    --inspector-surface: var(--blog-inset, var(--collage-paper, #edf3f5));
+    --inspector-chip: var(--blog-chip, color-mix(in srgb, var(--inspector-surface) 88%, var(--inspector-accent)));
+    --inspector-accent: var(--blog-selected, var(--workbench-blue, #234bb1));
+    margin-block: 2rem;
+  }
   arklogs-artwork { display: block; }
   .inspector-display {
-    border: 1px solid var(--blog-line);
-    background: var(--blog-inset);
+    border: 1px solid var(--inspector-line);
+    background: var(--inspector-surface);
   }
   .inspector-toolbar, .inspector-actions {
     display: flex;
@@ -229,7 +235,7 @@ const groups = [
     padding: .5rem;
   }
   .inspector-toolbar label { display: flex; align-items: center; gap: .35rem; }
-  .inspector-preview { aspect-ratio: 8 / 5; position: relative; overflow: hidden; background: var(--blog-field); }
+  .inspector-preview { aspect-ratio: 8 / 5; position: relative; overflow: hidden; background: var(--blog-field, var(--inspector-surface)); }
   iframe {
     position: absolute;
     inset: 0 auto auto 0;
@@ -242,14 +248,14 @@ const groups = [
   select, button {
     min-height: 34px;
     padding: .25rem .5rem;
-    border: 1px solid var(--blog-line);
-    background: var(--blog-chip);
-    color: var(--blog-ink);
+    border: 1px solid var(--inspector-line);
+    background: var(--inspector-chip);
+    color: var(--blog-ink, inherit);
     font: inherit;
   }
-  input[type="checkbox"] { accent-color: var(--blog-selected); }
+  input[type="checkbox"] { accent-color: var(--inspector-accent); }
   .inspector-layers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .65rem; }
-  fieldset { min-width: 0; margin: 0; padding: .4rem .55rem; border: 1px solid var(--blog-line); }
+  fieldset { min-width: 0; margin: 0; padding: .4rem .55rem; border: 1px solid var(--inspector-line); }
   legend { font-weight: 700; }
   fieldset label { display: flex; align-items: baseline; gap: .4rem; padding-block: .2rem; font-size: .85rem; }
   @media (max-width: 640px) {

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ArtworkInspector from '../../components/ArtworkInspector.astro';
 import DockDemo from '../../components/DockDemo.astro';
 import DockBuild from '../../components/DockBuild.astro';
 import { projects } from '../../data/projects';
@@ -9,6 +10,7 @@ export function getStaticPaths() {
   return projects.map(project => ({ params: { slug: project.slug }, props: { project } }));
 }
 const { project } = Astro.props;
+const hasArtworkInspector = project.slug === 'arklogs';
 ---
 <BaseLayout title={project.title} description={project.summary}>
   <article class="project-workbench">
@@ -35,9 +37,19 @@ const { project } = Astro.props;
             {project.notes.map(note => <p>{note}</p>)}
           </>
         )}
-        {project.links && <ul class="workbench-tools" aria-label="Project links">{project.links.map(link => <li><a href={link.href}>{link.label} ↗</a></li>)}</ul>}
+        {project.links && (
+          <ul class="workbench-tools" aria-label="Project links">
+            {project.links.map(link => <li><a href={link.href}>{link.label} ↗</a></li>)}
+            {hasArtworkInspector && <li><a href="#artwork-inspector">Artwork Inspector ↓</a></li>}
+          </ul>
+        )}
       </div>
     </div>
     {project.preview && <DockBuild />}
+    {hasArtworkInspector && <ArtworkInspector />}
   </article>
 </BaseLayout>
+
+<style>
+  .project-workbench :global(#artwork-inspector) { max-width: 58rem; margin-inline: auto; }
+</style>
