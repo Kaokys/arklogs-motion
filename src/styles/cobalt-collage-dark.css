@@ -10,7 +10,8 @@ html[data-theme="collage"][data-color-mode="dark"] {
   --collage-ink: #eeedf5;
   --collage-glass: var(--archive-card-surface);
   --collage-glass-edge: inset 0 1px #ffffff29, inset -1px -1px #655cea42;
-  --proof-ruler-ink: #7e72df;
+  --proof-ruler-art: url('/collage-printers-proof-dark.svg');
+  --proof-home-surface: #171821;
   --collage-art: url("/cobalt-collage-dark.svg");
 }
 [data-color-mode="dark"] .app-shell { background: var(--archive-surround); color: #eae9f2; }
@@ -39,7 +40,6 @@ html[data-theme="collage"][data-color-mode="dark"] {
 }
 [data-color-mode="dark"][data-theme="collage"] .wordmark-logs { background: var(--collage-paper); color: var(--collage-ink); }
 [data-color-mode="dark"][data-theme="collage"] :is(.statusbar,.archive-foot) { background: #10111a; color: #eae8f9; border-color: #5546e0; }
-[data-color-mode="dark"][data-theme="collage"] .app-main-home { background: url("/collage-printers-proof-dark.svg") center / 100% 100% no-repeat #171821; }
 [data-color-mode="dark"][data-theme="collage"] :is(.screen-heading,.home-timeline) { color: #c2c1d1; }
 [data-color-mode="dark"][data-theme="collage"] .timeline-rule { background: #60617a; }
 [data-color-mode="dark"][data-theme="collage"] .timeline-rule i { background: #39394d; border-color: #77768f; }
