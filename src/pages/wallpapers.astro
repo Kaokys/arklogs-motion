@@ -320,7 +320,8 @@ const colorSwatches = [
     align-items: start;
     gap: 19px;
   }
-  .vault-grid li { min-width: 0; max-width: 550px; }
+  .vault-grid li { position: relative; min-width: 0; max-width: 550px; }
+  .vault-grid li:focus-within { z-index: 1; }
   .vault-grid button {
     width: 100%;
     padding: 7px;
@@ -334,26 +335,32 @@ const colorSwatches = [
   .vault-grid button:hover { border-color: var(--vault-link); }
   .vault-grid img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: var(--vault-media); }
   .vault-caption {
+    position: relative;
     display: block;
     font-weight: 700;
     line-height: 1.3;
     min-height: calc(1lh + 16px);
   }
   .vault-caption > span {
+    position: absolute;
+    inset: 0 0 auto;
     display: block;
     padding: 8px 3px;
     overflow: hidden;
     text-overflow: ellipsis;
-    white-space: nowrap;
-  }
-  .vault-grid button:focus-visible .vault-caption > span {
-    white-space: normal;
+    white-space: var(--vault-caption-wrap, nowrap);
     overflow-wrap: anywhere;
+    background: var(--vault-caption-background, transparent);
+  }
+  .vault-grid button:focus-visible .vault-caption {
+    --vault-caption-wrap: normal;
+    --vault-caption-background: var(--vault-surface);
   }
   @media (hover: hover) and (pointer: fine) {
-    .vault-grid button:hover .vault-caption > span {
-      white-space: normal;
-      overflow-wrap: anywhere;
+    .vault-grid li:hover { z-index: 1; }
+    .vault-grid button:hover .vault-caption {
+      --vault-caption-wrap: normal;
+      --vault-caption-background: var(--vault-surface);
     }
   }
   .vault dialog {
