@@ -16,6 +16,10 @@ const achievements: Achievement[] = [
   { kind: 'cve', title: 'CVE record', placeholder: true },
 ];
 const records = [...achievements].sort((a, b) => (a.issued ?? '9999').localeCompare(b.issued ?? '9999'));
+const sections = [
+  { id: 'certificates', title: 'Certificates', records: records.filter(record => record.kind === 'certificate') },
+  { id: 'cve-records', title: 'CVE Records', records: records.filter(record => record.kind === 'cve') },
+];
 const month = new Intl.DateTimeFormat('en', {month:'long', timeZone:'UTC'});
 const layouts = [
   ['dossier', 'Dossier'],
@@ -32,40 +36,43 @@ const layouts = [
     <header><div><small>Certificates and research</small><h1>Achievements</h1></div>
       {records.length > 1 && <label class="achievement-view">
         View
-        <select data-achievement-view aria-controls="achievement-strip">
+        <select data-achievement-view aria-controls="certificates-strip cve-records-strip">
           {layouts.map(([value, label]) => <option value={value}>{label}</option>)}
         </select>
       </label>}
     </header>
     {records.length === 0 ? <p class="certificate-empty">No achievements added yet.</p> : <>
-    <div id="achievement-strip" class="strip" tabindex="0" role="region" aria-label="Achievement records">
-    <ol class="achievement-records" aria-label="Achievements">
-      {records.map((record, index) => <li>
-        <button type="button" data-achievement aria-label={`View ${record.title}${record.placeholder ? ' placeholder' : ''}`}>
-          <span class="sheet">
-            {record.image ? <img src={record.image} alt={record.title} /> : record.kind === 'cve' ? (
-              <span class="document document-cve"><small>{record.placeholder ? 'Research placeholder' : record.issuer}</small><b>{record.title}</b>{record.placeholder && <span>No CVE ID</span>}</span>
-            ) : (
-              <span class="document"><small>{record.placeholder ? 'Sample certificate' : record.issuer}</small><b>Certificate</b>
-                {!record.placeholder && <><i>of completion presented to</i><em>Kao</em></>}
-                <span>{record.title}</span>
-                {record.issued && <small>{month.format(new Date(record.issued))}</small>}
-              </span>
-            )}
-          </span>
-          <span class="record-type">{String(index + 1).padStart(2, '0')} <span aria-hidden="true">/</span> {record.kind === 'cve' ? 'Research' : 'Certificate'}</span>
-          <strong>{record.title}</strong>
-          <span class="issuer">
-            {record.placeholder ? 'Placeholder' : <>
-              {record.issued && <time datetime={record.issued}>{month.format(new Date(record.issued))}</time>}
-              {record.issued && record.issuer && ' · '}{record.issuer}
-            </>}
-          </span>
-        </button>
-      </li>)}
-    </ol>
-    </div>
-    <dialog aria-label="Achievement preview"><form method="dialog"><button type="submit">Close ×</button></form><div data-preview></div></dialog>
+      {sections.map(section => <section class:list={['achievement-section', { 'research-section': section.id === 'cve-records' }]} aria-labelledby={section.id}>
+        <h2 id={section.id} class="achievement-section-title">{section.title}</h2>
+        <div id={`${section.id}-strip`} class="strip" tabindex="0" role="region" aria-labelledby={section.id}>
+          {section.records.length ? <ol class="achievement-records">
+              {section.records.map((record, index) => <li>
+                <button type="button" data-achievement aria-label={`View ${record.title}${record.placeholder ? ' placeholder' : ''}`}>
+                  <span class="sheet">
+                    {record.image ? <img src={record.image} alt={record.title} /> : record.kind === 'cve' ? (
+                      <span class="document document-cve"><small>{record.placeholder ? 'Research placeholder' : record.issuer}</small><b>{record.title}</b>{record.placeholder && <span>No CVE ID</span>}</span>
+                    ) : (
+                      <span class="document"><small>{record.placeholder ? 'Sample certificate' : record.issuer}</small><b>Certificate</b>
+                        {!record.placeholder && <><i>of completion presented to</i><em>Kao</em></>}
+                        <span>{record.title}</span>
+                        {record.issued && <small>{month.format(new Date(record.issued))}</small>}
+                      </span>
+                    )}
+                  </span>
+                  <span class="record-type">{String(index + 1).padStart(2, '0')} <span aria-hidden="true">/</span> {record.kind === 'cve' ? 'Research' : 'Certificate'}</span>
+                  <strong>{record.title}</strong>
+                  <span class="issuer">
+                    {record.placeholder ? 'Placeholder' : <>
+                      {record.issued && <time datetime={record.issued}>{month.format(new Date(record.issued))}</time>}
+                      {record.issued && record.issuer && ' · '}{record.issuer}
+                    </>}
+                  </span>
+                </button>
+              </li>)}
+          </ol> : <p class="achievement-section-empty">No records added yet.</p>}
+        </div>
+      </section>)}
+      <dialog aria-label="Achievement preview"><form method="dialog"><button type="submit">Close ×</button></form><div data-preview></div></dialog>
     </>}
   </section>
 </BaseLayout>
@@ -74,8 +81,8 @@ const layouts = [
   document.addEventListener('astro:page-load', () => {
     const picker = document.querySelector<HTMLSelectElement>('[data-achievement-view]');
     const page = picker?.closest<HTMLElement>('.milestones');
-    const strip = document.getElementById('achievement-strip');
-    if (!picker || !page || !strip) return;
+    if (!picker || !page) return;
+    const strips = page.querySelectorAll<HTMLElement>('.strip');
 
     try {
       const saved = localStorage.getItem(viewKey);
@@ -84,10 +91,10 @@ const layouts = [
     page.dataset.view = picker.value;
     picker.onchange = () => {
       page.dataset.view = picker.value;
-      strip.scrollLeft = 0;
+      for (const strip of strips) strip.scrollLeft = 0;
       try { localStorage.setItem(viewKey, picker.value); } catch { /* The view still applies for this visit. */ }
     };
-    strip.onwheel = event => {
+    for (const strip of strips) strip.onwheel = event => {
       if (page.dataset.view !== 'timeline') return;
       if (event.defaultPrevented || event.ctrlKey || event.shiftKey || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
       const max = strip.scrollWidth - strip.clientWidth;
@@ -137,6 +144,17 @@ const layouts = [
   .milestones header{margin:0 6%}.milestones header small,.issuer{font:13px 'Courier New',monospace}
   .milestones h1{font:italic 700 25px Georgia,serif;letter-spacing:normal;text-transform:none;margin:3px 0 0}
   .milestones header{display:flex;align-items:center;justify-content:space-between;gap:.65rem;flex-wrap:wrap}
+  .achievement-section { min-width: 0; margin-top: 1.15rem; }
+  .achievement-section-title {
+    width: min(88%, 76rem);
+    margin: 0 auto;
+    padding-block: .55rem;
+    border-bottom: 1px solid currentColor;
+    font: 700 13px/1.3 var(--number-font, monospace);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+  .achievement-section-empty { width: 88%; margin-inline: auto; }
   .achievement-view {
     display: flex;
     align-items: center;
@@ -152,7 +170,6 @@ const layouts = [
     font: inherit;
   }
   .strip {
-    flex: 1 0 auto;
     max-width: 100%;
   }
   [data-view="timeline"] .strip {
@@ -271,13 +288,20 @@ const layouts = [
   [data-view="register"] .document::after { display: none; }
   [data-view="spotlight"] .achievement-records { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); }
   [data-view="spotlight"] .achievement-records > li:not(:first-child) [data-achievement] { grid-template-columns: minmax(0, 36%) minmax(0, 1fr); }
-  [data-view="spotlight"] .achievement-records > li:first-child { grid-row: span 3; }
+  [data-view="spotlight"] .achievement-records > li:first-child { grid-row: span 2; }
   [data-view="spotlight"] .achievement-records > li:first-child [data-achievement] { grid-template-columns: minmax(0, 1fr); }
   [data-view="spotlight"] .achievement-records > li:first-child .sheet { grid-row: auto; margin-bottom: .5rem; }
   [data-view="wall"] .achievement-records { max-width: 46rem; gap: 1.25rem 9%; padding-block: 1.75rem 2rem; }
   [data-view="wall"] li { --paper-tilt: -4deg; }
   [data-view="wall"] li:nth-child(even) { --paper-tilt: 4deg; margin-top: 1.5rem; }
   [data-view="wall"] .record-type { margin: .9rem 0 .3rem; }
+  [data-view="timeline"] .research-section .achievement-records { background: none; padding-block: 1.75rem 2rem; }
+  [data-view="timeline"] .research-section li { transform: none; }
+  .milestones .research-section .sheet { color: #513884; background: #f2f0fa; }
+  [data-view="gallery"] .research-section .achievement-records { grid-template-columns: repeat(auto-fill, minmax(min(100%, 13.5rem), 1fr)); }
+  [data-view="spotlight"] .research-section .achievement-records > li:first-child { grid-row: auto; }
+  [data-view="spotlight"] .research-section .achievement-records > li:first-child [data-achievement] { grid-template-columns: minmax(0, 36%) minmax(0, 1fr); }
+  [data-view="spotlight"] .research-section .achievement-records > li:first-child .sheet { grid-row: span 3; margin: 0; }
   dialog{width:min(740px,92vw);border:1px solid #9aafbd;padding:16px;background:#f8fbfa}dialog::backdrop{background:#18354aaa}dialog form{text-align:right;margin-bottom:8px}dialog button{cursor:pointer;padding:5px 12px}
   @media (max-width: 670px) {
     [data-view="timeline"] .achievement-records { grid-auto-columns: min(72vw, 320px); gap: 6vw; }
