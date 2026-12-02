@@ -58,6 +58,10 @@ html[data-theme="collage"] {
 html[data-theme="collage"] .app-shell {
   background: #e7e6eb;
 }
+html[data-theme="collage"] .app-main-home {
+  background: url('/collage-printers-proof.svg') center / 100% 100% no-repeat #eeedf0;
+}
+html[data-theme="collage"] .app-main-home .home-screen { background-color: transparent; }
 html[data-theme="collage"] .topbar {
   background: linear-gradient(180deg, #f4f4f5, #e1e1e4);
   border-color: #a9a9b3;
