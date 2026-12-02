@@ -7,7 +7,7 @@ import HomeCollageArtwork from '../components/HomeCollageArtwork.astro';
 import HomeProjectPreviews from '../components/HomeProjectPreviews.astro';
 import SignalMatrix from '../components/SignalMatrix.astro';
 import ScreenHeading from '../components/ScreenHeading.astro';
-import { recentActivity, sections } from '../data/content';
+import { sections } from '../data/content';
 import { projects } from '../data/projects';
 ---
 <BaseLayout title="Home" description="Kao’s personal archive for cybersecurity write-ups, web design, and ESP32 projects.">
@@ -58,14 +58,7 @@ import { projects } from '../data/projects';
           );
         })}
       </div>
-      <div class="map-foot">
-        <a class="activity-dispatch" href={recentActivity.href}>
-          <span class="activity-label">Recent activity</span>
-          <span class="activity-title">{recentActivity.title}<span class="activity-update"> · {recentActivity.update}</span></span>
-          <span aria-hidden="true">↗</span>
-        </a>
-        <a href="/blog/">ALL POSTS ↗</a>
-      </div>
+      <div class="map-foot"><span>PORTFOLIO</span><a href="/blog/">ALL POSTS ↗</a></div>
     </section>
   </div>
 </BaseLayout>
@@ -75,31 +68,6 @@ import { projects } from '../data/projects';
 </script>
 
 <style>
-  .map-foot .activity-dispatch {
-    display: flex;
-    align-items: center;
-    gap: .55rem;
-    min-width: 0;
-    padding: .2rem .55rem;
-    border: 1px solid currentColor;
-    background: var(--collage-paper, #edf4f8);
-    color: var(--collage-ink, #183651);
-    box-shadow: 2px 2px 0 #5e57b766;
-    line-height: 1;
-  }
-  .activity-label {
-    padding-right: .55rem;
-    border-right: 1px solid currentColor;
-    font-size: .85em;
-    text-transform: uppercase;
-  }
-  .activity-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .activity-dispatch:is(:hover,:focus-visible) .activity-title { text-decoration: underline; }
-  @media (max-width: 560px) {
-    .map-foot .activity-dispatch { gap: .35rem; padding-inline: .35rem; }
-    .activity-label { padding-right: .35rem; }
-    .activity-update { display: none; }
-  }
   .intro-main .curator-logo { margin: 0; }
   .curator-logo img { display: block; width: clamp(40px, 9svh, 94px); height: auto; }
   @media (max-width: 760px), (max-height: 700px) {
