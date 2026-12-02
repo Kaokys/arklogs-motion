@@ -17,6 +17,7 @@ html[data-color-mode="dark"] .app-main-blog {
   --blog-link: #c0b7ff;
   --blog-line: #696481;
   --blog-field: #191a25;
+  --blog-cover-backing: var(--blog-field);
   --blog-chip: #35314a;
   --blog-selected: #3220c8;
   --blog-inset: #2b293a;

@@ -73,7 +73,7 @@ html[data-theme="collage"] {
   background: var(--collage-paper);
 }
 html[data-theme="collage"] .app-shell {
-  background: #e7e6eb;
+  background: var(--archive-surround);
 }
 html[data-theme="collage"] .app-main-home {
   background: url('/collage-printers-proof.svg') center / 100% 100% no-repeat #eeedf0;

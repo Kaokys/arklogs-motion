@@ -127,7 +127,7 @@ const dateFormat = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeZ
   .blog-post:is(:hover, :focus-visible) { border-color: #6085bf; }
   .magazine-copy { min-width: 0; }
   .magazine-cover { padding: .3rem; border: 2px solid #a1b7c6; background: #daefff; }
-  .magazine-cover img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; background: #fff; filter: saturate(.8); }
+  .magazine-cover img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; background: var(--blog-cover-backing, #fff); filter: saturate(.8); }
   .blog-post h2 { font-size: clamp(1.2rem, 2.3vw, 1.85rem); font-weight: 700; letter-spacing: normal; overflow-wrap: anywhere; }
   .blog-excerpt { line-height: 1.6; }
   .blog-card-tags { display: flex; flex-wrap: wrap; gap: .35rem; padding: 0; margin: .5rem 0; list-style: none; }

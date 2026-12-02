@@ -1,4 +1,4 @@
-html[data-color-mode="dark"] {
+html[data-theme="collage"][data-color-mode="dark"] {
   color-scheme: dark;
   --archive-surround: #171821;
   --archive-frame-surface: #191a24;
@@ -36,7 +36,7 @@ html[data-color-mode="dark"] {
   background: #343346;
   border-color: #7f73b8;
 }
-[data-color-mode="dark"][data-theme="collage"] .wordmark-logs { background: #edecf2; color: #13151c; }
+[data-color-mode="dark"][data-theme="collage"] .wordmark-logs { background: var(--collage-paper); color: var(--collage-ink); }
 [data-color-mode="dark"][data-theme="collage"] :is(.statusbar,.archive-foot) { background: #10111a; color: #eae8f9; border-color: #5546e0; }
 [data-color-mode="dark"][data-theme="collage"] .app-main-home { background: url("/collage-printers-proof-dark.svg") center / 100% 100% no-repeat #171821; }
 [data-color-mode="dark"][data-theme="collage"] :is(.screen-heading,.home-timeline) { color: #c2c1d1; }
@@ -47,6 +47,12 @@ html[data-color-mode="dark"] {
   background-color: #1b1c25;
   box-shadow: inset 0 0 0 2px #54536f, 4px 5px #07080d;
 }
+[data-color-mode="dark"][data-theme="collage"] .project-thumbnail-next {
+  background: #35314a;
+  color: #f0edff;
+  border-color: #8579c2;
+}
+[data-color-mode="dark"][data-theme="collage"] .project-thumbnail-next:is(:hover,:focus-visible) { background: #4a4168; }
 [data-color-mode="dark"] .home-screen .map-grid { opacity: .25; }
 [data-color-mode="dark"][data-theme="collage"] .home-screen .map-header span { color: #dfddee; }
 [data-color-mode="dark"][data-theme="collage"] .home-screen .intro-panel {
@@ -85,6 +91,7 @@ html[data-color-mode="dark"] {
   background: repeating-linear-gradient(0deg,#292a37 0 20px,#444357 20px 21px);
   color: #efedf7;
 }
+[data-color-mode="dark"][data-theme="collage"] #kao-screen-board .photo button { background: #191a24; }
 [data-color-mode="dark"] #kao-screen-board :is(small,.profile-note dt,.profile-arrow) { color: #b6acef; }
 [data-color-mode="dark"][data-theme="collage"] #kao-screen-board .wallpaper-entrance { color: #f0edff; background: #363050; }
 [data-color-mode="dark"] #kao-screen-board .brand-icon { filter: invert(92%) sepia(19%) saturate(663%) hue-rotate(191deg); }
