@@ -1,0 +1,18 @@
+---
+import { projects } from '../data/projects';
+---
+
+{projects.length > 0 && (
+  <home-project-previews class="project-card-previews">
+    {projects.map((project, index) => (
+      <img
+        src={project.cover}
+        alt={project.coverAlt}
+        width={project.coverWidth}
+        height={project.coverHeight}
+        loading="lazy"
+        hidden={index !== 0}
+      />
+    ))}
+  </home-project-previews>
+)}

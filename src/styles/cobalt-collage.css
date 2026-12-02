@@ -6,7 +6,21 @@
   font: 700 11px/1 var(--number-font); cursor: pointer;
 }
 .theme-control:hover { border-color: #234bc4; }
-.collage-overlay { display: none; }
+.collage-overlay,
+.home-screen .node-art .collage-card-art,
+.project-card-previews,
+.project-thumbnail-next { display: none; }
+.project-card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+.project-card-link:focus-visible::after { outline: 2px solid #173cc5; outline-offset: 2px; }
+.route-node-projects:focus-within { z-index: 10; }
+@media (max-width: 760px) {
+  .home-screen .route-node-projects { position: relative; }
+}
 .theme-chip {
   width: 12px; height: 12px; border: 1px solid currentColor;
   background: linear-gradient(135deg,#2720ed 0 50%,#f9f8f1 50%); border-radius: 50%;
@@ -186,8 +200,62 @@ html[data-theme="collage"] .home-screen .route-node .node-art::after {
     rotate: -12deg;
   }
 }
-html[data-theme="collage"] .home-screen .route-node .node-art img { filter: grayscale(1) contrast(1.2); mix-blend-mode: luminosity; }
-html[data-theme="collage"] .home-screen .route-node .art-center { background: #251de7; color: #fff; }
+html[data-theme="collage"] .home-screen .node-art :is(.atlas-card-art, .art-shape) { display: none; }
+html[data-theme="collage"] .home-screen .route-node .node-art .collage-card-art {
+  display: block;
+  filter: none;
+}
+html[data-theme="collage"] .home-screen .route-node .art-center {
+  position: absolute;
+  right: 8px;
+  bottom: 5px;
+  margin: 0;
+  padding: 2px 7px;
+  background: #251de7;
+  color: #fff;
+  font-size: clamp(15px, 1.8vw, 27px);
+}
+html[data-theme="collage"] .home-screen .project-card-previews {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  z-index: 1;
+  inset: 11% auto 10% 15%;
+  width: 41%;
+  padding: clamp(4px, 1vw, 10px);
+  transform: rotate(-9deg);
+  background: linear-gradient(150deg, #fbfaf7 8%, #777790 27%, #dcdcec 53%, #a7a4b8 69%, #272636);
+  border: 1px solid #fff;
+  box-shadow: 4px 5px #2110eb;
+}
+html[data-theme="collage"] .home-screen .route-node .project-card-previews img {
+  position: static;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+  filter: none;
+  background: #151623;
+  border: 1px solid #2110eb;
+}
+.home-screen .node-art .project-card-previews img[hidden] { display: none; }
+html[data-theme="collage"] .project-thumbnail-next {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  right: 6px;
+  bottom: 4px;
+  z-index: 4;
+  width: 28px;
+  height: 24px;
+  padding: 0 0 2px;
+  color: #2110eb;
+  background: #f8f7ff;
+  border: 1px solid #574ad5;
+  font: 700 20px/1 sans-serif;
+  cursor: pointer;
+}
+html[data-theme="collage"] .project-thumbnail-next:hover { background: #e2deff; }
 html[data-theme="collage"] .home-screen .map-foot { border-color: #2d25dc; background: #f4f3fc; color: #261f51; }
 html[data-theme="collage"] .home-screen .cutout { --cobalt: #2b21ed; }
 html[data-theme="collage"] .home-screen .cutout .paper { background: var(--collage-halftone), var(--collage-paper); }

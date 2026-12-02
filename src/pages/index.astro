@@ -4,9 +4,11 @@ import CutoutWordmark from '../components/CutoutWordmark.astro';
 import HomeMapRibbons from '../components/HomeMapRibbons.astro';
 import HomeMapReticles from '../components/HomeMapReticles.astro';
 import HomeCollageArtwork from '../components/HomeCollageArtwork.astro';
+import HomeProjectPreviews from '../components/HomeProjectPreviews.astro';
 import SignalMatrix from '../components/SignalMatrix.astro';
 import ScreenHeading from '../components/ScreenHeading.astro';
 import { sections } from '../data/content';
+import { projects } from '../data/projects';
 ---
 <BaseLayout title="Home" description="Kao’s personal archive for cybersecurity write-ups, web design, and ESP32 projects.">
   <div class="home-screen">
@@ -31,16 +33,39 @@ import { sections } from '../data/content';
       <div class="atlas-particles" aria-hidden="true">{Array.from({ length: 18 }, () => <span></span>)}</div>
       <div class="map-trace" aria-hidden="true"><svg viewBox="0 0 800 400" preserveAspectRatio="none"><path d="M28 258 L205 190 L392 227 L560 130 L750 176" /></svg></div>
       <div class="route-track" aria-label="Portfolio sections">
-        {sections.map((section, index) => <a class="route-node" href={section.href}>
-          <span class="node-index">{String(index + 1).padStart(2, '0')} <i></i> {section.code}</span>
-          <span class="node-art"><img src={`/atlas-${section.code.toLowerCase()}.svg`} alt="" /><span class="node-chapter" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span><span class="art-shape art-shape-a" aria-hidden="true"></span><span class="art-center" aria-hidden="true">{section.code}</span></span>
-          <span class="node-title">{section.label}</span>
-        </a>)}
+        {sections.map((section, index) => {
+          const projectCard = section.code === 'PRJ';
+          const Card = projectCard ? 'div' : 'a';
+          const code = section.code.toLowerCase();
+          return (
+            <Card class:list={['route-node', { 'route-node-projects': projectCard }]} href={projectCard ? undefined : section.href}>
+              <span class="node-index">{String(index + 1).padStart(2, '0')} <i></i> {section.code}</span>
+              <span class="node-art">
+                <img class="atlas-card-art" src={`/atlas-${code}.svg`} alt="" />
+                <img class="collage-card-art" src={`/collage-card-${code}.svg`} alt="" loading="lazy" />
+                {projectCard && <HomeProjectPreviews />}
+                <span class="node-chapter" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                <span class="art-shape art-shape-a" aria-hidden="true"></span>
+                <span class="art-center" aria-hidden="true">{section.code}</span>
+              </span>
+              {projectCard
+                ? <a class="node-title project-card-link" href={section.href}>{section.label}</a>
+                : <span class="node-title">{section.label}</span>}
+              {projectCard && projects.length > 1 && (
+                <button class="project-thumbnail-next" type="button" data-next-project aria-label="Next project thumbnail" title="Next project thumbnail">›</button>
+              )}
+            </Card>
+          );
+        })}
       </div>
       <div class="map-foot"><span>PORTFOLIO</span><a href="/blog/">ALL POSTS ↗</a></div>
     </section>
   </div>
 </BaseLayout>
+
+<script>
+  import '../scripts/home-project-previews';
+</script>
 
 <style>
   .intro-main .curator-logo { margin: 0; }
