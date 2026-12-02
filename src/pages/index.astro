@@ -127,6 +127,10 @@ const paperStudies = [
       const doctor = screen.querySelector(paper ? '[data-paper-doctor]' : '[data-doctor-image]');
       const photo = doctor?.getAttribute(paper ? 'data-paper-doctor' : 'data-doctor-image');
       if (!gothic && doctor && photo && !doctor.hasAttribute('href')) doctor.setAttribute('href', photo);
+      if (paper) {
+        const props = screen.querySelectorAll(`[data-paper-props="${variant}"] [data-paper-asset]:not([href])`);
+        for (const prop of props) prop.setAttribute('href', prop.getAttribute('data-paper-asset')!);
+      }
     } else {
       delete screen.dataset.blackStudy;
     }

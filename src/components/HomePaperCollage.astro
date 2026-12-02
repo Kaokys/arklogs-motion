@@ -1,15 +1,48 @@
+---
+const round = 'M50 2C76 1 95 21 98 46C101 72 81 96 55 98C27 100 3 81 2 54C0 27 23 3 50 2Z';
+const scrap = 'M3 9 21 6 27 11 45 4 58 7 72 2 81 6 96 3 98 24 94 37 99 56 95 72 98 91 85 94 75 90 64 97 43 94 34 98 20 94 3 98 5 76 1 64 5 52 1 31Z';
+const decals = [
+  {
+    key: 'newsprint-cut', file: 'newsprint', width: 460, height: 818,
+    items: [
+      { name: 'vinyl', crop: [328, 0, 132, 110], at: [65, 2, 13, 9], edge: 'M0 0H100V77Q81 105 57 98Q17 93 0 35Z' },
+      { name: 'headline', crop: [0, 391, 213, 52], at: [34, 8, 16, -12], edge: scrap },
+      { name: 'eight-ball', crop: [329, 374, 131, 153], at: [69, 62, 10, 12], edge: round },
+      { name: 'clock-tower', crop: [239, 345, 101, 158], at: [86, 69, 8, 11], edge: 'M44 2 59 17 63 31 79 51 93 60 95 96 14 98 17 70 25 62 31 37 39 28Z' },
+      { name: 'marble-bust', crop: [0, 615, 180, 203], at: [29, 64, 13, -9], edge: 'M17 22 27 13 47 5 70 5 86 15 96 29 91 40 99 55 91 70 73 74 69 83 96 98 4 99 4 77 11 59 6 42Z' },
+      { name: 'news-columns', crop: [0, 3, 115, 68], at: [71, 78, 18, 12], edge: scrap },
+    ],
+  },
+  {
+    key: 'midnight-relics', file: 'relics', width: 736, height: 1308,
+    items: [
+      { name: 'moth', crop: [422, 125, 206, 176], at: [58, 4, 16, -13], edge: 'M3 42 14 26 35 34 41 16 61 9 97 5 91 24 99 49 85 52 85 71 64 93 54 81 43 96 30 80 11 77 11 59Z' },
+      { name: 'tarot', crop: [1, 216, 158, 278], at: [29, 47, 9, -13], edge: scrap },
+      { name: 'guitar', crop: [490, 232, 124, 376], at: [88, 56, 8, 16], edge: 'M53 1 69 2 68 35 78 52 68 62 90 68 100 84 85 96 59 99 24 97 6 88 10 71 24 63 40 61 45 35Z' },
+      { name: 'black-rose', crop: [54, 607, 184, 160], at: [33, 69, 13, 11], edge: 'M10 49 5 32 22 28 23 14 44 6 61 17 78 13 88 26 86 43 99 57 88 70 89 84 70 88 50 99 39 87 18 89 10 79 14 69 1 60Z' },
+      { name: 'star-sticker', crop: [451, 280, 119, 117], at: [71, 62, 9, -14], edge: 'M38 3 55 34 91 29 74 55 95 86 56 75 33 98 28 67 2 50 32 39Z' },
+      { name: 'dice', crop: [328, 1158, 195, 130], at: [60, 81, 13, 9], edge: 'M2 23 17 7 43 5 54 16 72 2 94 13 99 51 90 86 59 96 36 86 21 99 5 81Z' },
+    ],
+  },
+  {
+    key: 'star-cut', file: 'stars', width: 850, height: 1511,
+    items: [
+      { name: 'black-bow', crop: [392, 226, 178, 143], at: [53, 7, 17, -14], edge: 'M1 10 20 7 46 32 57 31 84 13 97 21 99 54 86 63 96 82 86 98 68 76 55 54 38 86 26 99 14 83 24 59 2 50Z' },
+      { name: 'leopard-star', crop: [498, 170, 348, 393], at: [68, 27, 20, 14], edge: 'M39 0 59 33 99 20 76 49 98 81 62 73 39 99 39 65 0 54 35 42Z' },
+      { name: 'disco-ball', crop: [50, 719, 198, 193], at: [31, 66, 12, -8], edge: round },
+      { name: 'billiard-ball', crop: [380, 1038, 156, 154], at: [66, 77, 9, 15], edge: round },
+      { name: 'leopard', crop: [28, 1110, 283, 401], at: [88, 65, 12, 7], edge: 'M32 6 49 1 64 7 88 11 94 18 89 28 99 37 92 54 75 55 82 71 98 98 3 100 8 79 18 60 27 49 15 37 17 26 3 22 10 12Z' },
+      { name: 'bow-pattern', crop: [293, 1160, 82, 164], at: [24, 42, 8, -11], edge: scrap },
+    ],
+  },
+];
+---
+
 <div class="paper-study-art" aria-hidden="true">
-  <div class="paper-fragment paper-fragment-top"></div>
-  <div class="paper-fragment paper-fragment-bottom"></div>
   <svg class="paper-decoration" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" focusable="false">
     <defs>
       <pattern id="paper-study-halftone" width="6" height="6" patternUnits="userSpaceOnUse">
         <circle cx="2" cy="2" r=".9" fill="#ddd7cb"/>
-      </pattern>
-      <pattern id="paper-study-leopard" width="58" height="48" patternUnits="userSpaceOnUse">
-        <rect width="58" height="48" fill="#c9bca5"/>
-        <path d="M4 10q9-13 18-3l2 8-6 6-13-3zm31-5 12-1 7 9-10 6-9-4zm-4 20 8 7-2 12-10 3-8-7 3-7zm-25 5 8-4 3 9-6 7-8-5zm39 0 10-6 4 12-9 8-8-7z" fill="#211d18"/>
-        <path d="m8 13 10-5-4 8zm30-3 10 2-7 3zm-9 25 6 3-9 3z" fill="#817059"/>
       </pattern>
       <path id="paper-study-star" d="M0-74 17-23 72-23 28 9 44 63 0 31-44 63-28 9-72-23-17-23Z"/>
     </defs>
@@ -17,9 +50,6 @@
       <path d="M0 278 169 224l50 12 121-56 84 5 65-48 124 8L739 85l87 18 101-45 83 6 110-41L1440 0v291l-205 63-91-9-87 45-42-12-156 49-82-10-114 51-70-14-103 48-92-10L0 626z" fill="#c9c1ad"/>
       <path d="M364 428 777 200l361 106-108 177-416 121Z" fill="#21201d" opacity=".88"/>
       <path d="M318 271h821v177H318z" fill="url(#paper-study-halftone)" opacity=".38" transform="rotate(-10 720 360)"/>
-      <g transform="translate(1027 172) rotate(11)" fill="#29251e" stroke="#eee7d5" stroke-width="5">
-        <circle r="100"/><circle r="42" fill="#dfd7c4" stroke="none"/><text y="15" fill="#28251e" stroke="none" text-anchor="middle" font-family="Georgia" font-size="53">8</text>
-      </g>
       <path d="M406 64 937 118M458 631l552 14" fill="none" stroke="#f2eadd" stroke-width="2" stroke-dasharray="3 9"/>
     </g>
     <g class="relics-marks" fill="none">
@@ -33,11 +63,25 @@
     <g class="star-marks">
       <path d="M456 0H1185l-37 71 54 16-62 113-139-16-194 118-64-48-179 61-98-132 81-84Z" fill="#e4dccb"/>
       <path d="M0 540 337 411l170 93 212-103 42 76-149 123 131 160H0Z" fill="#c6b8a3"/>
-      <use href="#paper-study-star" transform="translate(977 270) rotate(21) scale(2.5)" fill="url(#paper-study-leopard)" stroke="#f4ead7" stroke-width="2"/>
       <use href="#paper-study-star" transform="translate(498 453) rotate(-21) scale(1.57)" fill="#181613" stroke="#eee4d0"/>
       <use href="#paper-study-star" transform="translate(1079 505) rotate(14) scale(.53)" fill="#e5d9bf"/>
     </g>
   </svg>
+  {decals.map(({ key, file, width, height, items }) => (
+    <div class="paper-props" data-paper-props={key}>
+      {items.map(({ name, crop: [x, y, w, h], at: [left, top, size, angle], edge }) => (
+        <svg class="paper-prop" data-prop={name} viewBox="0 0 100 100" preserveAspectRatio="none"
+          style={{ left: `${left}%`, top: `${top}%`, width: `${size}%`, aspectRatio: `${w} / ${h}`, rotate: `${angle}deg` }}
+          focusable="false">
+          <defs><clipPath id={`paper-clip-${name}`}><path d={edge}/></clipPath></defs>
+          <path class="paper-prop-edge" d={edge}/>
+          <image data-paper-asset={`/black-collage-${file}.webp`}
+            x={-x * 100 / w} y={-y * 100 / h} width={width * 100 / w} height={height * 100 / h}
+            preserveAspectRatio="none" clip-path={`url(#paper-clip-${name})`}/>
+        </svg>
+      ))}
+    </div>
+  ))}
   <svg class="paper-doctor-cutout" viewBox="-17 -12 434 359" focusable="false">
     <defs>
       <path id="paper-doctor-contour" d="M177 0 201 1 233 2 263 6 292 11 326 19 351 26 374 34 396 48 400 67 396 81 400 98 397 129 400 146 399 170 378 167 360 163 351 167 344 182 339 200 340 215 350 231 351 244 361 256 375 267 391 268 400 279 399 313 394 327 380 324 362 333 344 328 323 332 306 326 291 333 271 329 255 333 229 330 207 333 186 328 164 333 148 327 128 333 111 329 96 333 102 315 113 299 129 287 152 283 175 278 203 271 213 263 205 257 188 252 169 246 146 239 122 236 98 237 78 241 58 248 41 254 23 263 6 274 0 273 0 254 9 240 24 228 43 213 64 200 86 185 108 173 129 163 151 150 172 141 189 128 194 119 169 116 149 109 127 102 111 98 96 94 86 88 85 83 99 80 121 79 143 80 165 82 183 83 185 79 183 63 180 46 175 29 170 13 169 5Z"/>
@@ -52,26 +96,22 @@
 <style>
   .paper-study-art { display: none; position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
   :global([data-paper-study]) .paper-study-art { display: block; background: #181714; }
-  .paper-fragment { position: absolute; background-image: var(--paper-reference); background-repeat: no-repeat; }
-  .paper-fragment-top {
-    inset: -23% 2% 6% 46%;
-    background-size: cover;
-    background-position: center 34%;
-    transform: rotate(15deg);
-    clip-path: polygon(0 0,100% 0,100% 100%,85% 95%,77% 97%,69% 82%,60% 86%,52% 74%,43% 78%,38% 62%,23% 65%,19% 47%,12% 52%,0 31%);
-  }
-  .paper-fragment-bottom {
-    inset: 4% 46% -25% -4%;
-    background-size: cover;
-    background-position: center 80%;
-    transform: rotate(-11deg);
-    clip-path: polygon(0 0,63% 0,71% 12%,63% 28%,82% 35%,75% 45%,87% 57%,82% 69%,100% 79%,100% 100%,0 100%);
-  }
   .paper-decoration { position: absolute; inset: 0; width: 100%; height: 100%; }
   .paper-decoration > g { display: none; }
   :global([data-black-study="newsprint-cut"]) .paper-decoration .newsprint-marks,
   :global([data-black-study="midnight-relics"]) .paper-decoration .relics-marks,
   :global([data-black-study="star-cut"]) .paper-decoration .star-marks { display: inline; }
+  .paper-props { display: none; position: absolute; inset: 0; }
+  :global([data-black-study="newsprint-cut"]) [data-paper-props="newsprint-cut"],
+  :global([data-black-study="midnight-relics"]) [data-paper-props="midnight-relics"],
+  :global([data-black-study="star-cut"]) [data-paper-props="star-cut"] { display: block; }
+  .paper-prop {
+    display: block;
+    position: absolute;
+    overflow: visible;
+    filter: drop-shadow(4px 5px 1px #0a0907b5);
+  }
+  .paper-prop-edge { fill: #e8deca; stroke: #e8deca; stroke-width: 4; stroke-linejoin: bevel; }
   .paper-doctor-cutout {
     position: absolute;
     top: 1%;
@@ -85,13 +125,9 @@
   }
   .cutout-outline { fill: #ded3bc; stroke: #e8decb; stroke-width: 13; stroke-linejoin: bevel; }
   .cutout-shadow { fill: #302721; stroke: #1b1714; stroke-width: 16; stroke-linejoin: bevel; }
-  :global([data-black-study="newsprint-cut"]) .paper-study-art { --paper-reference: url('/black-collage-newsprint.webp'); }
   :global([data-black-study="midnight-relics"]) .paper-study-art {
-    --paper-reference: url('/black-collage-relics.webp');
     background: radial-gradient(ellipse at 57% 39%, #4a423b, #100f10 71%);
   }
-  :global([data-black-study="midnight-relics"]) .paper-fragment { opacity: .84; }
-  :global([data-black-study="midnight-relics"]) .paper-fragment-top { inset: -5% 0 1% 54%; transform: rotate(7deg); }
   :global([data-black-study="midnight-relics"]) .paper-doctor-cutout {
     top: 10%;
     left: 49%;
@@ -99,11 +135,9 @@
     transform: translateX(-12%) rotate(8deg);
     filter: grayscale(1) contrast(1.32) brightness(.88);
   }
-  :global([data-black-study="star-cut"]) .paper-study-art { --paper-reference: url('/black-collage-stars.webp'); }
-  :global([data-black-study="star-cut"]) .paper-fragment-top { inset: -11% -1% 9% 49%; transform: rotate(-9deg); }
-  :global([data-black-study="star-cut"]) .paper-fragment-bottom { inset: 1% 51% -11% 0; transform: rotate(11deg); }
   :global([data-black-study="star-cut"]) .paper-doctor-cutout { top: 5%; left: 51%; transform: translateX(-17%) rotate(-17deg); }
   @media (max-width: 760px) {
+    .paper-prop { scale: 1.4; }
     .paper-doctor-cutout, :global([data-black-study="midnight-relics"]) .paper-doctor-cutout,
     :global([data-black-study="star-cut"]) .paper-doctor-cutout {
       top: 12%;
