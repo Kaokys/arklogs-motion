@@ -119,7 +119,7 @@ html[data-theme="collage"][data-color-mode="dark"] {
 [data-color-mode="dark"][data-theme="collage"] #kao-screen-board :is(.image-dialog,.idback,.board-tabs) { background: #252534; color: #e9e6f2; }
 [data-color-mode="dark"] #kao-screen-board .board-tabs button { color: #e9e6f2; }
 [data-color-mode="dark"][data-theme="collage"] #kao-screen-board .board-tabs button[aria-pressed="true"] { background: #3321db; color: #fff; }
-[data-color-mode="dark"] :is(.dock-controls button,dock-code button,.dock-downloads a,.milestones .scroll-controls button,.milestones dialog button,#kao-screen-board .close) {
+[data-color-mode="dark"] :is(.dock-controls button,dock-code button,.dock-downloads a,.milestones dialog button,#kao-screen-board .close) {
   background: #352f51;
   color: #eee9ff;
   border-color: #7768af;
