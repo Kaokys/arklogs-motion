@@ -6,6 +6,7 @@ import HomeMapReticles from '../components/HomeMapReticles.astro';
 import HomeCollageArtwork from '../components/HomeCollageArtwork.astro';
 import HomeBlackCollage from '../components/HomeBlackCollage.astro';
 import HomeGothicCollage from '../components/HomeGothicCollage.astro';
+import HomePaperCollage from '../components/HomePaperCollage.astro';
 import HomeProjectPreviews from '../components/HomeProjectPreviews.astro';
 import SignalMatrix from '../components/SignalMatrix.astro';
 import ScreenHeading from '../components/ScreenHeading.astro';
@@ -28,6 +29,12 @@ const gothicStudies = [
   ['ossuary', 'Ossuary'],
   ['contact-sheet', 'Gothic Contact Sheet'],
 ];
+
+const paperStudies = [
+  ['newsprint-cut', 'Newsprint Cut'],
+  ['midnight-relics', 'Midnight Relics'],
+  ['star-cut', 'Star Cut'],
+];
 ---
 <BaseLayout title="Home" description="Kao’s personal archive for cybersecurity write-ups, web design, and ESP32 projects.">
   <div class="home-screen">
@@ -49,6 +56,7 @@ const gothicStudies = [
       <HomeCollageArtwork />
       <HomeBlackCollage />
       <HomeGothicCollage />
+      <HomePaperCollage />
       <HomeMapRibbons />
       <HomeMapReticles />
       <div class="atlas-particles" aria-hidden="true">{Array.from({ length: 18 }, () => <span></span>)}</div>
@@ -83,6 +91,9 @@ const gothicStudies = [
         <span>PORTFOLIO</span>
         <select id="black-collage-preview" aria-label="Preview a Black Collage design">
           <option value="">Black Collage previews</option>
+          <optgroup label="Paper Cutouts">
+            {paperStudies.map(([key, name]) => <option value={key} data-paper>{name}</option>)}
+          </optgroup>
           <optgroup label="Gothic Collage">
             {gothicStudies.map(([key, name]) => <option value={key} data-gothic>{name}</option>)}
           </optgroup>
@@ -106,12 +117,16 @@ const gothicStudies = [
     const key = window.location.hash.startsWith('#black-') ? window.location.hash.slice(7) : '';
     const variant = [...picker.options].some(option => option.value === key) ? key : '';
     picker.value = variant;
-    const gothic = picker.selectedOptions[0]?.hasAttribute('data-gothic') ?? false;
+    const selection = picker.selectedOptions[0];
+    const gothic = selection?.hasAttribute('data-gothic') ?? false;
+    const paper = selection?.hasAttribute('data-paper') ?? false;
     screen.toggleAttribute('data-gothic-study', gothic);
+    screen.toggleAttribute('data-paper-study', paper);
     if (variant) {
       screen.dataset.blackStudy = variant;
-      const doctor = !gothic && screen.querySelector('[data-doctor-image]');
-      if (doctor && !doctor.hasAttribute('href')) doctor.setAttribute('href', doctor.getAttribute('data-doctor-image')!);
+      const doctor = screen.querySelector(paper ? '[data-paper-doctor]' : '[data-doctor-image]');
+      const photo = doctor?.getAttribute(paper ? 'data-paper-doctor' : 'data-doctor-image');
+      if (!gothic && doctor && photo && !doctor.hasAttribute('href')) doctor.setAttribute('href', photo);
     } else {
       delete screen.dataset.blackStudy;
     }
