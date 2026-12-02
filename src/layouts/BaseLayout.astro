@@ -133,7 +133,7 @@ const heading = headings[isBlog ? 'blog' : section as keyof typeof headings];
     min-width: 0;
     min-height: 0;
     border: var(--archive-frame-border);
-    background: #edf3f3;
+    background: var(--archive-frame-surface, #edf3f3);
     overflow: auto;
   }
   .section-frame > #kao-screen-board { border: 0; }

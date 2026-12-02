@@ -377,20 +377,16 @@ html[data-theme="collage"] :is(.workbench-record,.workbench-detail,.dock-build,.
   border-color: #2b2463;
   box-shadow: var(--collage-glass-edge), var(--archive-card-shadow);
 }
-html[data-theme="collage"] :is(.record-figure,.magazine-cover,.vault-grid img) { background: #dfddf3; border-color: #504991; }
-html[data-theme="collage"] :is(.archive-filters,.magazine-author,.blog-article,.vault dialog) {
+html[data-theme="collage"] :is(.record-figure,.magazine-cover) { background: #dfddf3; border-color: #504991; }
+html[data-theme="collage"] :is(.archive-filters,.magazine-author,.blog-article) {
   background: var(--collage-paper); border-color: #302955;
 }
-html[data-theme="collage"] :is(.workbench-tools li,.blog-card-tags li,.vault-source) {
+html[data-theme="collage"] :is(.workbench-tools li,.blog-card-tags li) {
   background: #e4e1ff; border-color: #7c75bd; color: #241e5a;
 }
-html[data-theme="collage"] :is(.vault-status,.vault-color-result,.vault-back,.blog-result-count,.blog-empty) {
+html[data-theme="collage"] :is(.blog-result-count,.blog-empty) {
   width: fit-content; padding: 3px 6px; color: #242052; background: #f7f5ff;
 }
-@media (hover: hover) and (pointer: fine) {
-  html[data-theme="collage"] .vault-grid button:hover .vault-caption > span { background: #f7f5ff; }
-}
-html[data-theme="collage"] .vault-color-row { background: #eeeafa; border-block: 1px solid #a49cda; }
 
 @media (prefers-reduced-motion: no-preference) {
   html[data-theme="collage"] :is(

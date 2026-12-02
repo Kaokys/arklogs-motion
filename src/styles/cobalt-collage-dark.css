@@ -1,6 +1,7 @@
 html[data-color-mode="dark"] {
   color-scheme: dark;
   --archive-surround: #171821;
+  --archive-frame-surface: #191a24;
   --archive-frame-border: 1px solid #60607a;
   --archive-card-border: 1px solid #72718e;
   --archive-card-surface: linear-gradient(150deg, #30303c, #22232f 72%);
@@ -93,27 +94,24 @@ html[data-color-mode="dark"] {
   --workbench-line: #656481;
 }
 [data-color-mode="dark"][data-theme="collage"] :is(.milestones h1,.project-index h1,.blog-mast h1,.vault h1) { color: #efecf9; }
-[data-color-mode="dark"][data-theme="collage"] :is(.workbench-tools li,.blog-card-tags li,.vault-source) {
+[data-color-mode="dark"][data-theme="collage"] :is(.workbench-tools li,.blog-card-tags li) {
   color: #e4dcff; background: #35314a; border-color: #696187;
 }
-[data-color-mode="dark"] :is(.certificate-empty,.vault,.magazine,.blog-post,.blog-post h2,.magazine-author) { color: #e9e6f2; }
+[data-color-mode="dark"] :is(.milestones,.magazine,.blog-post,.blog-post h2,.magazine-author) { color: #e9e6f2; }
+[data-color-mode="dark"] .milestones .strip { scrollbar-color: #746b9e #262534; }
+[data-color-mode="dark"] .milestones > dialog { background: #252534; color: #e9e6f2; border-color: #77718f; }
+[data-color-mode="dark"] .milestones [data-certificate] { color: #e9e6f2; }
 [data-color-mode="dark"] .magazine :is(.blog-meta,.blog-excerpt,.archive-filters legend,.magazine-author small) { color: #c7c2d7; }
-[data-color-mode="dark"] .app-main-blog :is(.blog-read,.archive-filters button,.archive-feed-link) { color: #c0b7ff; border-color: #615c7c; }
-[data-color-mode="dark"] .app-main-blog :is(.post-search input,.filter-choices span) { background: #1b1b26; color: #e2deef; border-color: #66607b; }
-[data-color-mode="dark"] .app-main-blog .filter-choices input:checked + span { background: #3220d8; color: white; }
-[data-color-mode="dark"][data-theme="collage"] .app-main-blog .blog-result-count { background: #2a263a; color: #dfd9f1; }
+[data-color-mode="dark"] .app-main-blog :is(.blog-read,.archive-feed-link) { color: var(--blog-link); border-color: var(--blog-line); }
+[data-color-mode="dark"][data-theme="collage"] .app-main-blog :is(.blog-result-count,.blog-empty) { background: var(--blog-inset); color: var(--blog-body); }
 [data-color-mode="dark"][data-theme="collage"] :is(.record-figure,.magazine-cover) { background: #303042; border-color: #77718f; }
-[data-color-mode="dark"] .app-main-blog .blog-article :is(.blog-article-body,.blog-meta) { color: #e9e6f2; }
-[data-color-mode="dark"] :is(.blog-article .prose a,.vault dialog footer a,.dock-build a) { color: #c0b7ff; }
+[data-color-mode="dark"] .dock-build a { color: #c0b7ff; }
+[data-color-mode="dark"] .project-workbench :is(.dock-seek,.dock-demo p) { color: #c7c2d7; }
 [data-color-mode="dark"] .blog-article .prose pre { background: #151622; }
-[data-color-mode="dark"] #kao-screen-board :is(.image-dialog,.idback,.board-tabs) { background: #252534; color: #e9e6f2; }
+[data-color-mode="dark"][data-theme="collage"] #kao-screen-board :is(.image-dialog,.idback,.board-tabs) { background: #252534; color: #e9e6f2; }
 [data-color-mode="dark"] #kao-screen-board .board-tabs button { color: #e9e6f2; }
-[data-color-mode="dark"] #kao-screen-board .board-tabs button[aria-pressed="true"] { background: #3321db; color: #fff; }
-[data-color-mode="dark"][data-theme="collage"] .vault :is(.vault-status,.vault-color-result,.vault-back,.vault-dimensions) { background: #2a263a; color: #e9e6f2; }
-[data-color-mode="dark"][data-theme="collage"] :is(.vault-color-row,.vault-dialog,.vault-full) { background: #232432; border-color: #656481; }
-[data-color-mode="dark"] .vault :is(.vault-grid button,.vault-caption > span,.vault dialog) { color: #e9e6f2; }
-[data-color-mode="dark"] .vault-grid button:hover .vault-caption > span { background: #2e2d3e; }
-[data-color-mode="dark"] :is(.dock-controls button,dock-code button,.dock-downloads a,.vault dialog button) {
+[data-color-mode="dark"][data-theme="collage"] #kao-screen-board .board-tabs button[aria-pressed="true"] { background: #3321db; color: #fff; }
+[data-color-mode="dark"] :is(.dock-controls button,dock-code button,.dock-downloads a,.milestones .scroll-controls button,.milestones dialog button,#kao-screen-board .close) {
   background: #352f51;
   color: #eee9ff;
   border-color: #7768af;
