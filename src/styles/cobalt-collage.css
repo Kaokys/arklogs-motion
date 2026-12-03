@@ -1,9 +1,9 @@
 /* Theme control shares the header without changing the page grid. */
 .theme-control {
-  display: inline-flex; align-items: center; gap: 5px; flex: none;
-  margin-inline-start: auto; padding: 4px 6px;
+  display: inline-grid; place-items: center; flex: none;
+  width: 26px; height: 26px; margin-inline-start: auto; padding: 0;
   background: #f6fbff; color: #20428e; border: 1px solid #8fa8c1;
-  font: 700 11px/1 var(--number-font); cursor: pointer;
+  cursor: pointer;
 }
 .theme-control:hover { border-color: #234bc4; }
 #kao-screen-board .blueprint-control {
@@ -44,14 +44,10 @@
 }
 @media (min-width: 761px) {
   .theme-control { grid-column: 3; grid-row: 1; justify-self: end; }
-  .theme-control + .topbar-caption { margin-inline-end: 106px; }
+  .theme-control + .topbar-caption { margin-inline-end: 42px; }
 }
 @media (min-width: 761px) and (max-width: 1260px) {
   .theme-control + .topbar-caption { display: none; }
-}
-@media (max-width: 550px) {
-  .theme-control [data-theme-label] { display: none; }
-  .theme-control { justify-content: center; width: 26px; height: 26px; }
 }
 @media (max-width: 420px) {
   .theme-control { position: absolute; top: 1px; right: 10px; }
