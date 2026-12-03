@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 280">
+  <defs>
+    <pattern id="checks" width="16" height="16" patternUnits="userSpaceOnUse">
+      <path d="M0 0h8v8H0zm8 8h8v8H8z" fill="#7761ce"/>
+    </pattern>
+  </defs>
+  <path d="M0 0h99L86 10l-21-2-27 9-20-2L0 24z" fill="#8a75c8" opacity=".37"/>
+  <path d="M300 0v75l-31 16-22-21 10-10-26-18 10-13-11-11 12-18z" fill="url(#checks)" opacity=".35"/>
+  <path d="m249 44 28-12 9 21-27 12z" fill="#c0afe1" opacity=".23"/>
+  <path d="M300 280h-118l16-9 22-5 17-15 20-3 16-15 27-8z" fill="#806bbb" opacity=".39"/>
+  <path d="M300 280h-94l16-7 15 1 21-13 18-2 24-19z" fill="#d5c6f1" opacity=".33"/>
+  <g fill="none" stroke="#a99acb" opacity=".42">
+    <path d="M300 151q-22-17-31 3t-26 26q-16 11-26 29M0 204q17-8 25 10t25 25"/>
+    <circle cx="264" cy="213" r="17"/>
+  </g>
+  <path d="M267 208q1-13 14-14-13-1-14-14-1 13-14 14 13 1 14 14Z" fill="#e7ddff" opacity=".75"/>
+</svg>

@@ -261,6 +261,15 @@ const groups = [
     box-shadow: 3px 3px 0 color-mix(in srgb, var(--inspector-line) 65%, transparent);
     scroll-padding-block: .5rem;
   }
+  :global(html[data-theme="collage"]) .inspector-controls {
+    background-image: url('/inspector-cobalt-halftone.svg');
+    background-repeat: no-repeat;
+    background-position: right top;
+    background-size: 100% auto;
+  }
+  :global(html[data-color-mode="dark"]) .inspector-controls {
+    background-image: url('/inspector-paper-offcuts.svg');
+  }
   .inspector-toolbar, .inspector-actions {
     display: flex;
     flex-wrap: wrap;
