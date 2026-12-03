@@ -184,16 +184,32 @@ const date = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC
   }
   .archive-foot{display:flex;align-items:center;justify-content:space-between;background:#f8fbfa;padding:0 5%;color:#17344b;font:13px 'Courier New',monospace}
   .archive-foot{border-top:1px solid #acc2cc}
+  :global(.section-frame):has(> .milestones) { scrollbar-gutter: stable; }
   .milestones {
+    --achievement-gutter: clamp(1rem, 2.4vw, 2.5rem);
+    --achievement-board: #edf2f3;
+    --achievement-surface: #fbfcfc;
+    --achievement-line: #9fb3bf;
+    --achievement-muted: #415967;
+    --achievement-badge: #d7e8f1;
+    --achievement-hover: #ebf3f7;
     min-height: 100%;
     display: flex;
     flex-direction: column;
-    background: radial-gradient(circle, #9eb6bd 1px, transparent 1.3px) 0 0 / 12px 12px,
-      linear-gradient(125deg, #edf3ef, #e4eeec 65%, #dce9e9);
+    background: var(--achievement-board);
     color: #19374e;
     padding-top: 26px;
   }
-  .milestones header{margin:0 6%}.milestones header small,.issuer{font:13px 'Courier New',monospace}
+  :global(html[data-color-mode="dark"]) .milestones {
+    --achievement-board: #0c0c0e;
+    --achievement-surface: #141416;
+    --achievement-line: #3c3c43;
+    --achievement-muted: #b2b2ba;
+    --achievement-badge: #dce8ee;
+    --achievement-hover: #1d1d22;
+  }
+  .achievement-header { margin-inline: var(--achievement-gutter); }
+  .milestones header small,.issuer{font:13px 'Courier New',monospace}
   .milestones h1{font:italic 700 25px Georgia,serif;letter-spacing:normal;text-transform:none;margin:3px 0 0}
   .milestones header{display:flex;align-items:center;justify-content:space-between;gap:.65rem;flex-wrap:wrap}
   .achievement-view {
@@ -212,6 +228,12 @@ const date = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC
     color: var(--view-ink);
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
+  }
+  :global(html[data-theme="collage"]) .achievement-view {
+    --view-paper: #faf8ff;
+    --view-middle: #bcb3ee;
+    --view-back: #3324ca;
+    --view-ink: #2319a0;
   }
   :global(html[data-color-mode="dark"]) .achievement-view {
     --view-paper: #e5dcf1;
@@ -313,26 +335,6 @@ const date = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC
   li .cve-card .sheet { color: #513884; background: #f2f0fa; }
   .strip .record-type { display: none; }
 
-  .milestones[data-view="archive"] {
-    --achievement-gutter: clamp(1rem, 2.4vw, 2.5rem);
-    --achievement-board: #edf2f3;
-    --achievement-surface: #fbfcfc;
-    --achievement-line: #9fb3bf;
-    --achievement-muted: #415967;
-    --achievement-badge: #d7e8f1;
-    --achievement-hover: #ebf3f7;
-    background: var(--achievement-board);
-  }
-  :global(html[data-color-mode="dark"]) .milestones[data-view="archive"] {
-    --achievement-board: #0c0c0e;
-    --achievement-surface: #141416;
-    --achievement-line: #3c3c43;
-    --achievement-muted: #b2b2ba;
-    --achievement-badge: #dce8ee;
-    --achievement-hover: #1d1d22;
-    background: var(--achievement-board);
-  }
-  [data-view="archive"] .achievement-header { margin-inline: var(--achievement-gutter); }
   .achievement-archive {
     padding: 1.4rem 0 2rem;
     margin-inline: var(--achievement-gutter);

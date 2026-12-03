@@ -371,7 +371,6 @@ html[data-theme="collage"] #kao-screen-board .wallpaper-entrance { background: #
 html[data-theme="collage"] #kao-screen-board .board-tabs { background: #dddafa; }
 html[data-theme="collage"] #kao-screen-board .board-tabs button[aria-pressed="true"] { background: var(--collage-blue); }
 
-html[data-theme="collage"] .milestones,
 html[data-theme="collage"] .project-workbench,
 html[data-theme="collage"] .vault {
   background: linear-gradient(#fbfaf799,#fbfaf799),var(--collage-art) center top / cover var(--collage-paper);
