@@ -34,13 +34,12 @@ const date = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC
   <section class="milestones" data-view="archive">
     <header class="achievement-header">
       <div><small>Certificates and research</small><h1>Achievements</h1></div>
-      {records.length > 0 && <label class="achievement-view">
-        View
-        <select data-achievement-view aria-controls="archive-records achievement-timeline">
-          <option value="archive">Archive</option>
-          <option value="timeline">Timeline</option>
-        </select>
-      </label>}
+      {records.length > 0 && <button
+        type="button"
+        class="achievement-view"
+        data-achievement-view
+        aria-controls="archive-records achievement-timeline"
+      >Show Timeline</button>}
     </header>
     {records.length === 0 ? <p class="certificate-empty">No achievements added yet.</p> : <>
       {[
@@ -103,29 +102,30 @@ const date = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC
 <script>
   const viewKey = 'arklogs-achievement-view';
   document.addEventListener('astro:page-load', () => {
-    const picker = document.querySelector<HTMLSelectElement>('[data-achievement-view]');
-    const page = picker?.closest<HTMLElement>('.milestones');
-    if (!picker || !page) return;
+    const toggle = document.querySelector<HTMLButtonElement>('[data-achievement-view]');
+    const page = toggle?.closest<HTMLElement>('.milestones');
+    if (!toggle || !page) return;
     const archive = page.querySelector<HTMLElement>('#archive-records');
     const strip = page.querySelector<HTMLElement>('#achievement-timeline');
     if (!archive || !strip) return;
 
-    try {
-      picker.value = localStorage.getItem(viewKey) === 'timeline' ? 'timeline' : 'archive';
-    } catch { /* Keep the default view if storage is unavailable. */ }
-
-    const applyView = () => {
-      const timeline = picker.value === 'timeline';
-      page.dataset.view = picker.value;
+    const applyView = (view: 'archive' | 'timeline') => {
+      const timeline = view === 'timeline';
+      page.dataset.view = view;
       archive.hidden = timeline;
       strip.hidden = !timeline;
+      toggle.textContent = timeline ? 'Show Archive' : 'Show Timeline';
     };
 
-    applyView();
-    picker.onchange = () => {
-      applyView();
+    try {
+      applyView(localStorage.getItem(viewKey) === 'timeline' ? 'timeline' : 'archive');
+    } catch { /* Keep the default view if storage is unavailable. */ }
+
+    toggle.onclick = () => {
+      const view = page.dataset.view === 'timeline' ? 'archive' : 'timeline';
+      applyView(view);
       strip.scrollLeft = 0;
-      try { localStorage.setItem(viewKey, picker.value); } catch { /* The view still applies for this visit. */ }
+      try { localStorage.setItem(viewKey, view); } catch { /* The view still applies for this visit. */ }
     };
     strip.onwheel = event => {
       if (event.defaultPrevented || event.ctrlKey || event.shiftKey || Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
@@ -177,19 +177,16 @@ const date = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC
   .milestones h1{font:italic 700 25px Georgia,serif;letter-spacing:normal;text-transform:none;margin:3px 0 0}
   .milestones header{display:flex;align-items:center;justify-content:space-between;gap:.65rem;flex-wrap:wrap}
   .achievement-view {
-    display: flex;
-    align-items: center;
-    gap: .55rem;
-    font: 700 13px var(--number-font, monospace);
-  }
-  .achievement-view select {
     min-height: 42px;
-    padding: .25rem .6rem;
+    min-width: 8.5rem;
+    padding: .3rem .75rem;
     border: var(--archive-card-border);
     background: var(--archive-card-surface);
     color: inherit;
-    font: inherit;
+    font: 700 13px var(--number-font, monospace);
+    cursor: pointer;
   }
+  .achievement-view:is(:hover, :focus-visible) { border-color: currentColor; }
   [hidden] { display: none !important; }
   .strip {
     overflow-x: auto;
