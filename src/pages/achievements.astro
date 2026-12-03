@@ -42,15 +42,21 @@ const date = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC
         aria-label="Show Timeline"
         title="Show Timeline"
       >
-        <span class="view-paper" aria-hidden="true">
-          <svg class="view-timeline-icon" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M2 12h20" fill="none" stroke="currentColor" stroke-width="1.4" />
-            <path d="m4 9 3 3-3 3-3-3zm8 0 3 3-3 3-3-3zm8 0 3 3-3 3-3-3z" />
-          </svg>
-          <svg class="view-archive-icon" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M5 5h6v6H5zm8 0h6v6h-6zm-8 8h6v6H5zm8 0h6v6h-6z" />
-          </svg>
-        </span>
+        <svg class="view-art" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+          <rect class="view-back-sheet" x="4" y="4" width="40" height="40" transform="translate(4 5) rotate(3 24 24)" />
+          <rect class="view-middle-sheet" x="4" y="4" width="40" height="40" transform="translate(2 3) rotate(1 24 24)" />
+          <g class="view-face">
+            <rect class="view-paper" x="4" y="4" width="40" height="40" />
+            <path d="M5 4.5h38" stroke="#fff8" />
+            <g transform="translate(13 13) scale(.9167)" fill="currentColor">
+              <g class="view-timeline-icon">
+                <path d="M2 12h20" fill="none" stroke="currentColor" stroke-width="1.4" />
+                <path d="m4 9 3 3-3 3-3-3zm8 0 3 3-3 3-3-3zm8 0 3 3-3 3-3-3z" />
+              </g>
+              <path class="view-archive-icon" d="M5 5h6v6H5zm8 0h6v6h-6zm-8 8h6v6H5zm8 0h6v6h-6z" />
+            </g>
+          </g>
+        </svg>
       </button>}
     </header>
     {records.length === 0 ? <p class="certificate-empty">No achievements added yet.</p> : <>
@@ -195,13 +201,11 @@ const date = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC
     --view-middle: #b6cbd9;
     --view-back: #788eab;
     --view-ink: #254275;
-    position: relative;
     display: grid;
     flex: none;
     inline-size: 48px;
     block-size: 48px;
     place-items: center;
-    isolation: isolate;
     padding: 0;
     border: 0;
     background: transparent;
@@ -215,44 +219,36 @@ const date = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC
     --view-back: #62537f;
     --view-ink: #3b2e62;
   }
-  .achievement-view::before, .achievement-view::after {
-    content: '';
-    position: absolute;
-    inset: 4px;
+  .view-art {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    overflow: visible;
     pointer-events: none;
   }
-  .achievement-view::before {
-    transform: translate(4px, 5px) rotate(3deg);
-    background: var(--view-back);
-    box-shadow: 2px 4px 7px #14102255;
-    z-index: -2;
+  .view-back-sheet {
+    fill: var(--view-back);
+    filter: drop-shadow(2px 4px 3px #14102255);
   }
-  .achievement-view::after {
-    transform: translate(2px, 3px) rotate(1deg);
-    background: var(--view-middle);
-    z-index: -1;
-  }
-  .view-paper {
-    display: grid;
-    place-items: center;
-    inline-size: 40px;
-    block-size: 40px;
-    background: var(--view-paper);
-    box-shadow: inset 0 1px #fff8, 0 1px 2px #14102233;
+  .view-middle-sheet { fill: var(--view-middle); }
+  .view-paper { fill: var(--view-paper); }
+  .view-face {
+    transform-origin: 24px 24px;
     transform: rotate(-2deg);
     transition: transform 100ms ease;
-    pointer-events: none;
   }
-  .view-paper svg { inline-size: 22px; block-size: 22px; }
   .view-archive-icon, [data-view="timeline"] .view-timeline-icon { display: none; }
-  [data-view="timeline"] .view-archive-icon { display: block; }
+  [data-view="timeline"] .view-archive-icon { display: inline; }
   @media (hover: hover) {
-    .achievement-view:hover .view-paper { transform: translateY(-2px) rotate(-3deg); }
+    .achievement-view:hover .view-face { transform: translateY(-2px) rotate(-3deg); }
   }
-  .achievement-view:active .view-paper { transform: translate(2px, 3px); }
+  .achievement-view:active .view-face { transform: translate(2px, 3px); }
   .achievement-view:focus-visible { outline: 2px solid var(--view-back); outline-offset: 4px; }
-  @media (prefers-reduced-motion: reduce) { .view-paper { transition: none; } }
-  @media (forced-colors: active) { .view-paper { border: 1px solid ButtonText; } }
+  @media (prefers-reduced-motion: reduce) { .view-face { transition: none; } }
+  @media (forced-colors: active) {
+    .achievement-view { color: ButtonText; }
+    .view-paper { fill: ButtonFace; stroke: ButtonText; }
+  }
   [hidden] { display: none !important; }
   .strip {
     overflow-x: auto;
