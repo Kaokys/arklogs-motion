@@ -117,7 +117,9 @@ const date = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC
                     {record.issued && record.issuer && ' · '}{record.issuer}
                   </>}
                 </span>
-                {section.id === 'cve-records' && <span class="discovery-action">View CVE record <span aria-hidden="true">↗</span></span>}
+                {view.id === 'archive-records' && <span class="achievement-action">
+                  {record.kind === 'cve' ? 'View CVE record' : 'View certificate'} <span aria-hidden="true">↗</span>
+                </span>}
               </button>
             </li>)}
           </ol> : <p class="achievement-section-empty">No records added yet.</p>}
@@ -251,11 +253,10 @@ const date = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC
   .milestones {
     --achievement-gutter: clamp(1rem, 2.4vw, 2.5rem);
     --achievement-scroll-thumb: #7c8b98;
-    --achievement-surface: #fbfcfc;
-    --achievement-line: #9fb3bf;
+    --achievement-line: #a1b7c6;
+    --achievement-link: #1d409d;
     --achievement-muted: #415967;
     --achievement-badge: #d7e8f1;
-    --achievement-hover: #ebf3f7;
     min-height: 100%;
     display: flex;
     flex-direction: column;
@@ -264,11 +265,10 @@ const date = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC
   }
   :global(html[data-color-mode="dark"]) .milestones {
     --achievement-scroll-thumb: #746b9e;
-    --achievement-surface: #141416;
-    --achievement-line: #3c3c43;
+    --achievement-line: #696481;
+    --achievement-link: #c0b7ff;
     --achievement-muted: #b2b2ba;
     --achievement-badge: #dce8ee;
-    --achievement-hover: #1d1d22;
   }
   .achievement-header { margin-inline: var(--achievement-gutter); }
   .milestones header small,.issuer{font:13px 'Courier New',monospace}
@@ -416,7 +416,7 @@ const date = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC
     font: 700 clamp(1.45rem, 3vw, 2.15rem)/1.15 Georgia, serif;
     letter-spacing: -.03em;
   }
-  .achievement-section-heading > span, .record-type, .discovery-labels, .discovery-action {
+  .achievement-section-heading > span, .record-type, .discovery-labels {
     font: 700 .75rem/1.35 var(--number-font, monospace);
     letter-spacing: .06em;
   }
@@ -424,52 +424,63 @@ const date = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC
   .certificates .achievement-records {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: .9rem;
+    gap: clamp(1rem, 1.8vw, 1.4rem);
   }
   .achievement-archive [data-achievement] {
     height: 100%;
-    border: 1px solid var(--achievement-line);
-    background: var(--achievement-surface);
+    padding: clamp(.8rem, 1.8vw, 1.25rem);
+    border: var(--archive-card-border);
+    background: var(--archive-card-surface);
+    box-shadow: var(--archive-card-shadow);
     color: inherit;
   }
-  .achievement-archive [data-achievement]:is(:hover, :focus-visible) { background: var(--achievement-hover); }
-  .achievement-archive strong { font: 700 clamp(1.13rem, 2.2vw, 1.6rem)/1.16 Georgia, serif; }
-  .achievement-archive .issuer { overflow-wrap: anywhere; }
-  .achievement-archive .certificate-card { display: flex; flex-direction: column; }
-  .achievement-archive .certificate-card strong { margin: .45rem .95rem 1.15rem; order: 1; }
-  .achievement-archive .certificate-card .issuer { margin: .95rem .95rem 0; }
-  .achievement-archive .certificate-card .sheet { margin: .8rem .8rem .15rem; }
+  .achievement-archive [data-achievement]:is(:hover, :focus-visible) { border-color: var(--achievement-link); }
+  .achievement-archive strong {
+    overflow-wrap: anywhere;
+    font: 700 clamp(1.13rem, 2.2vw, 1.6rem)/1.16 Georgia, serif;
+  }
+  .achievement-archive .issuer { margin: 0; overflow-wrap: anywhere; }
+  .achievement-archive .certificate-card {
+    display: flex;
+    flex-direction: column;
+    gap: .55rem;
+  }
+  .achievement-archive .certificate-card strong { margin: 0; }
+  .achievement-archive .certificate-card .sheet {
+    width: 100%;
+    border: 1px solid var(--achievement-line);
+  }
   .record-type {
     display: flex;
     justify-content: space-between;
     gap: .5rem;
     width: 100%;
-    padding: .8rem .95rem;
-    border-bottom: 1px solid var(--achievement-line);
+    color: var(--achievement-link);
   }
   .record-type > :first-child { color: var(--achievement-muted); }
-  .cve-records .achievement-records { display: grid; gap: .7rem; }
+  .cve-records .achievement-records { display: grid; gap: 1.15rem; }
   .discovery-card {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: start;
-    gap: .6rem 1.5rem;
-    padding: clamp(.95rem, 2vw, 1.5rem);
+    gap: .55rem;
   }
   .discovery-card .sheet { display: none; }
   .discovery-labels { display: flex; flex-wrap: wrap; gap: .55rem; }
   .discovery-labels > span { padding: .36rem .55rem; background: var(--achievement-badge); color: #172731; }
   .discovery-labels > span + span { background: #432b2b; color: #f0c2b8; }
   .achievement-archive .discovery-card strong { margin: 0; font-size: clamp(1.3rem, 2.6vw, 1.9rem); }
-  .discovery-card .issuer { margin: 0; }
-  .discovery-action {
-    grid-area: 1 / 2 / 4 / 3;
-    align-self: center;
-    padding: .9rem;
-    border: 1px solid var(--achievement-line);
-    white-space: nowrap;
+  .achievement-action {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: .4rem;
+    width: 100%;
+    margin-top: .3rem;
+    padding-top: .5rem;
+    border-top: 1px solid var(--achievement-line);
+    color: var(--achievement-link);
+    font: 700 .875rem/1.3 Arial, sans-serif;
   }
-  .discovery-action span { margin-inline-start: .35rem; }
+  .certificate-card .achievement-action { margin-top: auto; }
   dialog{width:min(740px,92vw);border:1px solid #9aafbd;padding:16px;background:#f8fbfa}dialog::backdrop{background:#18354aaa}
   dialog[open][data-certificate-preview] {
     --cutout-surface: #f4f0f8;
@@ -569,8 +580,6 @@ const date = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC
   }
   @media (max-width: 670px) {
     .strip .achievement-records { grid-auto-columns: min(72vw, 320px); gap: 6vw; }
-    .discovery-card { grid-template-columns: minmax(0, 1fr); }
-    .discovery-action { grid-area: auto; justify-self: start; margin-top: .35rem; }
   }
   @media (max-width: 480px) {
     .certificates .achievement-records { grid-template-columns: minmax(0, 1fr); }
