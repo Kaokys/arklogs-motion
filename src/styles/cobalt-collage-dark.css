@@ -82,7 +82,7 @@ html[data-theme="collage"][data-color-mode="dark"] {
 }
 [data-color-mode="dark"][data-theme="collage"] .home-screen .cutout .paper-lift::before { background: #080911; }
 [data-color-mode="dark"][data-theme="collage"] .app-main-about #kao-screen-board,
-[data-color-mode="dark"][data-theme="collage"] :is(.project-workbench,.vault,.section-frame:has(>[data-blog-archive])) {
+[data-color-mode="dark"][data-theme="collage"] :is(.project-workbench,.vault,.section-frame:has(> :is([data-blog-archive], .milestones))) {
   background: linear-gradient(#191a2480,#191a2480),var(--collage-art) center / cover #191a24;
 }
 [data-color-mode="dark"][data-theme="collage"] #kao-screen-board { color: #eae7f4; border-color: #64617d; }

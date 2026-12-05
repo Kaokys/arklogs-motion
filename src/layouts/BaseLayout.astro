@@ -136,6 +136,12 @@ const heading = headings[isBlog ? 'blog' : section as keyof typeof headings];
     background: var(--archive-frame-surface, #edf3f3);
     overflow: auto;
   }
+  .project-workbench, .section-frame:has(> .milestones) {
+    background:
+      linear-gradient(#567ea312 1px, transparent 1px) 0 0 / 24px 24px,
+      linear-gradient(90deg, #567ea312 1px, transparent 1px) 0 0 / 24px 24px,
+      #edf3f5;
+  }
   .section-frame > #kao-screen-board { border: 0; }
   .section-frame > .writing-screen {
     min-height: 100%;

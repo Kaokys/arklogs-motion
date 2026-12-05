@@ -5,10 +5,6 @@
   --workbench-padding: clamp(16px, 4vw, 48px);
   min-height: 100%;
   color: var(--workbench-ink);
-  background:
-    linear-gradient(#567ea312 1px, transparent 1px) 0 0 / 24px 24px,
-    linear-gradient(90deg, #567ea312 1px, transparent 1px) 0 0 / 24px 24px,
-    #edf3f5;
   padding: var(--workbench-padding) var(--workbench-padding) 16px;
 }
 

@@ -368,10 +368,8 @@ html[data-theme="collage"] #kao-screen-board .board-tabs { background: #dddafa; 
 html[data-theme="collage"] #kao-screen-board .board-tabs button[aria-pressed="true"] { background: var(--collage-blue); }
 
 html[data-theme="collage"] .project-workbench,
-html[data-theme="collage"] .vault {
-  background: linear-gradient(#fbfaf799,#fbfaf799),var(--collage-art) center top / cover var(--collage-paper);
-}
-html[data-theme="collage"] .section-frame:has(> [data-blog-archive]) {
+html[data-theme="collage"] .vault,
+html[data-theme="collage"] .section-frame:has(> :is([data-blog-archive], .milestones)) {
   background: linear-gradient(#fbfaf799,#fbfaf799),var(--collage-art) center top / cover var(--collage-paper);
 }
 html[data-theme="collage"] .project-backdrop { opacity: .12; filter: grayscale(1); }
