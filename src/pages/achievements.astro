@@ -113,11 +113,13 @@ const date = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC
           </ol> : <p class="achievement-section-empty">No records added yet.</p>}
         </section>)}
       </div>)}
-      <dialog aria-label="Achievement preview"><form method="dialog"><button type="submit">Close ×</button></form><div data-preview></div></dialog>
+      <dialog aria-label="Achievement preview"><div data-preview></div></dialog>
     </>}
   </section>
 </BaseLayout>
 <script>
+  import { dismissOnBackdrop } from '../scripts/dialog-backdrop';
+
   const viewKey = 'arklogs-achievement-view';
   document.addEventListener('astro:page-load', () => {
     const toggle = document.querySelector<HTMLButtonElement>('[data-achievement-view]');
@@ -170,6 +172,7 @@ const date = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC
     enlarged.style.color = paperStyle.color;
     enlarged.style.background = paperStyle.background;
     dialog.querySelector('[data-preview]')?.replaceChildren(enlarged);
+    dismissOnBackdrop(dialog);
     dialog.showModal();
   });
 </script>
@@ -407,7 +410,7 @@ const date = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC
     white-space: nowrap;
   }
   .discovery-action span { margin-inline-start: .35rem; }
-  dialog{width:min(740px,92vw);border:1px solid #9aafbd;padding:16px;background:#f8fbfa}dialog::backdrop{background:#18354aaa}dialog form{text-align:right;margin-bottom:8px}dialog button{cursor:pointer;padding:5px 12px}
+  dialog{width:min(740px,92vw);border:1px solid #9aafbd;padding:16px;background:#f8fbfa}dialog::backdrop{background:#18354aaa}
   @media (max-width: 820px) {
     .certificates .achievement-records { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }

@@ -93,10 +93,12 @@ const tracks = [
 <figure class="sheet photo snap2" data-group="images"><button type="button" class="enlarge" aria-label="Enlarge Layered project illustration"><img src="/atlas-prj.svg" alt="Layered project illustration"></button><figcaption>Sketch for the project card.</figcaption></figure>
 </div>
 </div><nav class="board-tabs" aria-label="Board sections"><button type="button" data-view="profile" aria-pressed="true">Profile</button><button class="cursor-interaction" type="button" data-view="favorites" aria-pressed="false">Favorites</button><button class="cursor-interaction" type="button" data-view="profiles" aria-pressed="false">Social</button><button class="cursor-interaction" type="button" data-view="images" aria-pressed="false">Files</button></nav>
-<dialog class="image-dialog" aria-label="Pinned image"><button class="close" type="button">Close ×</button><img alt=""><p></p></dialog>
+<dialog class="image-dialog" aria-label="Pinned image"><img alt=""><p></p></dialog>
 </div>
 
 <script>
+import { dismissOnBackdrop } from '../scripts/dialog-backdrop';
+
 let teardown: (() => void) | undefined;
 
 function initAboutBoard() {
@@ -213,7 +215,7 @@ function initAboutBoard() {
     dialog.querySelector('p')!.textContent=button.closest('figure')!.querySelector('figcaption')!.textContent;
     dialog.showModal();
   }));
-  dialog.querySelector('.close')!.addEventListener('click',()=>dialog.close());
+  dismissOnBackdrop(dialog);
 
   teardown = () => {
     observer.disconnect();

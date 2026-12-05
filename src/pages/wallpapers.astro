@@ -51,6 +51,8 @@ const colorSwatches = [
 </BaseLayout>
 
 <script>
+  import { dismissOnBackdrop } from '../scripts/dialog-backdrop';
+
   const treeUrl = 'https://api.github.com/repos/Kaokys/wallpaper-vault/git/trees/main?recursive=1';
   const rawBase = 'https://raw.githubusercontent.com/Kaokys/wallpaper-vault/main/';
   const imageFile = /\.(?:jpe?g|png|webp|avif|gif)$/i;
@@ -79,20 +81,7 @@ const colorSwatches = [
       const open = dialog.querySelector<HTMLAnchorElement>('.vault-open')!;
       const downloadStatus = dialog.querySelector<HTMLElement>('.vault-download-status')!;
 
-      const isBackdrop = (event: MouseEvent) => {
-        const bounds = dialog.getBoundingClientRect();
-        return event.target === dialog && (
-          event.clientX < bounds.left || event.clientX >= bounds.right ||
-          event.clientY < bounds.top || event.clientY >= bounds.bottom
-        );
-      };
-
-      let pressedBackdrop = false;
-      dialog.onpointerdown = event => { pressedBackdrop = isBackdrop(event); };
-      dialog.onclick = event => {
-        if (pressedBackdrop && isBackdrop(event)) dialog.close();
-        pressedBackdrop = false;
-      };
+      dismissOnBackdrop(dialog);
 
       try {
         const signal = AbortSignal.any([request.signal, AbortSignal.timeout(8000)]);
