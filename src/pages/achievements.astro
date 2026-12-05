@@ -6,6 +6,7 @@ interface Achievement {
   title: string;
   issuer?: string;
   recipient?: string;
+  detail?: string;
   code?: string;
   severity?: string;
   issued?: string;
@@ -88,7 +89,7 @@ const date = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC
                 data-achievement
                 data-record-title={record.title}
                 data-certificate-recipient={record.kind === 'certificate' ? record.recipient ?? defaultRecipient : undefined}
-                data-certificate-issuer={record.kind === 'certificate' ? record.issuer : undefined}
+                data-certificate-detail={record.kind === 'certificate' ? record.detail ?? record.issuer : undefined}
                 data-certificate-date={record.kind === 'certificate' && record.issued ? date.format(new Date(record.issued)) : undefined}
                 data-certificate-sample={record.kind === 'certificate' && record.placeholder ? 'true' : undefined}
                 class:list={[section.id === 'cve-records' ? 'discovery-card' : 'certificate-card', { 'cve-card': record.kind === 'cve' }]} aria-label={`View ${record.title}${record.placeholder ? ' placeholder' : ''}`}>
@@ -154,9 +155,9 @@ const date = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC
         </div>
         <div data-preview></div>
         <dl class="certificate-details" data-certificate-details hidden>
-          <div><dt>Recipient</dt><dd data-preview-recipient></dd></div>
-          <div><dt>Issuer</dt><dd data-preview-issuer></dd></div>
-          <div><dt>Issue date</dt><dd data-preview-date></dd></div>
+          <div><dt>Name</dt><dd data-preview-recipient></dd></div>
+          <div><dt>Detail</dt><dd data-preview-detail></dd></div>
+          <div><dt>Date</dt><dd data-preview-date></dd></div>
         </dl>
       </dialog>
     </>}
@@ -217,7 +218,7 @@ const date = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC
     enlarged.style.color = paperStyle.color;
     enlarged.style.background = paperStyle.background;
     dialog.querySelector('[data-preview]')?.replaceChildren(enlarged);
-    const { recordTitle, certificateRecipient, certificateIssuer, certificateDate, certificateSample } = button.dataset;
+    const { recordTitle, certificateRecipient, certificateDetail, certificateDate, certificateSample } = button.dataset;
     const isCertificate = certificateRecipient !== undefined;
     dialog.toggleAttribute('data-certificate-preview', isCertificate);
     dialog.setAttribute('aria-label', recordTitle ?? 'Achievement preview');
@@ -231,7 +232,7 @@ const date = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC
       heading.querySelector('[data-preview-sample]')!.textContent = certificateSample ? 'Sample certificate' : 'Certificate';
       heading.querySelector('[data-preview-title]')!.textContent = recordTitle ?? '';
       details.querySelector('[data-preview-recipient]')!.textContent = certificateRecipient;
-      details.querySelector('[data-preview-issuer]')!.textContent = certificateIssuer ?? 'Not specified';
+      details.querySelector('[data-preview-detail]')!.textContent = certificateDetail ?? 'Not specified';
       details.querySelector('[data-preview-date]')!.textContent = certificateDate ?? (certificateSample ? 'Not issued' : 'Not specified');
     }
     dismissOnBackdrop(dialog);
@@ -484,7 +485,6 @@ const date = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC
   dialog{width:min(740px,92vw);border:1px solid #9aafbd;padding:16px;background:#f8fbfa}dialog::backdrop{background:#18354aaa}
   dialog[open][data-certificate-preview] {
     --cutout-surface: #f4f0f8;
-    --cutout-details: #fcf9ff;
     --cutout-ink: #2b1e45;
     --cutout-muted: #5e4f83;
     --cutout-line: #c2b2d8;
@@ -505,7 +505,6 @@ const date = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC
   }
   :global(html[data-color-mode="dark"]) dialog[data-certificate-preview] {
     --cutout-surface: #211b35;
-    --cutout-details: #2d2542;
     --cutout-ink: #f2ebfc;
     --cutout-muted: #d0c0ed;
     --cutout-line: #78699f;
@@ -521,7 +520,7 @@ const date = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC
     pointer-events: none;
   }
   .certificate-heading { grid-area: heading; }
-  .certificate-heading p, .certificate-details dt {
+  .certificate-heading p {
     margin: 0 0 .35rem;
     color: var(--cutout-muted);
     font: 700 .75rem/1.3 var(--number-font, monospace);
@@ -557,13 +556,19 @@ const date = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC
   .certificate-details {
     grid-area: details;
     display: grid;
-    gap: .8rem;
+    gap: 1.15rem;
     margin: 0;
-    padding: .85rem;
-    border: 1px solid var(--cutout-line);
-    background: var(--cutout-details);
   }
-  .certificate-details dd { margin: 0; overflow-wrap: anywhere; }
+  .certificate-details dt {
+    margin-bottom: .25rem;
+    font: 700 clamp(1.125rem, 2.1vw, 1.35rem)/1.2 Georgia, serif;
+  }
+  .certificate-details dd {
+    margin: 0;
+    font-size: clamp(1.0625rem, 1.8vw, 1.2rem);
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
   @media (max-width: 620px) {
     dialog[open][data-certificate-preview] {
       grid-template-columns: minmax(0, 1fr);
