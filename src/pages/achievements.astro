@@ -188,6 +188,7 @@ const date = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC
   .milestones {
     --achievement-gutter: clamp(1rem, 2.4vw, 2.5rem);
     --achievement-board: #edf2f3;
+    --achievement-scroll-thumb: #7c8b98;
     --achievement-surface: #fbfcfc;
     --achievement-line: #9fb3bf;
     --achievement-muted: #415967;
@@ -202,6 +203,7 @@ const date = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC
   }
   :global(html[data-color-mode="dark"]) .milestones {
     --achievement-board: #0c0c0e;
+    --achievement-scroll-thumb: #746b9e;
     --achievement-surface: #141416;
     --achievement-line: #3c3c43;
     --achievement-muted: #b2b2ba;
@@ -276,7 +278,7 @@ const date = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC
     flex: 1 0 auto;
     overflow-x: auto;
     overscroll-behavior-x: contain;
-    scrollbar-color: #7c8b98 #ebf2f5;
+    scrollbar-color: var(--achievement-scroll-thumb) var(--achievement-board);
   }
   @media (forced-colors: active) { .strip { scrollbar-color: auto; } }
   .achievement-records { list-style: none; margin: 0; padding: 0; }

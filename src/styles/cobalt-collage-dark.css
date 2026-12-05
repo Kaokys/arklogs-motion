@@ -106,7 +106,6 @@ html[data-theme="collage"][data-color-mode="dark"] {
   color: #e4dcff; background: #35314a; border-color: #696187;
 }
 [data-color-mode="dark"] :is(.milestones,.magazine,.blog-post,.blog-post h2,.magazine-author) { color: #e9e6f2; }
-[data-color-mode="dark"] .milestones .strip { scrollbar-color: #746b9e #262534; }
 [data-color-mode="dark"] .milestones > dialog { background: #252534; color: #e9e6f2; border-color: #77718f; }
 [data-color-mode="dark"] .milestones [data-achievement] { color: #e9e6f2; }
 [data-color-mode="dark"] .magazine :is(.blog-meta,.blog-excerpt,.archive-filters legend,.magazine-author small) { color: #c7c2d7; }
