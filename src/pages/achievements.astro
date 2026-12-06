@@ -88,9 +88,7 @@ const date = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC
                 type="button"
                 data-achievement
                 data-record-title={record.title}
-                data-certificate-recipient={record.kind === 'certificate' ? record.recipient ?? defaultRecipient : undefined}
-                data-certificate-detail={record.kind === 'certificate' ? record.detail ?? record.issuer : undefined}
-                data-certificate-date={record.kind === 'certificate' && record.issued ? date.format(new Date(record.issued)) : undefined}
+                data-certificate={record.kind === 'certificate' ? 'true' : undefined}
                 data-certificate-sample={record.kind === 'certificate' && record.placeholder ? 'true' : undefined}
                 class:list={[section.id === 'cve-records' ? 'discovery-card' : 'certificate-card', { 'cve-card': record.kind === 'cve' }]} aria-label={`View ${record.title}${record.placeholder ? ' placeholder' : ''}`}>
                 {section.id === 'cve-records' ? <span class="discovery-labels">
@@ -154,11 +152,6 @@ const date = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC
           <h2 data-preview-title></h2>
         </div>
         <div data-preview></div>
-        <dl class="certificate-details" data-certificate-details hidden>
-          <div><dt>Name</dt><dd data-preview-recipient></dd></div>
-          <div><dt>Detail</dt><dd data-preview-detail></dd></div>
-          <div><dt>Date</dt><dd data-preview-date></dd></div>
-        </dl>
       </dialog>
     </>}
   </section>
@@ -218,22 +211,17 @@ const date = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC
     enlarged.style.color = paperStyle.color;
     enlarged.style.background = paperStyle.background;
     dialog.querySelector('[data-preview]')?.replaceChildren(enlarged);
-    const { recordTitle, certificateRecipient, certificateDetail, certificateDate, certificateSample } = button.dataset;
-    const isCertificate = certificateRecipient !== undefined;
+    const { recordTitle, certificateSample } = button.dataset;
+    const isCertificate = button.hasAttribute('data-certificate');
     dialog.toggleAttribute('data-certificate-preview', isCertificate);
     dialog.setAttribute('aria-label', recordTitle ?? 'Achievement preview');
     const heading = dialog.querySelector<HTMLElement>('[data-certificate-heading]')!;
-    const details = dialog.querySelector<HTMLElement>('[data-certificate-details]')!;
     heading.hidden = !isCertificate;
-    details.hidden = !isCertificate;
     dialog.querySelector('.certificate-backdrop')!.toggleAttribute('hidden', !isCertificate);
 
     if (isCertificate) {
       heading.querySelector('[data-preview-sample]')!.textContent = certificateSample ? 'Sample certificate' : 'Certificate';
       heading.querySelector('[data-preview-title]')!.textContent = recordTitle ?? '';
-      details.querySelector('[data-preview-recipient]')!.textContent = certificateRecipient;
-      details.querySelector('[data-preview-detail]')!.textContent = certificateDetail ?? 'Not specified';
-      details.querySelector('[data-preview-date]')!.textContent = certificateDate ?? (certificateSample ? 'Not issued' : 'Not specified');
     }
     dismissOnBackdrop(dialog);
     dialog.showModal();
@@ -492,11 +480,11 @@ const date = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC
     isolation: isolate;
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr);
-    grid-template-areas: "heading document" "details document";
+    grid-template-areas: "heading document";
     align-items: center;
     gap: .9rem clamp(.8rem, 3vw, 1.8rem);
     box-sizing: border-box;
-    width: min(800px, 92vw);
+    width: min(620px, 92vw);
     max-height: 90dvh;
     padding: clamp(.85rem, 2.6vw, 1.35rem);
     border: 1px solid var(--cutout-line);
@@ -522,7 +510,7 @@ const date = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC
     mask-image: linear-gradient(to right, transparent 26%, #000 46%);
     pointer-events: none;
   }
-  .certificate-heading { grid-area: heading; align-self: end; min-width: 0; }
+  .certificate-heading { grid-area: heading; min-width: 0; }
   .certificate-heading p {
     margin: 0 0 .35rem;
     color: var(--cutout-muted);
@@ -532,7 +520,7 @@ const date = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC
   }
   .certificate-heading h2 {
     margin: 0;
-    font: 700 clamp(1.35rem, 3vw, 1.95rem)/1.13 Georgia, serif;
+    font: 700 clamp(1.35rem, 3vw, 1.65rem)/1.13 Georgia, serif;
     overflow-wrap: anywhere;
   }
   dialog[data-certificate-preview] [data-preview] {
@@ -550,42 +538,14 @@ const date = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC
       transform: translateY(-3px) rotate(5deg);
     }
   }
-  .certificate-details {
-    grid-area: details;
-    align-self: start;
-    display: grid;
-    gap: 0;
-    margin: 0;
-  }
-  .certificate-details > div {
-    padding-block: .65rem;
-    border-top: 1px solid var(--cutout-line);
-  }
-  .certificate-details dt {
-    margin-bottom: .25rem;
-    font: 700 clamp(1.125rem, 2.1vw, 1.35rem)/1.2 Georgia, serif;
-  }
-  .certificate-details dd {
-    margin: 0;
-    font-size: clamp(1.0625rem, 1.8vw, 1.2rem);
-    line-height: 1.35;
-    overflow-wrap: anywhere;
-  }
-  @media (max-width: 680px) {
+  @media (max-width: 560px) {
     dialog[open][data-certificate-preview] {
       grid-template-columns: minmax(0, 1fr);
-      grid-template-areas: "heading" "document" "details";
+      grid-template-areas: "heading" "document";
       row-gap: .5rem;
     }
     .certificate-backdrop { opacity: .48; }
     dialog[data-certificate-preview] .sheet { transform: rotate(3deg); }
-    .certificate-details > div {
-      display: grid;
-      grid-template-columns: minmax(4.5rem, 1fr) minmax(0, 2.5fr);
-      align-items: baseline;
-      gap: .5rem;
-    }
-    .certificate-details dt { margin: 0; }
   }
   @media (max-width: 820px) {
     .certificates .achievement-records { grid-template-columns: repeat(2, minmax(0, 1fr)); }
