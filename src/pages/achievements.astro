@@ -488,19 +488,21 @@ const date = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC
     --cutout-ink: #2b1e45;
     --cutout-muted: #5e4f83;
     --cutout-line: #c2b2d8;
-    --cutout-blue: #3926c7;
+    --cutout-blue: #3021c5;
     isolation: isolate;
     display: grid;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-    grid-template-areas: "document heading" "document details";
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr);
+    grid-template-areas: "heading document" "details document";
     align-items: center;
-    gap: .9rem clamp(1.15rem, 3.6vw, 2.6rem);
-    width: min(960px, 92vw);
+    gap: .9rem clamp(.8rem, 3vw, 1.8rem);
+    box-sizing: border-box;
+    width: min(800px, 92vw);
     max-height: 90dvh;
-    padding: clamp(.85rem, 3vw, 1.65rem);
+    padding: clamp(.85rem, 2.6vw, 1.35rem);
     border: 1px solid var(--cutout-line);
     border-top: 5px solid var(--cutout-blue);
-    background: var(--cutout-surface);
+    background: color-mix(in srgb, var(--cutout-surface) 88%, transparent);
+    backdrop-filter: blur(6px);
     color: var(--cutout-ink);
   }
   :global(html[data-color-mode="dark"]) dialog[data-certificate-preview] {
@@ -517,8 +519,7 @@ const date = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC
     width: 100%;
     height: 100%;
     color: var(--cutout-blue);
-    transform: scaleX(-1);
-    mask-image: linear-gradient(to left, #000 62%, transparent 72%);
+    mask-image: linear-gradient(to right, transparent 26%, #000 46%);
     pointer-events: none;
   }
   .certificate-heading { grid-area: heading; align-self: end; min-width: 0; }
@@ -530,15 +531,8 @@ const date = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC
     text-transform: uppercase;
   }
   .certificate-heading h2 {
-    display: table;
-    max-width: 100%;
     margin: 0;
-    padding: .3em .5em;
-    transform: rotate(-2deg);
-    background: var(--cutout-blue);
-    box-shadow: 3px 4px 0 color-mix(in srgb, var(--cutout-blue) 32%, transparent);
-    color: #fff;
-    font: 700 clamp(1.16rem, 3.5vw, 1.9rem)/1.2 Georgia, serif;
+    font: 700 clamp(1.35rem, 3vw, 1.95rem)/1.13 Georgia, serif;
     overflow-wrap: anywhere;
   }
   dialog[data-certificate-preview] [data-preview] {
@@ -547,13 +541,13 @@ const date = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC
     padding: 1.05rem .65rem 1.35rem;
   }
   dialog[data-certificate-preview] .sheet {
-    transform: rotate(-4deg);
-    box-shadow: 6px 8px 0 color-mix(in srgb, var(--cutout-blue) 40%, transparent);
+    transform: rotate(4deg);
+    box-shadow: 5px 7px 0 color-mix(in srgb, var(--cutout-blue) 32%, transparent);
   }
   @media (hover: hover) and (prefers-reduced-motion: no-preference) {
     dialog[data-certificate-preview] .sheet { transition: transform 150ms ease-out; }
     dialog[data-certificate-preview] [data-preview]:hover .sheet {
-      transform: translateY(-3px) rotate(-5.5deg);
+      transform: translateY(-3px) rotate(5deg);
     }
   }
   .certificate-details {
@@ -583,8 +577,8 @@ const date = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC
       grid-template-areas: "heading" "document" "details";
       row-gap: .5rem;
     }
-    .certificate-backdrop { inset: 0 0 auto; height: auto; mask-image: none; }
-    dialog[data-certificate-preview] .sheet { transform: rotate(-3deg); }
+    .certificate-backdrop { opacity: .48; }
+    dialog[data-certificate-preview] .sheet { transform: rotate(3deg); }
     .certificate-details > div {
       display: grid;
       grid-template-columns: minmax(4.5rem, 1fr) minmax(0, 2.5fr);
