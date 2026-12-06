@@ -466,7 +466,8 @@ const date = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC
     --cutout-blue: #3021c5;
     isolation: isolate;
     box-sizing: border-box;
-    width: min(500px, 92vw);
+    width: 740px;
+    max-width: 94vw;
     max-height: 90dvh;
     padding: clamp(.85rem, 2.6vw, 1.35rem);
     border: 1px solid var(--cutout-line);
@@ -503,6 +504,8 @@ const date = new Intl.DateTimeFormat('en', { dateStyle: 'medium', timeZone: 'UTC
     }
   }
   @media (max-width: 560px) {
+    dialog[open][data-certificate-preview] { padding-inline: .55rem; }
+    dialog[data-certificate-preview] [data-preview] { padding-inline: .35rem; }
     .certificate-backdrop { opacity: .48; }
     dialog[data-certificate-preview] .sheet { transform: rotate(3deg); }
   }
